@@ -29,6 +29,8 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - uses: actions/setup-python@v5
         with:
@@ -46,6 +48,7 @@ jobs:
             python src/build.py
           fi
 
+      # 归档回推属于锦上添花：dist/ 已生成，任何 git 冲突都不得阻断站点发布
       - name: 归档数据回推仓库
         run: |
           git config user.name "github-actions[bot]"
@@ -53,10 +56,20 @@ jobs:
           git add content/data
           if git diff --staged --quiet; then
             echo "无新增归档，跳过提交"
-          else
-            git commit -m "chore: 归档新闻数据 $(date -u +%F)"
-            git push
+            exit 0
           fi
+          git commit -m "chore: 归档新闻数据 $(date -u +%F)"
+          # checkout 之后远端 main 可能已前进（并发 run / 网页改文件），先同步再变基
+          git fetch origin main
+          git rebase origin/main || {
+            git rebase --abort
+            echo "::warning::归档变基冲突，跳过本次回推（不影响站点发布）"
+            exit 0
+          }
+          git push origin HEAD:main || {
+            echo "::warning::归档推送失败，跳过本次回推（不影响站点发布）"
+            exit 0
+          }
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

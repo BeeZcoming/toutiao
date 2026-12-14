@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}} · 寰宇中文报</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<div class="paper">
+  <header class="masthead">
+    <div class="mast-top">
+      <span>{{DATE}}</span>
+      <span class="mast-motto">观天下 · 知中外</span>
+      <span>{{CATEGORY}}版</span>
+    </div>
+    <div class="mast-title small"><a href="../index.html">寰宇中文报</a></div>
+    <div class="mast-rule"></div>
+    <nav class="mast-nav">
+      <a href="../index.html">头版</a>
+      <a href="../archive.html">往期</a>
+      <a href="../about.html">刊例</a>
+      <button id="theme-toggle" class="theme-btn" aria-label="切换夜间模式">夜读</button>
+    </nav>
+    <div class="mast-rule thin"></div>
+  </header>
+
+  <main class="article-page">
+    <div class="article-kicker">{{CATEGORY}} · {{REGION}}</div>
+    <h1 class="article-title">{{TITLE}}</h1>
+    <div class="article-byline">
+      <span class="source">{{SOURCE}}</span>
+      <span>{{DATE}}</span>
+      <span> importance ★ {{SCORE}}</span>
+    </div>
+    <div class="mast-rule thin"></div>
+    <p class="original-link">原文出处：<a href="{{ORIGINAL_URL}}" target="_blank" rel="noopener noreferrer">{{ORIGINAL_URL}}</a> ↗</p>
+    {{BODY}}
+    <div class="mast-rule thin"></div>
+    <p class="article-note">以上正文自动采集自第三方公开来源，版权归原作者及原媒体所有；如与原文有出入，请以原文链接为准。本页不缓存原文图片。</p>
+    <p><a class="back-link" href="../index.html">← 返回头版</a></p>
+  </main>
+
+  <footer class="paper-footer">
+    <div class="mast-rule"></div>
+    <p class="muted">寰宇中文报 · 自动编印 · <a href="../about.html">刊例与合规说明</a></p>
+  </footer>
+</div>
+<script src="../js/main.js"></script>
+</body>
+</html>

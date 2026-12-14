@@ -3,40 +3,46 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>关于 · 全球中文新闻导读</title>
+<title>刊例 · 寰宇中文报</title>
 <link rel="stylesheet" href="./css/style.css">
 </head>
 <body>
-<header class="site-header">
-  <div class="wrap header-inner">
-    <div class="brand"><span class="brand-mark">闻</span><div><h1>全球中文新闻导读</h1><p class="tagline">关于本站</p></div></div>
-    <nav>
-      <a href="./index.html">今日</a><a href="./archive.html">归档</a>
-      <a class="active" href="./about.html">关于</a><a href="./rss.xml">RSS</a>
-      <button id="theme-toggle" class="icon-btn" aria-label="切换明暗模式">◐</button>
+<div class="paper">
+  <header class="masthead">
+    <div class="mast-top"><span>刊例</span><span class="mast-motto">观天下 · 知中外</span><span>ABOUT</span></div>
+    <div class="mast-title small"><a href="./index.html">寰宇中文报</a></div>
+    <div class="mast-rule"></div>
+    <nav class="mast-nav">
+      <a href="./index.html">头版</a><a href="./archive.html">往期</a>
+      <a class="active" href="./about.html">刊例</a><a href="./rss.xml">RSS</a>
+      <button id="theme-toggle" class="theme-btn" aria-label="切换夜间模式">夜读</button>
     </nav>
-  </div>
-</header>
-<main class="wrap prose">
-  <h2>这个站做什么</h2>
-  <p>定时抓取一组公开 RSS / 中转订阅源中的中文新闻，做去重、来源分级、重要性评分与分类，生成纯静态页面，由 GitHub Actions 自动部署到 GitHub Pages。没有后端、没有数据库、没有服务器。</p>
+    <div class="mast-rule thin"></div>
+  </header>
+  <main class="prose">
+    <div class="section-head"><span>本刊刊例</span><span>技术说明与内容边界</span></div>
 
-  <h2>内容边界（重要）</h2>
-  <ul>
-    <li>只保留<strong>原标题</strong>、可选的<strong>极短摘要</strong>、<strong>原文链接</strong>、<strong>来源署名</strong>与发布时间。</li>
-    <li>不抓取、不缓存、不展示新闻正文与原文图片；不改写标题，不做洗稿式整合。</li>
-    <li>新闻内容版权归原作者及原媒体所有。互联网媒体转载他人作品依法须经著作权人许可并支付报酬，并指明作者、作品名称与来源；仅「单纯事实消息」不受著作权法保护，含有独创性劳动的报道、通讯、特写不在其列。</li>
-    <li>本项目代码以 MIT 许可开源，<strong>新闻内容不适用该许可</strong>。如权利方不希望被收录，可在仓库提 issue，将在源列表中移除。</li>
-  </ul>
+    <h2>编印方式</h2>
+    <p>定时抓取一组公开 RSS，去重、来源分级、重要性评分与分类后，<strong>再逐篇请求原文链接抓取正文纯文本</strong>，生成报纸式静态页面，由 GitHub Actions 自动部署到 GitHub Pages。无后端、无数据库、无服务器。</p>
 
-  <h2>更新与数据</h2>
-  <p>默认每天两次（UTC 04:17 / 12:17，即北京时间 12:17 / 20:17）由 <code>schedule</code> 触发，也支持在 Actions 页面手动 <code>Run workflow</code>。计划任务在平台高负载时可能延迟或被丢弃，因此本站不承诺实时性。</p>
-  <p>每次构建会输出 <a href="./data/health.json"><code>data/health.json</code></a>，记录每个源的存活状态与失败原因；归档按日期存放于 <code>data/daily/</code>，默认保留 180 天。</p>
+    <h2>内容边界（重要）</h2>
+    <ul>
+      <li>本刊<strong>抓取并展示原文正文纯文本</strong>，已超出「标题索引」范围，属于对他人作品的转载/复制使用。互联网媒体转载他人作品依法须经著作权人许可并支付报酬，并指明作者姓名、作品名称及作品来源；仅「单纯事实消息」不受著作权法保护，含独创性劳动的报道、通讯、特写不在其列。</li>
+      <li>本刊<strong>不改写标题、不改写正文、不洗稿、不缓存原文图片</strong>；每篇均标注来源、发布时间、原始 URL，并在正文前后重复署名声明。</li>
+      <li>《互联网新闻信息服务管理规定》要求转载遵守著作权法规、健全信息发布审核等制度；网信部门通报的典型违规中包含「发布国际时事信息未标注来源、无法溯源」。</li>
+      <li>新闻内容版权归原作者及原媒体所有，项目代码的 MIT 许可<strong>不覆盖新闻内容</strong>。权利方不希望被收录，可在仓库提 issue，将从源列表中移除。</li>
+      <li>本刊保持非商业、技术演示性质，不挂广告变现，不提供新闻采编服务。面向国内公开提供新闻信息服务或商业化使用前，需另行评估资质、备案与授权。</li>
+    </ul>
 
-  <h2>免责声明</h2>
-  <p>内容自动采集自第三方公开源，未经人工逐条核实，可能存在延迟、遗漏、错标或源站变动；涉及重大决策请回看原文并交叉验证。本站为技术演示性质的非商业聚合导读，不提供新闻采编服务，不用于商业交易。</p>
-</main>
-<footer class="site-footer"><div class="wrap"><p class="muted">GitHub Actions + GitHub Pages · 静态聚合导读</p></div></footer>
+    <h2>更新与数据</h2>
+    <p>默认每天两次（UTC 04:17 / 12:17，即北京时间 12:17 / 20:17）由 schedule 触发，也支持手动 Run workflow。平台高负载时计划任务可能延迟或被丢弃，本刊不承诺实时性。</p>
+    <p>轻量归档（标题、摘要、链接、分类）写入仓库 <code>content/data/</code> 作 Git 持久化；<strong>正文不写入 Git</strong>，仅随当期站点产物发布，避免仓库膨胀。源存活状态见 <a href="./data/health.json"><code>data/health.json</code></a>。</p>
+
+    <h2>免责声明</h2>
+    <p>正文自动采集自第三方公开页面，未经人工逐条核实，可能因源站改版、反爬或截断出现缺漏、错排；涉及重大决策请点击原文链接并交叉验证。</p>
+  </main>
+  <footer class="paper-footer"><div class="mast-rule"></div><p class="muted">寰宇中文报 · GitHub Actions + GitHub Pages</p></footer>
+</div>
 <script src="./js/main.js"></script>
 </body>
 </html>

@@ -3,65 +3,61 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>全球中文新闻导读</title>
-<meta name="description" content="自动聚合全球中文新闻的静态导读站：原标题、极短摘要、原文链接与来源署名。">
+<title>寰宇中文报 · 全球中文新闻</title>
+<meta name="description" content="全球中文新闻报纸式导读：自动采集、分类编排、原文可读。">
 <link rel="alternate" type="application/rss+xml" title="RSS 订阅" href="./rss.xml">
 <link rel="stylesheet" href="./css/style.css">
 </head>
 <body>
-<header class="site-header">
-  <div class="wrap header-inner">
-    <div class="brand">
-      <span class="brand-mark">闻</span>
-      <div>
-        <h1>全球中文新闻导读</h1>
-        <p class="tagline">自动采集 · 去重分类 · 只做导读，全文请看原文</p>
-      </div>
+<div class="paper">
+  <header class="masthead">
+    <div class="mast-top">
+      <span id="mast-date">—</span>
+      <span class="mast-motto">观天下 · 知中外</span>
+      <span id="mast-edition">第 — 期</span>
     </div>
-    <nav>
-      <a class="active" href="./index.html">今日</a>
-      <a href="./archive.html">归档</a>
-      <a href="./about.html">关于</a>
+    <div class="mast-title">寰宇中文报</div>
+    <div class="mast-sub">THE GLOBAL CHINESE NEWS&nbsp;&nbsp;·&nbsp;&nbsp;全球中文新闻自动采集刊</div>
+    <div class="mast-rule"></div>
+    <nav class="mast-nav">
+      <a class="active" href="./index.html">头版</a>
+      <a href="./archive.html">往期</a>
+      <a href="./about.html">刊例</a>
       <a href="./rss.xml">RSS</a>
-      <button id="theme-toggle" class="icon-btn" aria-label="切换明暗模式">◐</button>
+      <button id="theme-toggle" class="theme-btn" aria-label="切换夜间模式">夜读</button>
     </nav>
-  </div>
-</header>
+    <div class="mast-rule thin"></div>
+  </header>
 
-<main class="wrap">
-  <div id="demo-banner" class="notice hidden">当前展示的是<strong>演示数据</strong>（本地预览用）。推送到 GitHub 后由 Actions 抓取真实源。</div>
-  <div id="health-notice" class="notice hidden"></div>
+  <main>
+    <div id="demo-banner" class="notice hidden">当前为<strong>演示样张</strong>，推送到 GitHub 后由 Actions 抓取真实源。</div>
+    <div id="health-notice" class="notice hidden"></div>
 
-  <section class="stats" id="stats">
-    <div class="stat"><span class="stat-num" id="stat-count">—</span><span class="stat-label">今日条目</span></div>
-    <div class="stat"><span class="stat-num" id="stat-sources">—</span><span class="stat-label">有效来源</span></div>
-    <div class="stat"><span class="stat-num" id="stat-cats">—</span><span class="stat-label">内容分类</span></div>
-    <div class="stat"><span class="stat-num stat-time" id="stat-time">—</span><span class="stat-label">最后更新（北京时间）</span></div>
-  </section>
+    <section class="lead-section" id="lead-section"></section>
 
-  <section class="controls">
-    <input id="search" type="search" placeholder="搜索标题或摘要…" autocomplete="off">
-    <select id="source-filter"><option value="">全部来源</option></select>
-    <select id="region-filter"><option value="">全部地区</option></select>
-    <select id="sort">
-      <option value="score">按重要性</option>
-      <option value="time">按时间</option>
-      <option value="source">按来源</option>
-    </select>
-    <div class="chips" id="chips"></div>
-  </section>
+    <section class="controls">
+      <input id="search" type="search" placeholder="检索标题与正文…" autocomplete="off">
+      <select id="source-filter"><option value="">全部来源</option></select>
+      <select id="region-filter"><option value="">全部地区</option></select>
+      <select id="sort">
+        <option value="score">按重要度</option>
+        <option value="time">按时间</option>
+        <option value="source">按来源</option>
+      </select>
+      <div class="chips" id="chips"></div>
+    </section>
 
-  <p class="list-meta" id="list-meta">加载中…</p>
-  <div id="list" class="card-grid"></div>
-  <div id="empty" class="empty hidden">没有匹配的新闻，换个筛选条件试试。</div>
-</main>
+    <div class="section-head"><span>各版要目</span><span id="list-meta">加载中…</span></div>
+    <div id="list" class="columns"></div>
+    <div id="empty" class="empty hidden">本期无相符条目，请更换检索条件。</div>
+  </main>
 
-<footer class="site-footer">
-  <div class="wrap">
-    <p>本页仅展示原标题、极短摘要与原文链接，<strong>不转载全文</strong>；新闻内容版权归原作者及原媒体所有，署名与出处以卡片为准。</p>
-    <p class="muted">由 GitHub Actions + GitHub Pages 自动生成与发布 · <a href="./about.html">合规说明</a></p>
-  </div>
-</footer>
+  <footer class="paper-footer">
+    <div class="mast-rule"></div>
+    <p>本刊自动采集自公开 RSS 源并抓取原文正文，<strong>新闻内容版权归原作者及原媒体所有</strong>；每篇均标注原始出处与原文链接，未经人工逐条核实。</p>
+    <p class="muted">寰宇中文报 · 由 GitHub Actions 与 GitHub Pages 自动编印 · <a href="./about.html">刊例与合规说明</a></p>
+  </footer>
+</div>
 <script src="./js/main.js"></script>
 </body>
 </html>

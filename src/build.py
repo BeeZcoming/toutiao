@@ -1,16 +1,20 @@
 """
-构建入口：抓取 -> 归档 JSON -> 生成静态站点 dist/ -> 生成 rss.xml。
+构建入口：抓取 RSS -> 抓取原文正文 -> 轻量归档 JSON -> 生成报纸式静态站点 dist/ -> 生成 rss.xml。
 
+正文只随当期站点产物发布（dist/article/*.html），不写入 Git 归档，避免仓库膨胀。
 用法：
     python src/build.py                    # 正常抓取（CI 用这个）
-    python src/build.py --demo             # 用内置演示数据，本地无网络也能预览
-    python src/build.py --summary-limit 0  # 关闭摘要，只留标题+链接+署名
+    python src/build.py --demo             # 演示样张，本地无网络也能预览
+    python src/build.py --no-content       # 只抓 RSS，不抓正文（退回索引站形态）
+    python src/build.py --content-limit 0  # 不限制抓正文的篇数
     python src/build.py --days 90          # 归档保留 90 天
 """
 from __future__ import annotations
 
 import argparse
 import asyncio
+import hashlib
+import html
 import json
 import shutil
 import sys
@@ -27,36 +31,12 @@ SHANGHAI = timezone(timedelta(hours=8))
 DATA_DIR = ROOT / "content" / "data"
 DAILY_DIR = DATA_DIR / "daily"
 FRONTEND = ROOT / "frontend"
+TEMPLATE = FRONTEND / "article-template.html"
 DIST = ROOT / "dist"
 
 
 def iso_now() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
-
-
-def demo_items(now: datetime) -> list[dict]:
-    """仅用于本地预览与 CI 冒烟测试的演示条目，不代表真实新闻。"""
-    raw = [
-        ("多国领导人就区域合作议题举行会谈并发布联合声明", "国际", "联合早报", "中文国际", "新加坡", 16.0),
-        ("央行宣布下调基准利率，市场关注后续汇率走势", "财经", "FT中文网", "中文国际", "英国", 15.0),
-        ("研究团队发布新一代开源大模型，推理成本显著下降", "科技", "量子位", "财经科技", "中国大陆", 14.0),
-        ("联合国机构发布年度全球经济展望报告", "国际", "BBC News 中文", "中文国际", "英国", 13.0),
-        ("多地迎来强降雨天气，气象部门发布预警通报", "社会", "澎湃新闻", "中国大陆", "中国大陆", 12.0),
-        ("半导体厂商公布最新季度财报，营收创历史新高", "财经", "日经中文网", "中文国际", "日本", 11.5),
-        ("天文学家公布新一轮深空观测结果", "科学", "果壳", "科学科普", "中国大陆", 10.0),
-        ("亚洲区预选赛结束，两队获得晋级资格", "体育", "共同网", "中文国际", "日本", 9.0),
-    ]
-    out = []
-    for i, (title, cat, src, group, region, score) in enumerate(raw):
-        out.append({
-            "title": title,
-            "link": "https://example.com/demo-article-" + str(i + 1),
-            "summary": "这是演示摘要，仅用于预览排版效果；正式运行时摘要来自源站的简短描述字段。",
-            "source": src, "group": group, "region": region,
-            "published": (now - timedelta(hours=i * 2)).isoformat().replace("+00:00", "Z"),
-            "time_estimated": False, "category": cat, "score": score, "demo": True,
-        })
-    return out
 
 
 def write_json(path: Path, obj) -> None:
@@ -85,13 +65,42 @@ def prune_archive(days: int) -> None:
             f.unlink()
 
 
+def article_id(link: str) -> str:
+    return hashlib.sha1(link.encode("utf-8")).hexdigest()[:12]
+
+
+def render_article(it: dict, template: str) -> str:
+    e = html.escape
+    if it.get("paragraphs"):
+        body = '<div class="article-body">' + "".join(
+            f"<p>{e(p)}</p>" for p in it["paragraphs"]) + "</div>"
+    else:
+        body = ('<div class="no-content">本篇正文未能获取（源站反爬、改版或需登录），'
+                '请点击上方原文链接阅读。本站不缓存原文图片、不改写原文。</div>')
+    d = it.get("published") or iso_now()
+    try:
+        date = datetime.fromisoformat(d.replace("Z", "+00:00")).astimezone(SHANGHAI).strftime("%Y年%-m月%-d日")
+    except Exception:
+        date = d[:10]
+    repl = {
+        "TITLE": e(it["title"]), "SOURCE": e(it["source"]), "DATE": e(date),
+        "CATEGORY": e(it.get("category", "")), "REGION": e(it.get("region", "")),
+        "SCORE": e(str(it.get("score", ""))), "ORIGINAL_URL": e(it["link"]),
+        "BODY": body,
+    }
+    out = template
+    for k, v in repl.items():
+        out = out.replace("{{" + k + "}}", v)
+    return out
+
+
 def build_rss(items: list[dict], title: str, site_url: str) -> str:
     lines = [
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<rss version="2.0"><channel>',
         f"<title>{escape(title)}</title>",
         f"<link>{escape(site_url)}</link>",
-        "<description>全球中文新闻聚合导读：仅提供标题、极短摘要与原文链接，版权归原作者及原媒体所有</description>",
+        "<description>全球中文新闻报纸式聚合刊：标题、摘要、原文链接与来源署名；正文版权归原作者及原媒体所有</description>",
         "<language>zh-CN</language>",
         f"<lastBuildDate>{escape(iso_now())}</lastBuildDate>",
     ]
@@ -111,6 +120,37 @@ def build_rss(items: list[dict], title: str, site_url: str) -> str:
     return "\n".join(lines)
 
 
+def demo_items(now: datetime) -> list[dict]:
+    """仅用于本地预览与冒烟测试的演示条目，不代表真实新闻。"""
+    raw = [
+        ("多国领导人就区域合作议题举行会谈并发布联合声明", "国际", "联合早报", "中文国际", "新加坡", 16.0),
+        ("央行宣布下调基准利率，市场关注后续汇率走势", "财经", "FT中文网", "中文国际", "英国", 15.0),
+        ("研究团队发布新一代开源大模型，推理成本显著下降", "科技", "量子位", "财经科技", "中国大陆", 14.0),
+        ("联合国机构发布年度全球经济展望报告", "国际", "BBC News 中文", "中文国际", "英国", 13.0),
+        ("多地迎来强降雨天气，气象部门发布预警通报", "社会", "澎湃新闻", "中国大陆", "中国大陆", 12.0),
+        ("半导体厂商公布最新季度财报，营收创历史新高", "财经", "日经中文网", "中文国际", "日本", 11.5),
+        ("天文学家公布新一轮深空观测结果", "科学", "果壳", "科学科普", "中国大陆", 10.0),
+        ("亚洲区预选赛结束，两队获得晋级资格", "体育", "共同网", "中文国际", "日本", 9.0),
+    ]
+    out = []
+    for i, (title, cat, src, group, region, score) in enumerate(raw):
+        out.append({
+            "title": title,
+            "link": "https://example.com/demo-article-" + str(i + 1),
+            "summary": "这是演示摘要，仅用于预览报纸排版效果；正式运行时摘要来自源站的简短描述字段。",
+            "source": src, "group": group, "region": region,
+            "published": (now - timedelta(hours=i * 2)).isoformat().replace("+00:00", "Z"),
+            "time_estimated": False, "category": cat, "score": score, "demo": True,
+            "paragraphs": [
+                f"【演示正文】本段用于检验报纸式文章页的排版效果，对应条目「{title}」。正式运行时，这里的文字来自原文页面的纯文本段落，本站不改写、不缓存图片。",
+                "第二段演示文字。正文按段落缩进排版，首段带首字下沉，右侧与底部均保留原始出处、来源署名与原文链接，便于读者回到源站核对。",
+                "若某篇正文抓取失败，文章页会显示明确的降级提示并引导点击原文链接，而不会用摘要冒充正文。",
+            ],
+            "content_ok": True,
+        })
+    return out
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--demo", action="store_true", help="使用演示数据，不联网")
@@ -120,26 +160,40 @@ def main() -> int:
     ap.add_argument("--concurrency", type=int, default=8)
     ap.add_argument("--timeout", type=int, default=15)
     ap.add_argument("--max-per-source", type=int, default=30)
+    ap.add_argument("--no-content", action="store_true", help="不抓原文正文")
+    ap.add_argument("--content-limit", type=int, default=300, help="最多抓多少篇正文，0=不限")
+    ap.add_argument("--content-concurrency", type=int, default=6)
+    ap.add_argument("--content-timeout", type=int, default=12)
+    ap.add_argument("--content-max-chars", type=int, default=12000, help="单篇正文最大字符数")
     ap.add_argument("--site-url", default="", help="站点完整 URL，用于 rss.xml；留空则用相对地址")
-    ap.add_argument("--title", default="全球中文新闻导读")
+    ap.add_argument("--title", default="寰宇中文报")
     args = ap.parse_args()
 
     now = datetime.now(timezone.utc)
     today = datetime.now(SHANGHAI).date().isoformat()
+    want_content = not args.no_content
 
     if args.demo:
         items = demo_items(now)
         health = {"total_sources": 0, "ok": 0, "empty": 0, "failed": 0,
                   "sources": [], "note": "演示模式，未联网抓取"}
+        cstats = {"requested": len(items), "ok": len(items), "failed": 0}
     else:
-        items, health = asyncio.run(collect(
+        items, health, cstats = asyncio.run(collect(
             now, concurrency=args.concurrency, timeout=args.timeout,
             summary_limit=args.summary_limit, max_per_source=args.max_per_source,
-            min_score=args.min_score,
+            min_score=args.min_score, fetch_content=want_content,
+            content_limit=args.content_limit, content_concurrency=args.content_concurrency,
+            content_timeout=args.content_timeout, content_max_chars=args.content_max_chars,
         ))
+    if not want_content:
+        for it in items:
+            it.pop("paragraphs", None)
+        cstats = {"requested": 0, "ok": 0, "failed": 0}
     health["generated_at"] = iso_now()
+    health["content"] = cstats
 
-    # 抓取全失败（网络抖动 / 源集体 403）时沿用上次归档，避免站点被空数据清空
+    # 抓取全失败时沿用上次归档，避免站点被空数据清空
     stale = False
     if not args.demo and not items and (DATA_DIR / "news.json").exists():
         try:
@@ -151,15 +205,23 @@ def main() -> int:
             pass
     health["fallback"] = stale
 
-    # 归档（Git 持久化）
+    # 文章页路径写回条目；轻量归档剥离 paragraphs（正文只发到 dist，不进 Git）
+    for it in items:
+        it["article"] = f"article/{article_id(it['link'])}.html"
+        it["has_content"] = bool(it.get("paragraphs"))
+
+    def light(it: dict) -> dict:
+        return {k: v for k, v in it.items() if k != "paragraphs"}
+
+    lite = [light(i) for i in items]
     write_json(DATA_DIR / "news.json", {
-        "generated_at": iso_now(), "date": today, "count": len(items),
-        "sources": sorted({i["source"] for i in items}), "items": items,
-        "demo": bool(args.demo), "stale": stale,
+        "generated_at": iso_now(), "date": today, "count": len(lite),
+        "sources": sorted({i["source"] for i in lite}), "items": lite,
+        "demo": bool(args.demo), "stale": stale, "with_content": want_content,
     })
     if not stale:
         write_json(DAILY_DIR / f"{today}.json", {
-            "date": today, "generated_at": iso_now(), "count": len(items), "items": items,
+            "date": today, "generated_at": iso_now(), "count": len(lite), "items": lite,
         })
     write_json(DATA_DIR / "health.json", health)
     prune_archive(args.days)
@@ -170,15 +232,27 @@ def main() -> int:
     if DIST.exists():
         shutil.rmtree(DIST)
     copy_tree(FRONTEND, DIST)
+    (DIST / "article-template.html").unlink(missing_ok=True)
     (DIST / "data").mkdir(parents=True, exist_ok=True)
     for name in ("news.json", "archive.json", "health.json"):
         shutil.copyfile(DATA_DIR / name, DIST / "data" / name)
     copy_tree(DAILY_DIR, DIST / "data" / "daily")
+
+    # 逐篇生成静态文章页
+    (DIST / "article").mkdir(parents=True, exist_ok=True)
+    template = TEMPLATE.read_text(encoding="utf-8")
+    made = 0
+    for it in items:
+        p = DIST / it["article"]
+        p.write_text(render_article(it, template), encoding="utf-8")
+        made += 1
     (DIST / "rss.xml").write_text(
         build_rss(items, args.title, args.site_url or "./"), encoding="utf-8")
 
     print(f"[build] {today} 条目 {len(items)} 条 | 源健康 "
           f"ok={health['ok']} empty={health['empty']} failed={health['failed']} / {health['total_sources']}")
+    if want_content:
+        print(f"[content] 正文 {cstats['ok']}/{cstats['requested']} 篇成功，{cstats['failed']} 篇降级 | 生成文章页 {made} 个")
     if health.get("failed"):
         for h in health["sources"]:
             if h["status"] == "failed":

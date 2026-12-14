@@ -128,33 +128,117 @@ async def _fetch_one(session: aiohttp.ClientSession, src: dict, sem: asyncio.Sem
         health["ms"] = int((time.monotonic() - t0) * 1000)
 
 
+# —— 原文正文抓取 ——
+# 只取纯文本段落：不复制源站 HTML/样式/图片，不改写文字。
+CONTENT_SELECTORS = [
+    "article", "main", "[itemprop='articleBody']", ".article-content", ".post-content",
+    ".story-body", ".article-body", ".entry-content", "#article-body", "#content", ".content",
+]
+DROP_TAGS = ["script", "style", "nav", "header", "footer", "aside", "form", "iframe",
+             "noscript", "svg", "button", "select", "figure", "figcaption"]
+
+
+def parse_article_html(body: bytes, max_chars: int) -> list[str]:
+    """从文章页提取正文纯文本段落。源站改版时返回空列表，由文章页降级提示。"""
+    soup = BeautifulSoup(body, "html.parser")
+    for tag in soup(DROP_TAGS):
+        tag.decompose()
+    root = None
+    for sel in CONTENT_SELECTORS:
+        node = soup.select_one(sel)
+        if node and len(node.get_text(strip=True)) > 80:
+            root = node
+            break
+    if root is None:
+        root = soup.body or soup
+
+    paras: list[str] = []
+    for p in root.find_all(["p", "h2", "h3"]):
+        t = re.sub(r"\s+", " ", p.get_text(" ", strip=True)).strip()
+        if len(t) < 8 or t in paras:
+            continue
+        paras.append(t)
+        if sum(len(x) for x in paras) >= max_chars:
+            break
+    if len(paras) < 2:
+        raw = root.get_text("\n", strip=True)
+        paras = [re.sub(r"\s+", " ", x).strip() for x in raw.split("\n")
+                 if len(x.strip()) >= 12][:60]
+    out, total = [], 0
+    for t in paras:
+        if total + len(t) > max_chars:
+            out.append(t[:max(0, max_chars - total)] + "…（正文已截断，请见原文）")
+            break
+        out.append(t)
+        total += len(t)
+    return out
+
+
+async def enrich_content(session: aiohttp.ClientSession, items: list[dict], *,
+                         limit: int, concurrency: int, timeout: int,
+                         max_chars: int) -> dict:
+    """并发抓取正文，写回 item['paragraphs'] 与 item['content_ok']。单篇失败不影响其他条目。"""
+    targets = items[:limit] if limit > 0 else items
+    sem = asyncio.Semaphore(concurrency)
+    stats = {"requested": len(targets), "ok": 0, "failed": 0}
+
+    async def one(it: dict):
+        it.setdefault("paragraphs", [])
+        it["content_ok"] = False
+        try:
+            async with sem:
+                async with session.get(it["link"], timeout=aiohttp.ClientTimeout(total=timeout)) as resp:
+                    resp.raise_for_status()
+                    body = await resp.read()
+            paras = parse_article_html(body, max_chars)
+            if paras:
+                it["paragraphs"] = paras
+                it["content_ok"] = True
+                stats["ok"] += 1
+            else:
+                stats["failed"] += 1
+        except Exception:
+            stats["failed"] += 1
+
+    await asyncio.gather(*[one(it) for it in targets])
+    return stats
+
+
 async def collect(now: datetime, *, concurrency: int = 8, timeout: int = 15,
                   summary_limit: int = 120, max_per_source: int = 30,
-                  min_score: float = 6.0) -> tuple[list[dict], dict]:
+                  min_score: float = 6.0, fetch_content: bool = True,
+                  content_limit: int = 300, content_concurrency: int = 6,
+                  content_timeout: int = 12, content_max_chars: int = 12000) -> tuple[list[dict], dict, dict]:
     enabled = [s for s in SOURCES if s.get("enabled", True)]
     sem = asyncio.Semaphore(concurrency)
     headers = {"User-Agent": UA, "Accept": "application/rss+xml, application/xml, text/xml, */*"}
+    def dedupe(results) -> list[dict]:
+        seen_titles: set[str] = set()
+        seen_urls: set[str] = set()
+        out: list[dict] = []
+        for batch, _ in results:
+            for it in batch:
+                if it["_title_key"] and (it["_title_key"] in seen_titles or it["_url_key"] in seen_urls):
+                    continue
+                seen_titles.add(it["_title_key"])
+                seen_urls.add(it["_url_key"])
+                if it["score"] < min_score:
+                    continue
+                it.pop("_title_key")
+                it.pop("_url_key")
+                out.append(it)
+        out.sort(key=lambda x: (x["score"], x["published"]), reverse=True)
+        return out
+
     async with aiohttp.ClientSession(headers=headers) as session:
         results = await asyncio.gather(*[
             _fetch_one(session, s, sem, now, timeout, summary_limit, max_per_source) for s in enabled
         ])
-
-    seen_titles: set[str] = set()
-    seen_urls: set[str] = set()
-    items: list[dict] = []
-    for batch, _ in results:
-        for it in batch:
-            if it["_title_key"] and (it["_title_key"] in seen_titles or it["_url_key"] in seen_urls):
-                continue
-            seen_titles.add(it["_title_key"])
-            seen_urls.add(it["_url_key"])
-            if it["score"] < min_score:
-                continue
-            it.pop("_title_key")
-            it.pop("_url_key")
-            items.append(it)
-
-    items.sort(key=lambda x: (x["score"], x["published"]), reverse=True)
+        items = dedupe(results)
+        content_stats = (await enrich_content(
+            session, items, limit=content_limit, concurrency=content_concurrency,
+            timeout=content_timeout, max_chars=content_max_chars,
+        )) if fetch_content and items else {"requested": 0, "ok": 0, "failed": 0}
 
     health_list = [h for _, h in results]
     health = {
@@ -164,4 +248,4 @@ async def collect(now: datetime, *, concurrency: int = 8, timeout: int = 15,
         "failed": sum(1 for h in health_list if h["status"] == "failed"),
         "sources": sorted(health_list, key=lambda h: (h["status"] != "failed", h["name"])),
     }
-    return items, health
+    return items, health, content_stats

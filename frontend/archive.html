@@ -7,16 +7,28 @@
 <link rel="stylesheet" href="./css/style.css">
 </head>
 <body>
+<div id="site-bar" class="site-bar">
+  <div class="bar-inner">
+    <a class="bar-brand" href="./index.html">寰宇中文报</a>
+    <nav class="bar-nav" aria-label="主导航">
+      <a href="./index.html">头版</a><a href="./archive.html" class="active">往期</a>
+      <a href="./about.html">刊例</a><a href="./rss.xml">RSS</a>
+    </nav>
+    <div class="bar-tools">
+      <select data-font-family class="font-sel" aria-label="选择字体">
+        <option value="song">宋体</option><option value="hei">黑体</option>
+        <option value="kai">楷体</option><option value="system">系统</option>
+      </select>
+      <button id="theme-toggle" class="theme-btn" aria-label="切换夜间模式">夜读</button>
+    </div>
+  </div>
+  <div class="scroll-progressbar"><div id="scroll-progress-bar"></div></div>
+</div>
 <div class="paper">
   <header class="masthead">
     <div class="mast-top"><span>往期合订</span><span class="mast-motto">观天下 · 知中外</span><span>ARCHIVE</span></div>
     <div class="mast-title small"><a href="./index.html">寰宇中文报</a></div>
     <div class="mast-rule"></div>
-    <nav class="mast-nav">
-      <a href="./index.html">头版</a><a class="active" href="./archive.html">往期</a>
-      <a href="./about.html">刊例</a><a href="./rss.xml">RSS</a>
-      <button id="theme-toggle" class="theme-btn" aria-label="切换夜间模式">夜读</button>
-    </nav>
     <div class="mast-rule thin"></div>
   </header>
   <main>
@@ -29,6 +41,7 @@
   </main>
   <footer class="paper-footer"><div class="mast-rule"></div><p class="muted">新闻内容版权归原作者及原媒体所有。</p></footer>
 </div>
+<script src="./js/shell.js"></script>
 <script src="./js/main.js"></script>
 <script src="./js/archive.js"></script>
 </body>

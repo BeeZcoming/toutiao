@@ -4,40 +4,92 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{TITLE}} · 寰宇中文报</title>
+<link rel="alternate" type="application/rss+xml" title="RSS 订阅" href="../rss.xml">
 <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
+<div id="site-bar" class="site-bar">
+  <div class="bar-inner">
+    <a class="bar-brand" href="../index.html">寰宇中文报</a>
+    <nav class="bar-nav" aria-label="主导航">
+      <a href="../index.html">头版</a><a href="../archive.html">往期</a>
+      <a href="../about.html">刊例</a>
+    </nav>
+    <div class="bar-tools">
+      <select data-font-family class="font-sel" aria-label="选择字体">
+        <option value="song">宋体</option><option value="hei">黑体</option>
+        <option value="kai">楷体</option><option value="system">系统</option>
+      </select>
+      <button id="theme-toggle" class="theme-btn" aria-label="切换夜间模式">夜读</button>
+    </div>
+  </div>
+  <div class="scroll-progressbar"><div id="scroll-progress-bar"></div></div>
+</div>
 <div class="paper">
   <header class="masthead">
     <div class="mast-top">
       <span>{{DATE}}</span>
       <span class="mast-motto">观天下 · 知中外</span>
-      <span>{{CATEGORY}}版</span>
+      <span>{{CATEGORY}}版 · 第 {{POS}}/{{TOTAL}} 篇</span>
     </div>
     <div class="mast-title small"><a href="../index.html">寰宇中文报</a></div>
     <div class="mast-rule"></div>
-    <nav class="mast-nav">
-      <a href="../index.html">头版</a>
-      <a href="../archive.html">往期</a>
-      <a href="../about.html">刊例</a>
-      <button id="theme-toggle" class="theme-btn" aria-label="切换夜间模式">夜读</button>
-    </nav>
     <div class="mast-rule thin"></div>
   </header>
 
-  <main class="article-page">
+  <main class="article-page" data-prev="{{PREV_URL}}" data-next="{{NEXT_URL}}" data-pos="{{POS}}" data-total="{{TOTAL}}">
+    <!-- 桌面工具条：窄屏隐藏，全部操作收进底栏 -->
+    <div class="read-toolbar">
+      <button class="read-btn" data-nav="prev">← 上一篇</button>
+      <span id="read-progress" class="read-progress-text">第 {{POS}} / {{TOTAL}} 篇</span>
+      <button class="read-btn" data-nav="next">下一篇 →</button>
+      <select class="read-sel jump-sel" data-jump aria-label="跳到某篇"><option value="">本期目录…</option></select>
+      <span class="read-sep"></span>
+      <span class="read-font-label">字号</span>
+      <button class="read-btn small" data-font-size="-1" aria-label="缩小字号">A−</button>
+      <button class="read-btn small" data-font-size="1" aria-label="放大字号">A＋</button>
+      <select class="read-sel" data-font-family aria-label="选择字体">
+        <option value="song">宋体</option>
+        <option value="hei">黑体</option>
+        <option value="kai">楷体</option>
+        <option value="system">系统</option>
+      </select>
+      <span class="read-sep"></span>
+      <button class="read-btn tts-main" data-tts="toggle" aria-pressed="false">▶ 朗读</button>
+      <button class="read-btn listen-main" data-listen aria-pressed="false">🎧 听报</button>
+      <button class="read-btn small" data-tts="pause" aria-label="暂停或继续朗读" disabled>⏸</button>
+      <button class="read-btn small" data-tts="stop" aria-label="停止朗读">■</button>
+      <select class="read-sel" data-tts-rate aria-label="语速">
+        <option value="0.8">0.8×</option>
+        <option value="1" selected>1.0×</option>
+        <option value="1.2">1.2×</option>
+        <option value="1.4">1.4×</option>
+      </select>
+      <select class="read-sel" data-tts-voice aria-label="音色"><option value="">自动音色</option></select>
+      <button class="read-btn auto-btn" data-listen-auto aria-pressed="false" title="读完自动翻到下一篇">连读</button>
+      <select class="read-sel" data-sleep-timer aria-label="定时停止">
+        <option value="0">不定时</option>
+        <option value="15">15 分钟</option>
+        <option value="30">30 分钟</option>
+        <option value="60">60 分钟</option>
+      </select>
+    </div>
+    <div class="read-progressbar"><div id="read-progress-bar"></div></div>
+    <div class="read-hint">← → 翻篇 · 空格 暂停 · L 朗读 · Esc 回头版 · <span id="tts-status">待朗读 · 本机合成</span></div>
+
     <div class="article-kicker">{{CATEGORY}} · {{REGION}}</div>
     <h1 class="article-title">{{TITLE}}</h1>
     <div class="article-byline">
       <span class="source">{{SOURCE}}</span>
       <span>{{DATE}}</span>
-      <span> importance ★ {{SCORE}}</span>
+      <span>重要度 ★ {{SCORE}}</span>
     </div>
     <div class="mast-rule thin"></div>
     <p class="original-link">原文出处：<a href="{{ORIGINAL_URL}}" target="_blank" rel="noopener noreferrer">{{ORIGINAL_URL}}</a> ↗</p>
+    {{IMAGE_BLOCK}}
     {{BODY}}
     <div class="mast-rule thin"></div>
-    <p class="article-note">以上正文自动采集自第三方公开来源，版权归原作者及原媒体所有；如与原文有出入，请以原文链接为准。本页不缓存原文图片。</p>
+    <p class="article-note">以上正文自动采集自第三方公开来源，版权归原作者及原媒体所有；配图仅热链引用、不下载不缓存。如与原文有出入，请以原文链接为准。朗读只读标题与正文，不读摘要。</p>
     <p><a class="back-link" href="../index.html">← 返回头版</a></p>
   </main>
 
@@ -45,7 +97,48 @@
     <div class="mast-rule"></div>
     <p class="muted">寰宇中文报 · 自动编印 · <a href="../about.html">刊例与合规说明</a></p>
   </footer>
+
+  <!-- 手机端：所有按钮集中到底栏拇指区 -->
+  <div id="tts-dock" class="tts-dock hidden" role="group" aria-label="听报控制">
+    <div class="dock-row">
+      <button class="tts-dock-btn primary" data-listen id="listen-m" aria-pressed="false">🎧 听报</button>
+      <button class="tts-dock-btn" data-tts="pause" aria-label="暂停或继续朗读" disabled>⏸</button>
+      <button class="tts-dock-btn" data-tts="stop" aria-label="停止朗读">■</button>
+      <button class="tts-dock-btn" data-listen-auto aria-pressed="false">连读</button>
+      <select class="tts-dock-sel" data-tts-rate aria-label="语速">
+        <option value="0.8">0.8×</option>
+        <option value="1" selected>1.0×</option>
+        <option value="1.2">1.2×</option>
+        <option value="1.4">1.4×</option>
+      </select>
+    </div>
+    <div class="dock-row secondary">
+      <button class="tts-dock-btn icon" data-nav="prev" aria-label="上一篇">←</button>
+      <button class="tts-dock-btn icon" data-nav="next" aria-label="下一篇">→</button>
+      <button class="tts-dock-btn" data-font-size="-1" aria-label="缩小字号">A−</button>
+      <button class="tts-dock-btn" data-font-size="1" aria-label="放大字号">A＋</button>
+      <select class="tts-dock-sel" data-font-family aria-label="字体">
+        <option value="song">宋体</option>
+        <option value="hei">黑体</option>
+        <option value="kai">楷体</option>
+        <option value="system">系统</option>
+      </select>
+      <select class="tts-dock-sel wide" data-jump aria-label="本期目录"><option value="">目录…</option></select>
+      <select class="tts-dock-sel" data-sleep-timer aria-label="定时停止">
+        <option value="0">不定时</option>
+        <option value="15">15 分</option>
+        <option value="30">30 分</option>
+        <option value="60">60 分</option>
+      </select>
+      <a class="tts-dock-btn" href="../index.html">头版</a>
+    </div>
+    <div class="dock-status"><span id="tts-status-m">待朗读 · 本机合成</span><span id="read-progress-m">第 {{POS}} / {{TOTAL}} 篇</span></div>
+  </div>
+
+  <div id="listen-toast" class="listen-toast hidden"></div>
+  <div id="resume-hint" class="resume-hint hidden">连读已跳转到本篇，浏览器可能要求再点一次「▶ 朗读」继续发声。</div>
 </div>
-<script src="../js/main.js"></script>
+<script src="../js/shell.js"></script>
+<script src="../js/article.js"></script>
 </body>
 </html>

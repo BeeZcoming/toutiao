@@ -21,8 +21,9 @@ jobs:
   # 抓取、归档、产物上传照常完成，日志里能清楚区分「构建挂了」还是「部署被拒」。
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 30   # 逐篇抓正文比只抓 RSS 慢，留足余量
     permissions:
-      contents: write   # 归档数据回推
+      contents: write   # 归档数据回推（轻量 JSON，不含正文）
       pages: write      # configure-pages 需要
     steps:
       - uses: actions/checkout@v4
@@ -42,7 +43,9 @@ jobs:
           if [ "${{ inputs.demo }}" = "true" ]; then
             python src/build.py --demo
           else
-            python src/build.py
+            python src/build.py \
+              --content-limit 200 --content-concurrency 8 \
+              --content-timeout 10 --content-max-chars 10000
           fi
 
       # 归档回推属于锦上添花：dist/ 已生成，任何 git 冲突都不得阻断产物上传。

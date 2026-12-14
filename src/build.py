@@ -18,6 +18,7 @@ import html
 import json
 import shutil
 import sys
+import urllib.parse
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from xml.sax.saxutils import escape
@@ -69,7 +70,21 @@ def article_id(link: str) -> str:
     return hashlib.sha1(link.encode("utf-8")).hexdigest()[:12]
 
 
-def render_article(it: dict, template: str) -> str:
+def image_block(url: str, source: str, cls: str = "news-figure") -> str:
+    """只输出原图热链，不下载、不缓存、不改写；失败时由 onerror 隐藏整块。"""
+    if not url:
+        return ""
+    e = html.escape
+    return (f'<figure class="{e(cls)}">'
+            f'<img src="{e(url)}" alt="原文配图" loading="lazy" decoding="async" '
+            f'referrerpolicy="no-referrer" '
+            f'onerror="this.closest(\'figure\').style.display=\'none\'">'
+            f'<figcaption>图片来源：{e(source)} · 版权归原媒体所有，本站不缓存图片</figcaption>'
+            f'</figure>')
+
+
+def render_article(it: dict, template: str, *, pos: int = 1, total: int = 1,
+                   prev_url: str = "", next_url: str = "") -> str:
     e = html.escape
     if it.get("paragraphs"):
         body = '<div class="article-body">' + "".join(
@@ -86,6 +101,9 @@ def render_article(it: dict, template: str) -> str:
         "TITLE": e(it["title"]), "SOURCE": e(it["source"]), "DATE": e(date),
         "CATEGORY": e(it.get("category", "")), "REGION": e(it.get("region", "")),
         "SCORE": e(str(it.get("score", ""))), "ORIGINAL_URL": e(it["link"]),
+        "IMAGE_BLOCK": image_block(it.get("image", ""), it["source"]),
+        "POS": str(pos), "TOTAL": str(total),
+        "PREV_URL": e(prev_url), "NEXT_URL": e(next_url),
         "BODY": body,
     }
     out = template
@@ -132,17 +150,27 @@ def demo_items(now: datetime) -> list[dict]:
         ("天文学家公布新一轮深空观测结果", "科学", "果壳", "科学科普", "中国大陆", 10.0),
         ("亚洲区预选赛结束，两队获得晋级资格", "体育", "共同网", "中文国际", "日本", 9.0),
     ]
+    # 演示配图用内嵌 SVG（不联网、不引用第三方图片）；正式运行时 image 是原图 HTTPS 地址
+    demo_img = ("data:image/svg+xml;charset=utf-8," + urllib.parse.quote(
+        '<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360">'
+        '<rect width="640" height="360" fill="#ded6c2"/>'
+        '<rect x="24" y="24" width="592" height="312" fill="none" stroke="#8e2318" stroke-width="3"/>'
+        '<text x="320" y="175" text-anchor="middle" font-size="30" fill="#4a473f" '
+        'font-family="serif">寰宇中文报 · 演示配图</text>'
+        '<text x="320" y="215" text-anchor="middle" font-size="16" fill="#7a7466" '
+        'font-family="serif">正式运行时显示原文配图（热链，不缓存）</text></svg>', safe=""))
     out = []
     for i, (title, cat, src, group, region, score) in enumerate(raw):
         out.append({
             "title": title,
             "link": "https://example.com/demo-article-" + str(i + 1),
+            "image": demo_img,
             "summary": "这是演示摘要，仅用于预览报纸排版效果；正式运行时摘要来自源站的简短描述字段。",
             "source": src, "group": group, "region": region,
             "published": (now - timedelta(hours=i * 2)).isoformat().replace("+00:00", "Z"),
             "time_estimated": False, "category": cat, "score": score, "demo": True,
             "paragraphs": [
-                f"【演示正文】本段用于检验报纸式文章页的排版效果，对应条目「{title}」。正式运行时，这里的文字来自原文页面的纯文本段落，本站不改写、不缓存图片。",
+                f"演示正文：本段用于检验报纸式文章页的排版效果，对应条目「{title}」。正式运行时，这里的文字来自原文页面的纯文本段落，本站不改写、不缓存图片。",
                 "第二段演示文字。正文按段落缩进排版，首段带首字下沉，右侧与底部均保留原始出处、来源署名与原文链接，便于读者回到源站核对。",
                 "若某篇正文抓取失败，文章页会显示明确的降级提示并引导点击原文链接，而不会用摘要冒充正文。",
             ],
@@ -161,6 +189,7 @@ def main() -> int:
     ap.add_argument("--timeout", type=int, default=15)
     ap.add_argument("--max-per-source", type=int, default=30)
     ap.add_argument("--no-content", action="store_true", help="不抓原文正文")
+    ap.add_argument("--no-images", action="store_true", help="不引用原文配图（纯文字刊）")
     ap.add_argument("--content-limit", type=int, default=300, help="最多抓多少篇正文，0=不限")
     ap.add_argument("--content-concurrency", type=int, default=6)
     ap.add_argument("--content-timeout", type=int, default=12)
@@ -172,12 +201,13 @@ def main() -> int:
     now = datetime.now(timezone.utc)
     today = datetime.now(SHANGHAI).date().isoformat()
     want_content = not args.no_content
+    want_images = not args.no_images
 
     if args.demo:
         items = demo_items(now)
         health = {"total_sources": 0, "ok": 0, "empty": 0, "failed": 0,
                   "sources": [], "note": "演示模式，未联网抓取"}
-        cstats = {"requested": len(items), "ok": len(items), "failed": 0}
+        cstats = {"requested": len(items), "ok": len(items), "failed": 0, "images": 0}
     else:
         items, health, cstats = asyncio.run(collect(
             now, concurrency=args.concurrency, timeout=args.timeout,
@@ -185,11 +215,17 @@ def main() -> int:
             min_score=args.min_score, fetch_content=want_content,
             content_limit=args.content_limit, content_concurrency=args.content_concurrency,
             content_timeout=args.content_timeout, content_max_chars=args.content_max_chars,
+            with_images=want_images,
         ))
     if not want_content:
         for it in items:
             it.pop("paragraphs", None)
-        cstats = {"requested": 0, "ok": 0, "failed": 0}
+        cstats["requested"] = cstats["ok"] = cstats["failed"] = 0
+    if not want_images:
+        for it in items:
+            it["image"] = ""
+    cstats["images"] = sum(1 for it in items if it.get("image"))
+    cstats["image_mode"] = "hotlink" if want_images else "off"
     health["generated_at"] = iso_now()
     health["content"] = cstats
 
@@ -218,6 +254,7 @@ def main() -> int:
         "generated_at": iso_now(), "date": today, "count": len(lite),
         "sources": sorted({i["source"] for i in lite}), "items": lite,
         "demo": bool(args.demo), "stale": stale, "with_content": want_content,
+        "with_images": want_images, "image_mode": cstats["image_mode"],
     })
     if not stale:
         write_json(DAILY_DIR / f"{today}.json", {
@@ -244,7 +281,7 @@ def main() -> int:
         "source": it["source"], "category": it.get("category", ""),
         "region": it.get("region", ""), "published": it["published"],
         "score": it["score"], "summary": it.get("summary", ""),
-        "paragraphs": it.get("paragraphs", []),
+        "image": it.get("image", ""), "paragraphs": it.get("paragraphs", []),
     } for it in items]
     write_json(DIST / "data" / "reading.json", {
         "generated_at": iso_now(), "date": today, "count": len(reading),
@@ -255,9 +292,13 @@ def main() -> int:
     (DIST / "article").mkdir(parents=True, exist_ok=True)
     template = TEMPLATE.read_text(encoding="utf-8")
     made = 0
-    for it in items:
+    total = len(items)
+    for idx, it in enumerate(items):
+        prev_url = f"./{Path(items[idx - 1]['article']).name}" if idx > 0 else ""
+        next_url = f"./{Path(items[idx + 1]['article']).name}" if idx + 1 < total else ""
         p = DIST / it["article"]
-        p.write_text(render_article(it, template), encoding="utf-8")
+        p.write_text(render_article(it, template, pos=idx + 1, total=total,
+                                   prev_url=prev_url, next_url=next_url), encoding="utf-8")
         made += 1
     (DIST / "rss.xml").write_text(
         build_rss(items, args.title, args.site_url or "./"), encoding="utf-8")
@@ -266,6 +307,8 @@ def main() -> int:
           f"ok={health['ok']} empty={health['empty']} failed={health['failed']} / {health['total_sources']}")
     if want_content:
         print(f"[content] 正文 {cstats['ok']}/{cstats['requested']} 篇成功，{cstats['failed']} 篇降级 | 生成文章页 {made} 个")
+    mode_note = "仅热链引用、不下载不缓存" if want_images else "已关闭配图"
+    print(f"[images] 配图 {cstats['images']}/{len(items)} 条（{cstats['image_mode']}：{mode_note}）")
     if health.get("failed"):
         for h in health["sources"]:
             if h["status"] == "failed":

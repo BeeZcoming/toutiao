@@ -76,6 +76,62 @@ def score_item(title: str, src: dict, ts: datetime, now: datetime) -> int:
     return round(src["weight"] * 2 + hits * 2 + recency, 1)
 
 
+IMAGE_EXT = (".jpg", ".jpeg", ".png", ".webp", ".gif", ".avif")
+
+
+def _looks_like_image(url: str) -> bool:
+    """粗判图片地址：只看 URL 形态，不发起请求、不下载文件。"""
+    u = (url or "").strip()
+    if not u.startswith("https://"):   # 只收 HTTPS，避免 Pages 混合内容被拦
+        return False
+    low = u.lower()
+    return any(ext in low for ext in IMAGE_EXT) or "/image/" in low or "image" in low.split("?")[0][-24:]
+
+
+def feed_image(entry: dict, summary_html: str = "") -> str:
+    """从 RSS 自带字段提取配图 URL。只记录地址，不下载、不缓存图片文件。"""
+    cands: list[str] = []
+    for key in ("media_content", "media_thumbnail"):
+        for m in entry.get(key) or []:
+            if isinstance(m, dict) and m.get("url"):
+                cands.append(m["url"])
+    for lk in entry.get("links") or []:
+        if isinstance(lk, dict) and (lk.get("rel") == "enclosure" or "image" in (lk.get("type") or "")):
+            if lk.get("href"):
+                cands.append(lk["href"])
+    enc = entry.get("enclosure")
+    if isinstance(enc, dict) and enc.get("href"):
+        cands.append(enc["href"])
+    if summary_html:
+        try:
+            img = BeautifulSoup(summary_html, "html.parser").find("img")
+            if img and img.get("src"):
+                cands.append(img["src"])
+        except Exception:
+            pass
+    for c in cands:
+        if _looks_like_image(c):
+            return c.strip()
+    return ""
+
+
+def article_image(body: bytes) -> str:
+    """从文章页 og:image / twitter:image 补一张配图地址，复用已抓的正文响应。"""
+    try:
+        soup = BeautifulSoup(body, "html.parser")
+    except Exception:
+        return ""
+    cands = []
+    for m in soup.select('meta[property="og:image"], meta[property="og:image:url"], '
+                        'meta[name="twitter:image"], meta[name="twitter:image:src"]'):
+        if m.get("content"):
+            cands.append(m["content"])
+    for c in cands:
+        if _looks_like_image(c):
+            return c.strip()
+    return ""
+
+
 def parse_feed(body: bytes, src: dict, now: datetime, summary_limit: int, max_per_source: int) -> list[dict]:
     feed = feedparser.parse(body)
     out: list[dict] = []
@@ -87,10 +143,12 @@ def parse_feed(body: bytes, src: dict, now: datetime, summary_limit: int, max_pe
         ts, estimated = _entry_time(e)
         if ts is None:
             ts, estimated = now, True
-        summary = _clean_text(e.get("summary") or e.get("description") or "", summary_limit)
+        raw_summary = e.get("summary") or e.get("description") or ""
+        summary = _clean_text(raw_summary, summary_limit)
         out.append({
             "title": title,
             "link": link,
+            "image": feed_image(e, raw_summary),
             "summary": summary,
             "source": src["name"],
             "group": src["group"],
@@ -176,11 +234,11 @@ def parse_article_html(body: bytes, max_chars: int) -> list[str]:
 
 async def enrich_content(session: aiohttp.ClientSession, items: list[dict], *,
                          limit: int, concurrency: int, timeout: int,
-                         max_chars: int) -> dict:
+                         max_chars: int, with_images: bool = True) -> dict:
     """并发抓取正文，写回 item['paragraphs'] 与 item['content_ok']。单篇失败不影响其他条目。"""
     targets = items[:limit] if limit > 0 else items
     sem = asyncio.Semaphore(concurrency)
-    stats = {"requested": len(targets), "ok": 0, "failed": 0}
+    stats = {"requested": len(targets), "ok": 0, "failed": 0, "images": 0}
 
     async def one(it: dict):
         it.setdefault("paragraphs", [])
@@ -190,6 +248,8 @@ async def enrich_content(session: aiohttp.ClientSession, items: list[dict], *,
                 async with session.get(it["link"], timeout=aiohttp.ClientTimeout(total=timeout)) as resp:
                     resp.raise_for_status()
                     body = await resp.read()
+            if with_images and not it.get("image"):
+                it["image"] = article_image(body)
             paras = parse_article_html(body, max_chars)
             if paras:
                 it["paragraphs"] = paras
@@ -208,7 +268,8 @@ async def collect(now: datetime, *, concurrency: int = 8, timeout: int = 15,
                   summary_limit: int = 120, max_per_source: int = 30,
                   min_score: float = 6.0, fetch_content: bool = True,
                   content_limit: int = 300, content_concurrency: int = 6,
-                  content_timeout: int = 12, content_max_chars: int = 12000) -> tuple[list[dict], dict, dict]:
+                  content_timeout: int = 12, content_max_chars: int = 12000,
+                  with_images: bool = True) -> tuple[list[dict], dict, dict]:
     enabled = [s for s in SOURCES if s.get("enabled", True)]
     sem = asyncio.Semaphore(concurrency)
     headers = {"User-Agent": UA, "Accept": "application/rss+xml, application/xml, text/xml, */*"}
@@ -237,8 +298,13 @@ async def collect(now: datetime, *, concurrency: int = 8, timeout: int = 15,
         items = dedupe(results)
         content_stats = (await enrich_content(
             session, items, limit=content_limit, concurrency=content_concurrency,
-            timeout=content_timeout, max_chars=content_max_chars,
-        )) if fetch_content and items else {"requested": 0, "ok": 0, "failed": 0}
+            timeout=content_timeout, max_chars=content_max_chars, with_images=with_images,
+        )) if fetch_content and items else {"requested": 0, "ok": 0, "failed": 0, "images": 0}
+        if not with_images:
+            for it in items:
+                it["image"] = ""
+        content_stats["images"] = sum(1 for it in items if it.get("image"))
+        content_stats["image_mode"] = "hotlink" if with_images else "off"
 
     health_list = [h for _, h in results]
     health = {

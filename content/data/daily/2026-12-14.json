@@ -1,8 +1,23 @@
 {
   "date": "2026-12-14",
-  "generated_at": "2026-12-14T08:11:58Z",
+  "generated_at": "2026-12-14T08:29:26Z",
   "count": 252,
   "items": [
+    {
+      "title": "G20峰会：特朗普如何将迈阿密变成全球政治中心",
+      "link": "https://www.bbc.com/zhongwen/articles/cmly7rj5k085o/simp#0",
+      "summary": "图像来源， Getty Images 特朗普出席在其私人海湖庄园俱乐部举行的活动 Article Information Author, 阿耶伦·奥利瓦 （Ayelén Oliva） Role, BBC 西语组 Reporting from…",
+      "source": "BBC News 中文",
+      "group": "中文国际",
+      "region": "英国",
+      "published": "2026-12-14T08:13:02Z",
+      "time_estimated": false,
+      "category": "时政",
+      "score": 18.0,
+      "content_ok": true,
+      "article": "article/1bf9cebe7ea2.html",
+      "has_content": true
+    },
     {
       "title": "习近平赴美出席G20峰会：接机规格、贸易、AI、能源等四大看点",
       "link": "https://www.bbc.com/zhongwen/articles/cqevrm89mlyro/simp#1",
@@ -13,7 +28,7 @@
       "published": "2026-12-14T07:43:02Z",
       "time_estimated": false,
       "category": "时政",
-      "score": 18.0,
+      "score": 17.9,
       "content_ok": true,
       "article": "article/251c0b82b525.html",
       "has_content": true
@@ -73,7 +88,7 @@
       "published": "2026-12-14T07:43:02Z",
       "time_estimated": false,
       "category": "科学",
-      "score": 16.0,
+      "score": 15.9,
       "content_ok": true,
       "article": "article/728c78076829.html",
       "has_content": true
@@ -88,7 +103,7 @@
       "published": "2026-12-14T07:43:02Z",
       "time_estimated": false,
       "category": "科技",
-      "score": 16.0,
+      "score": 15.9,
       "content_ok": true,
       "article": "article/52538c03a76e.html",
       "has_content": true
@@ -178,7 +193,7 @@
       "published": "2026-12-14T04:07:02Z",
       "time_estimated": false,
       "category": "军事",
-      "score": 15.7,
+      "score": 15.6,
       "content_ok": true,
       "article": "article/d2425a8e0720.html",
       "has_content": true
@@ -253,7 +268,7 @@
       "published": "2026-12-14T03:04:03Z",
       "time_estimated": false,
       "category": "社会",
-      "score": 15.6,
+      "score": 15.5,
       "content_ok": true,
       "article": "article/15d406926e27.html",
       "has_content": true
@@ -358,7 +373,7 @@
       "published": "2026-12-13T10:13:02Z",
       "time_estimated": false,
       "category": "其他",
-      "score": 14.2,
+      "score": 14.1,
       "content_ok": true,
       "article": "article/f09ff2b2a91b.html",
       "has_content": true
@@ -418,7 +433,7 @@
       "published": "2026-12-14T07:39:36Z",
       "time_estimated": false,
       "category": "科技",
-      "score": 14.0,
+      "score": 13.9,
       "content_ok": true,
       "article": "article/91239811eff4.html",
       "has_content": true
@@ -598,7 +613,7 @@
       "published": "2026-12-14T06:38:54Z",
       "time_estimated": false,
       "category": "其他",
-      "score": 13.9,
+      "score": 13.8,
       "content_ok": true,
       "article": "article/a8443e68bb22.html",
       "has_content": true
@@ -613,7 +628,7 @@
       "published": "2026-12-14T06:34:03Z",
       "time_estimated": false,
       "category": "时政",
-      "score": 13.9,
+      "score": 13.8,
       "content_ok": true,
       "article": "article/a962034b79fa.html",
       "has_content": true
@@ -628,7 +643,7 @@
       "published": "2026-12-14T06:34:03Z",
       "time_estimated": false,
       "category": "国际",
-      "score": 13.9,
+      "score": 13.8,
       "content_ok": true,
       "article": "article/03dd0f8a3581.html",
       "has_content": true
@@ -643,7 +658,7 @@
       "published": "2026-12-14T06:34:03Z",
       "time_estimated": false,
       "category": "国际",
-      "score": 13.9,
+      "score": 13.8,
       "content_ok": true,
       "article": "article/89197ecd3c78.html",
       "has_content": true
@@ -748,7 +763,7 @@
       "published": "2026-12-14T04:04:04Z",
       "time_estimated": false,
       "category": "其他",
-      "score": 13.7,
+      "score": 13.6,
       "content_ok": true,
       "article": "article/d64794a1337e.html",
       "has_content": true
@@ -763,7 +778,7 @@
       "published": "2026-12-14T04:04:04Z",
       "time_estimated": false,
       "category": "国际",
-      "score": 13.7,
+      "score": 13.6,
       "content_ok": true,
       "article": "article/808fd3fa71fa.html",
       "has_content": true
@@ -778,7 +793,7 @@
       "published": "2026-12-14T04:04:04Z",
       "time_estimated": false,
       "category": "时政",
-      "score": 13.7,
+      "score": 13.6,
       "content_ok": true,
       "article": "article/d838e8614daf.html",
       "has_content": true
@@ -829,21 +844,6 @@
       "has_content": true
     },
     {
-      "title": "川普考慮讓伊凡卡任駐聯合國大使　稱可讓世界和平",
-      "link": "https://www.cna.com.tw/news/aopl/202612140039.aspx",
-      "summary": "（中央社邁阿密13日綜合外電報導）美國總統川普談到下一任駐聯合國大使人選時，拋出一個新名字：他的女兒伊凡卡（Ivanka Trump），還說「她會表現得很出色，全世界都會和平」。 「紐約郵報」（New York Post）報導，他今天提到下…",
-      "source": "中央社",
-      "group": "中文国际",
-      "region": "中国台湾",
-      "published": "2026-12-14T03:04:03Z",
-      "time_estimated": false,
-      "category": "其他",
-      "score": 13.6,
-      "content_ok": true,
-      "article": "article/95d185531edf.html",
-      "has_content": true
-    },
-    {
       "title": "美国国防部称中国测试新型太空武器，可击中卫星",
       "link": "https://www.bbc.com/zhongwen/articles/cw3dg0nl3ym0o/simp#3",
       "summary": "图像来源， Getty Images The US had long warned about efforts by China and Russia to militarise space Article Information Auth…",
@@ -871,6 +871,21 @@
       "score": 13.6,
       "content_ok": true,
       "article": "article/19e1048ac676.html",
+      "has_content": true
+    },
+    {
+      "title": "川普考慮讓伊凡卡任駐聯合國大使　稱可讓世界和平",
+      "link": "https://www.cna.com.tw/news/aopl/202612140039.aspx",
+      "summary": "（中央社邁阿密13日綜合外電報導）美國總統川普談到下一任駐聯合國大使人選時，拋出一個新名字：他的女兒伊凡卡（Ivanka Trump），還說「她會表現得很出色，全世界都會和平」。 「紐約郵報」（New York Post）報導，他今天提到下…",
+      "source": "中央社",
+      "group": "中文国际",
+      "region": "中国台湾",
+      "published": "2026-12-14T03:04:03Z",
+      "time_estimated": false,
+      "category": "其他",
+      "score": 13.5,
+      "content_ok": true,
+      "article": "article/95d185531edf.html",
       "has_content": true
     },
     {
@@ -913,7 +928,7 @@
       "published": "2026-12-14T00:34:03Z",
       "time_estimated": false,
       "category": "其他",
-      "score": 13.4,
+      "score": 13.3,
       "content_ok": true,
       "article": "article/efb132af49a7.html",
       "has_content": true
@@ -958,7 +973,7 @@
       "published": "2026-12-13T22:04:03Z",
       "time_estimated": false,
       "category": "时政",
-      "score": 13.2,
+      "score": 13.1,
       "content_ok": true,
       "article": "article/cfdc3f3bbc32.html",
       "has_content": true
@@ -1114,51 +1129,6 @@
       "has_content": true
     },
     {
-      "title": "某厂子系 2nm 性能旗舰外围配置曝光，预计为小米 REDMI K100 系列",
-      "link": "https://www.ithome.com/1/041/571.htm",
-      "summary": "IT之家 12 月 14 日消息，博主 @数码闲聊站 今日曝光某厂子系 2nm 性能旗舰，预计归属小米 REDMI K100 系列。 据其爆料，该机除了搭载顶级屏，还配备双 1115 系对称式双扬声器 + 相对大尺寸马达，带来硬件级新联调，…",
-      "source": "IT之家",
-      "group": "财经科技",
-      "region": "中国大陆",
-      "published": "2026-12-14T07:52:42Z",
-      "time_estimated": false,
-      "category": "科技",
-      "score": 12.0,
-      "content_ok": true,
-      "article": "article/db0804a3e27c.html",
-      "has_content": true
-    },
-    {
-      "title": "三星新款 25W Qi2.2 三合一无线充电器曝光：可同时充 Galaxy 手机、手表、耳机",
-      "link": "https://www.ithome.com/1/041/570.htm",
-      "summary": "IT之家 12 月 14 日消息，据科技媒体 Android Authority 今天报道，三星新款 25W Qi 2.2 三合一无线充电器近日现身 FCC（美国联邦通信委员会）认证数据库，预计将与 Galaxy S27 系列手机一同发布。…",
-      "source": "IT之家",
-      "group": "财经科技",
-      "region": "中国大陆",
-      "published": "2026-12-14T07:46:02Z",
-      "time_estimated": false,
-      "category": "科技",
-      "score": 12.0,
-      "content_ok": true,
-      "article": "article/156da4be5948.html",
-      "has_content": true
-    },
-    {
-      "title": "微星 PRO MAX OLED 271UPJW12 显示器上市：TCL 华星面板，4999 元",
-      "link": "https://www.ithome.com/1/041/569.htm",
-      "summary": "IT之家 12 月 14 日消息，电商平台已有微星 PRO MAX OLED 271UPJW12 显示器上架，售价 4,999 元。这一型号 采用 TCL 华星喷墨打印 (IJP) OLED 面板 ，拥有 RGB 条纹子像素排列， 支持 U…",
-      "source": "IT之家",
-      "group": "财经科技",
-      "region": "中国大陆",
-      "published": "2026-12-14T07:45:32Z",
-      "time_estimated": false,
-      "category": "财经",
-      "score": 12.0,
-      "content_ok": true,
-      "article": "article/a004574fba1a.html",
-      "has_content": true
-    },
-    {
       "title": "德语媒体：从珠海航展看中国军力",
       "link": "https://www.dw.com/zh/德语媒体：从珠海航展看中国军力/a-80169973",
       "summary": "null 媒体看中国 2026-12-08T14:35:53.760Z 德语媒体：从珠海航展看中国军力 （德国之声中文网）《日报》评论写道，珠海航空展向世界发出了一个明确的信号：中国已经拥有一支高度现代化的军队，而且仍在大规模扩充军备。这篇…",
@@ -1276,6 +1246,51 @@
       "score": 12.0,
       "content_ok": true,
       "article": "article/b393bedfa87e.html",
+      "has_content": true
+    },
+    {
+      "title": "某厂子系 2nm 性能旗舰外围配置曝光，预计为小米 REDMI K100 系列",
+      "link": "https://www.ithome.com/1/041/571.htm",
+      "summary": "IT之家 12 月 14 日消息，博主 @数码闲聊站 今日曝光某厂子系 2nm 性能旗舰，预计归属小米 REDMI K100 系列。 据其爆料，该机除了搭载顶级屏，还配备双 1115 系对称式双扬声器 + 相对大尺寸马达，带来硬件级新联调，…",
+      "source": "IT之家",
+      "group": "财经科技",
+      "region": "中国大陆",
+      "published": "2026-12-14T07:52:42Z",
+      "time_estimated": false,
+      "category": "科技",
+      "score": 11.9,
+      "content_ok": true,
+      "article": "article/db0804a3e27c.html",
+      "has_content": true
+    },
+    {
+      "title": "三星新款 25W Qi2.2 三合一无线充电器曝光：可同时充 Galaxy 手机、手表、耳机",
+      "link": "https://www.ithome.com/1/041/570.htm",
+      "summary": "IT之家 12 月 14 日消息，据科技媒体 Android Authority 今天报道，三星新款 25W Qi 2.2 三合一无线充电器近日现身 FCC（美国联邦通信委员会）认证数据库，预计将与 Galaxy S27 系列手机一同发布。…",
+      "source": "IT之家",
+      "group": "财经科技",
+      "region": "中国大陆",
+      "published": "2026-12-14T07:46:02Z",
+      "time_estimated": false,
+      "category": "科技",
+      "score": 11.9,
+      "content_ok": true,
+      "article": "article/156da4be5948.html",
+      "has_content": true
+    },
+    {
+      "title": "微星 PRO MAX OLED 271UPJW12 显示器上市：TCL 华星面板，4999 元",
+      "link": "https://www.ithome.com/1/041/569.htm",
+      "summary": "IT之家 12 月 14 日消息，电商平台已有微星 PRO MAX OLED 271UPJW12 显示器上架，售价 4,999 元。这一型号 采用 TCL 华星喷墨打印 (IJP) OLED 面板 ，拥有 RGB 条纹子像素排列， 支持 U…",
+      "source": "IT之家",
+      "group": "财经科技",
+      "region": "中国大陆",
+      "published": "2026-12-14T07:45:32Z",
+      "time_estimated": false,
+      "category": "财经",
+      "score": 11.9,
+      "content_ok": true,
+      "article": "article/a004574fba1a.html",
       "has_content": true
     },
     {
@@ -1498,7 +1513,7 @@
       "published": "2026-12-14T06:37:57Z",
       "time_estimated": false,
       "category": "科技",
-      "score": 11.9,
+      "score": 11.8,
       "content_ok": true,
       "article": "article/496b603b6803.html",
       "has_content": true
@@ -1513,7 +1528,7 @@
       "published": "2026-12-14T04:16:04Z",
       "time_estimated": false,
       "category": "国际",
-      "score": 11.7,
+      "score": 11.6,
       "content_ok": true,
       "article": "article/dbb417db1673.html",
       "has_content": true
@@ -1528,7 +1543,7 @@
       "published": "2026-12-14T04:12:13Z",
       "time_estimated": false,
       "category": "科技",
-      "score": 11.7,
+      "score": 11.6,
       "content_ok": true,
       "article": "article/6afd3161278f.html",
       "has_content": true
@@ -1543,7 +1558,7 @@
       "published": "2026-12-14T04:10:55Z",
       "time_estimated": false,
       "category": "科技",
-      "score": 11.7,
+      "score": 11.6,
       "content_ok": true,
       "article": "article/e6ac26dd91e5.html",
       "has_content": true
@@ -1693,7 +1708,7 @@
       "published": "2026-12-12T16:17:04Z",
       "time_estimated": false,
       "category": "其他",
-      "score": 10.7,
+      "score": 10.6,
       "content_ok": true,
       "article": "article/0e54888e4800.html",
       "has_content": true
@@ -1756,21 +1771,6 @@
       "score": 10.6,
       "content_ok": true,
       "article": "article/701eb1a0bac4.html",
-      "has_content": true
-    },
-    {
-      "title": "艾森科特成为以色列新总理 将如何改变这个国家？",
-      "link": "https://www.bbc.com/zhongwen/articles/cwp83ldeym1xo/simp#1",
-      "summary": "图像来源， Reuters 以色列前军方首长将领导以色列史上最多元化的执政联盟。 Article Information Author, 露西·威廉姆森（Lucy Williamson） Role, BBC中东事务记者 Reporting …",
-      "source": "BBC News 中文",
-      "group": "中文国际",
-      "region": "英国",
-      "published": "2026-12-11T13:13:02Z",
-      "time_estimated": false,
-      "category": "国际",
-      "score": 10.4,
-      "content_ok": true,
-      "article": "article/ab1312bc49a3.html",
       "has_content": true
     },
     {
@@ -2359,21 +2359,6 @@
       "has_content": true
     },
     {
-      "title": "刚刚，OpenAI 宣称攻克重磅数学猜想，比黎曼猜想还惊喜",
-      "link": "https://www.ifanr.com/1700755?utm_source=rss&utm_medium=rss&utm_campaign",
-      "summary": "GitHub 快成「野生数学顶刊」了 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。",
-      "source": "爱范儿",
-      "group": "财经科技",
-      "region": "中国大陆",
-      "published": "2026-12-13T03:00:08Z",
-      "time_estimated": false,
-      "category": "科技",
-      "score": 9.6,
-      "content_ok": true,
-      "article": "article/e9a5b36733d0.html",
-      "has_content": true
-    },
-    {
       "title": "不靠摆拍留住氛围，vivo S70 旗舰版用「光」重塑人像质感",
       "link": "https://sspai.com/post/120610",
       "summary": "常年与王家卫合作的摄影指导杜可风，在接受《FilmandDigitalTimes》采访时，把灯光比作空间里的「风水」，他认为光线是最容易操控的元素，可以用来营造舒适感，而演员一旦因此和空间有了默契，动 ... 查看全文",
@@ -2386,6 +2371,21 @@
       "score": 9.5,
       "content_ok": true,
       "article": "article/601ccd809549.html",
+      "has_content": true
+    },
+    {
+      "title": "刚刚，OpenAI 宣称攻克重磅数学猜想，比黎曼猜想还惊喜",
+      "link": "https://www.ifanr.com/1700755?utm_source=rss&utm_medium=rss&utm_campaign",
+      "summary": "GitHub 快成「野生数学顶刊」了 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。",
+      "source": "爱范儿",
+      "group": "财经科技",
+      "region": "中国大陆",
+      "published": "2026-12-13T03:00:08Z",
+      "time_estimated": false,
+      "category": "科技",
+      "score": 9.5,
+      "content_ok": true,
+      "article": "article/e9a5b36733d0.html",
       "has_content": true
     },
     {
@@ -2428,7 +2428,7 @@
       "published": "2026-12-11T17:20:08Z",
       "time_estimated": false,
       "category": "时政",
-      "score": 8.8,
+      "score": 8.7,
       "content_ok": true,
       "article": "article/ca1aebfb800e.html",
       "has_content": true
@@ -3237,7 +3237,7 @@
       "published": "2026-12-12T04:08:33Z",
       "time_estimated": false,
       "category": "其他",
-      "score": 7.7,
+      "score": 7.6,
       "article": "article/80789f2fa234.html",
       "has_content": false
     },
@@ -3251,7 +3251,7 @@
       "published": "2026-12-13T02:48:46Z",
       "time_estimated": false,
       "category": "财经",
-      "score": 7.6,
+      "score": 7.5,
       "article": "article/8993ac0940ea.html",
       "has_content": false
     },
@@ -3293,7 +3293,7 @@
       "published": "2026-12-11T14:50:17Z",
       "time_estimated": false,
       "category": "科学",
-      "score": 6.6,
+      "score": 6.5,
       "article": "article/e11510d29b12.html",
       "has_content": false
     },
@@ -3349,22 +3349,8 @@
       "published": "2026-12-11T10:00:14Z",
       "time_estimated": false,
       "category": "科技",
-      "score": 6.2,
-      "article": "article/a87e99ebd22f.html",
-      "has_content": false
-    },
-    {
-      "title": "Claude 之父卷入「窃书」丑闻，柯达却想给人类文明留份「底稿」",
-      "link": "https://www.ifanr.com/1700605?utm_source=rss&utm_medium=rss&utm_campaign",
-      "summary": "我们总要为后人留下一条能够溯流而上的路。 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。",
-      "source": "爱范儿",
-      "group": "财经科技",
-      "region": "中国大陆",
-      "published": "2026-12-11T08:56:09Z",
-      "time_estimated": false,
-      "category": "文化",
       "score": 6.1,
-      "article": "article/efb319b88482.html",
+      "article": "article/a87e99ebd22f.html",
       "has_content": false
     },
     {
@@ -3379,6 +3365,20 @@
       "category": "其他",
       "score": 6.0,
       "article": "article/f7bc131bccf7.html",
+      "has_content": false
+    },
+    {
+      "title": "Claude 之父卷入「窃书」丑闻，柯达却想给人类文明留份「底稿」",
+      "link": "https://www.ifanr.com/1700605?utm_source=rss&utm_medium=rss&utm_campaign",
+      "summary": "我们总要为后人留下一条能够溯流而上的路。 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。",
+      "source": "爱范儿",
+      "group": "财经科技",
+      "region": "中国大陆",
+      "published": "2026-12-11T08:56:09Z",
+      "time_estimated": false,
+      "category": "文化",
+      "score": 6.0,
+      "article": "article/efb319b88482.html",
       "has_content": false
     },
     {

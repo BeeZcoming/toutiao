@@ -153,6 +153,148 @@ code { font-family: ui-monospace, monospace; font-size: 12px; background: var(--
 .paper-footer p { margin: 6px 0; }
 .paper-footer a { color: var(--red); text-decoration: underline; }
 
+/* —— 视图切换与版面疏密 —— */
+.view-tab { background: transparent; border: none; border-bottom: 2px solid transparent;
+  color: inherit; font-family: var(--sans); font-size: 13px; letter-spacing: 2px;
+  padding: 2px 0; cursor: pointer; }
+.view-tab:hover, .view-tab.active { color: var(--red); border-bottom-color: var(--red); }
+/* 疏朗（默认）：少一栏、行距与留白放大、隐藏次要元信息 */
+body[data-density="loose"] .columns { column-count: 2; column-gap: 34px; }
+body[data-density="loose"] .entry { padding: 16px 0 18px; }
+body[data-density="loose"] .entry h3 { font-size: 18px; line-height: 1.7; }
+body[data-density="loose"] .entry .summary { font-size: 13.5px; line-height: 1.85; }
+body[data-density="loose"] .entry-foot .score,
+body[data-density="loose"] .entry-foot span:nth-child(4) { display: none; }
+body[data-density="loose"] .lead-title { letter-spacing: 2px; }
+body[data-density="loose"] .lead-summary { line-height: 2; }
+
+/* —— 搜索 —— */
+.search-wrap { position: relative; flex: 1 1 260px; }
+.search-wrap input { width: 100%; padding-right: 30px; }
+.search-clear { position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+  background: transparent; border: none; color: var(--muted); font-size: 18px;
+  line-height: 1; cursor: pointer; padding: 0 6px; font-family: var(--sans); }
+.search-clear:hover { color: var(--red); }
+mark { background: #f2d98b; color: var(--ink); padding: 0 1px; }
+html[data-theme="dark"] mark { background: #7a5f22; color: #fff6e2; }
+.hit-snippet { font-size: 11.5px; color: var(--muted); font-family: var(--sans);
+  margin: 0 0 6px; padding-left: 8px; border-left: 2px solid var(--red); line-height: 1.6; }
+.hit-snippet mark { background: #f2d98b; }
+html[data-theme="dark"] .hit-snippet mark { background: #7a5f22; }
+
+/* —— 读报视图 —— */
+.read-link.as-btn, .read-lead { background: transparent; border: none; padding: 0;
+  font-family: var(--sans); font-size: 11px; color: var(--red); cursor: pointer;
+  margin-left: 8px; }
+.read-lead { display: inline-block; margin: 4px 0 0; font-size: 12px;
+  border-bottom: 1px solid var(--red); }
+.read-link.as-btn:hover, .read-lead:hover { text-decoration: underline; }
+
+.read-toolbar { display: flex; align-items: center; justify-content: center; gap: 10px;
+  flex-wrap: wrap; border-top: 3px double var(--line-heavy);
+  border-bottom: 1px solid var(--line); padding: 10px 0; font-family: var(--sans); }
+.read-btn { background: transparent; border: 1px solid var(--line); color: var(--ink-soft);
+  font-family: var(--sans); font-size: 12px; letter-spacing: 1px; padding: 4px 12px;
+  cursor: pointer; border-radius: 2px; }
+.read-btn:hover:not(:disabled) { border-color: var(--red); color: var(--red); }
+.read-btn:disabled { opacity: .35; cursor: default; }
+.read-btn.small { padding: 3px 8px; }
+#read-progress { font-size: 12px; color: var(--muted); min-width: 74px; text-align: center; }
+.read-sep { width: 1px; height: 18px; background: var(--line); }
+.read-font-label { font-size: 11px; color: var(--muted); letter-spacing: 1px; }
+.read-hint { text-align: center; font-family: var(--sans); font-size: 10.5px;
+  color: var(--muted); letter-spacing: 1px; padding: 8px 0 0; }
+
+.reading-sheet { max-width: 720px; margin: 22px auto 10px; --read-size: 18px; }
+.read-kicker { font-family: var(--sans); font-size: 11px; letter-spacing: 4px;
+  color: var(--red); text-align: center; }
+.read-title { font-size: clamp(26px, 4vw, 38px); line-height: 1.5; font-weight: 800;
+  text-align: center; letter-spacing: 1px; margin: 12px 0 14px; }
+.read-title a:hover { color: var(--red); }
+.read-byline { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;
+  font-family: var(--sans); font-size: 11.5px; color: var(--muted); }
+.read-byline .source { color: var(--red); font-family: var(--serif); font-size: 15px; font-weight: 700; }
+.read-original { font-family: var(--sans); font-size: 11px; color: var(--muted);
+  word-break: break-all; background: var(--paper-2); border-left: 3px solid var(--red);
+  padding: 8px 12px; margin-top: 18px; }
+.read-original a { color: var(--red); text-decoration: underline; }
+.read-body { font-size: var(--read-size); line-height: 2.15; margin: 26px 0; }
+.read-body p { text-indent: 2em; margin: 0 0 16px; }
+.read-body p:first-of-type::first-letter { font-size: 2.3em; font-weight: 700;
+  float: left; line-height: 1; margin: 6px 6px 0 0; color: var(--red); }
+.read-note { font-family: var(--sans); font-size: 11.5px; color: var(--muted);
+  line-height: 1.9; border-top: 1px solid var(--line); padding-top: 12px; }
+.read-bottom { text-align: center; margin: 24px 0 6px; }
+.read-bottom .read-btn { padding: 7px 22px; }
+
+/* 朗读控件与正在朗读的段落 */
+.read-sel { background: transparent; border: 1px solid var(--line); color: var(--ink-soft);
+  font-family: var(--sans); font-size: 11.5px; padding: 4px 6px; border-radius: 2px;
+  max-width: 150px; outline: none; }
+.read-sel option { background: var(--paper); color: var(--ink); }
+.tts-main { border-color: var(--red); color: var(--red); min-width: 78px; }
+.tts-main.on { background: var(--red); color: var(--paper); border-color: var(--red); }
+html[data-theme="dark"] .tts-main.on { color: #fff6e2; }
+#tts-status { color: var(--muted); }
+#tts-status.warn { color: var(--red); }
+.reading-sheet .read-body p.speaking-now {
+  background: var(--paper-2);
+  box-shadow: inset 3px 0 0 var(--red);
+  padding: 6px 10px 6px 12px;
+  border-radius: 2px;
+  transition: background .2s;
+}
+.reading-sheet .read-body p.speaking-now mark { background: #f2d98b; }
+html[data-theme="dark"] .reading-sheet .read-body p.speaking-now mark { background: #7a5f22; }
+
+/* —— 手机端朗读底栏（拇指区） —— */
+.tts-dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+  display: flex; align-items: center; gap: 8px;
+  padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px));
+  background: var(--paper); border-top: 3px double var(--line-heavy);
+  box-shadow: 0 -6px 18px rgba(30,25,15,.10); }
+.tts-dock.hidden { display: none; }
+.tts-dock-btn { min-height: 44px; min-width: 44px; padding: 0 12px;
+  background: transparent; border: 1px solid var(--line); color: var(--ink-soft);
+  font-family: var(--sans); font-size: 13px; border-radius: 3px; cursor: pointer;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.tts-dock-btn.primary { flex: 0 0 auto; min-width: 92px; font-weight: 700;
+  border-color: var(--red); color: var(--red); }
+.tts-dock-btn.primary.on { background: var(--red); color: var(--paper); }
+html[data-theme="dark"] .tts-dock-btn.primary.on { color: #fff6e2; }
+.tts-dock-btn:disabled { opacity: .35; }
+.tts-dock-btn:active { background: var(--paper-2); }
+.tts-dock-sel { min-height: 44px; max-width: 82px; background: transparent;
+  border: 1px solid var(--line); color: var(--ink-soft); font-family: var(--sans);
+  font-size: 12px; padding: 0 6px; border-radius: 3px; }
+.tts-dock-sel option { background: var(--paper); color: var(--ink); }
+.tts-dock-status { margin-left: auto; font-family: var(--sans); font-size: 11px;
+  color: var(--muted); line-height: 1.4; text-align: right; max-width: 110px; }
+.tts-dock-status.warn { color: var(--red); }
+body.dock-on .reading-sheet { padding-bottom: 96px; }
+body.dock-on .paper-footer { padding-bottom: 76px; }
+
+@media (max-width: 860px) {
+  body[data-density="loose"] .columns { column-count: 2; }
+  .reading-sheet { --read-size: 17px; }
+  .read-btn { min-height: 40px; }
+}
+@media (max-width: 560px) {
+  body[data-density="loose"] .columns, .columns { column-count: 1; }
+  .read-toolbar { gap: 6px; flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start;
+    -webkit-overflow-scrolling: touch; scrollbar-width: none; padding: 8px 0; }
+  .read-toolbar::-webkit-scrollbar { display: none; }
+  .read-toolbar > * { flex: 0 0 auto; }
+  .read-sep, .read-font-label, .read-hint { display: none; }
+  /* 窄屏工具条只留翻页/字号/回头版，朗读交给固定底栏 */
+  .read-toolbar > [data-tts], .read-toolbar > [data-tts-rate], .read-toolbar > [data-tts-voice] { display: none; }
+  .read-btn { min-height: 44px; font-size: 12.5px; }
+  .read-title { font-size: 27px; }
+  .read-body { line-height: 2; }
+  .reading-sheet { margin-top: 16px; }
+  .tts-dock { display: flex; }
+}
+
 @media (max-width: 860px) {
   .paper { padding: 0 18px 24px; }
   .columns { column-count: 2; }

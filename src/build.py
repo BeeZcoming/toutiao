@@ -247,7 +247,11 @@ def main() -> int:
         it["has_content"] = bool(it.get("paragraphs"))
 
     def light(it: dict) -> dict:
-        return {k: v for k, v in it.items() if k != "paragraphs"}
+        out = {k: v for k, v in it.items() if k != "paragraphs"}
+        # 阅读时长按实际抓到的正文字符数估算（中文约 400 字/分钟），无正文则不显示
+        chars = sum(len(p) for p in it.get("paragraphs", []))
+        out["read_minutes"] = max(1, round(chars / 400)) if chars else 0
+        return out
 
     lite = [light(i) for i in items]
     write_json(DATA_DIR / "news.json", {

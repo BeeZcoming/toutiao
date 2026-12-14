@@ -111,6 +111,21 @@ function entryHTML(it, kw, parMap) {
   </article>`;
 }
 
+/* 板块化条目：左缩略图 + 右标题/摘要/署名，横排一行，像报纸分版的「文配图」 */
+function boardItemHTML(it) {
+  const local = it.article ? `./${it.article}` : it.link;
+  const sum = (it.summary || '').slice(0, 52);
+  return `<article class="bitem">
+    <a class="bitem-hit" href="${esc(local)}" aria-label="阅读全文：${esc(it.title)}"></a>
+    ${thumbHTML(it.image, it.source)}
+    <div class="bitem-text">
+      <h4><a href="${esc(local)}">${esc(it.title)}</a></h4>
+      ${sum ? `<p class="bitem-sum">${esc(sum)}${(it.summary || '').length > 52 ? '…' : ''}</p>` : ''}
+      <div class="bitem-foot"><span class="source">${esc(it.source)}</span>${it.read_minutes ? `<span>${esc(it.read_minutes)} 分钟阅读</span>` : ''}</div>
+    </div>
+  </article>`;
+}
+
 async function initIndex() {
   const list = document.getElementById('list');
   if (!list) return;
@@ -128,7 +143,6 @@ async function initIndex() {
   const items = data.items || [];
   const sources = [...new Set(items.map(i => i.source))].sort();
   const regions = [...new Set(items.map(i => i.region).filter(Boolean))].sort();
-  const cats = [...new Set(items.map(i => i.category))];
   const parMap = new Map((reading?.items || []).map(r => [r.article, r.paragraphs || []]));
 
   const dt = new Date(data.generated_at || Date.now());
@@ -149,57 +163,155 @@ async function initIndex() {
     n.classList.remove('hidden');
   }
 
-  // 头条
+  // 头版主区：主条「左图 + 右文」+ 次条窄栏，全部取自真实条目，不造编辑栏目
   if (items.length) {
     const lead = items[0];
     const local = lead.article ? `./${lead.article}` : lead.link;
+    const second = items[1];
+    const slocal = second ? (second.article ? `./${second.article}` : second.link) : '';
     document.getElementById('lead-section').innerHTML = `
-      <div class="lead-kicker">◆ 今 日 头 条 ◆ ${esc(lead.category)} · ${esc(lead.region || '')}</div>
-      <h2 class="lead-title"><a href="${esc(local)}">${esc(lead.title)}</a></h2>
-      ${figureHTML(lead.image, lead.source, 'lead-figure')}
-      <div class="lead-deck">
-        <div class="lead-summary">${esc(lead.summary || '点击标题阅读全文，详情页可选朗读与听报。')}</div>
-        <div class="lead-meta">
-          <span class="source">${esc(lead.source)}</span>
-          <span>发布时间 ${esc(bjTime(lead.published))}</span>
-          <span>重要度 ★ ${esc(lead.score)}</span>
-          <a class="lead-enter" href="${esc(local)}">阅读全文 →</a>
+      <div class="lead-grid">
+        <div class="lead-main">
+          <div class="lead-photo">${figureHTML(lead.image, lead.source, 'lead-figure')}</div>
+          <div class="lead-copy">
+            <div class="lead-kicker">◆ 今 日 头 条 ◆ ${esc(lead.category)}${lead.region ? ' · ' + esc(lead.region) : ''}</div>
+            <h2 class="lead-title"><a href="${esc(local)}">${esc(lead.title)}</a></h2>
+            <p class="lead-summary">${esc(lead.summary || '点击标题阅读全文，详情页可选朗读与听报。')}</p>
+            <div class="lead-meta">
+              <span class="source">${esc(lead.source)}</span>
+              <span>发布时间 ${esc(bjTime(lead.published))}</span>
+              ${lead.read_minutes ? `<span>${esc(lead.read_minutes)} 分钟阅读</span>` : ''}
+              <a class="lead-enter" href="${esc(local)}">阅读全文 →</a>
+            </div>
+          </div>
         </div>
+        ${second ? `<aside class="lead-side">
+          <div class="side-label">今日次条 · ${esc(second.category)}</div>
+          ${figureHTML(second.image, second.source, 'side-figure')}
+          <h3><a href="${esc(slocal)}">${esc(second.title)}</a></h3>
+          ${second.summary ? `<p class="side-summary">${esc(second.summary.slice(0, 58))}${second.summary.length > 58 ? '…' : ''}</p>` : ''}
+          <div class="side-foot"><span class="source">${esc(second.source)}</span>
+            <a href="${esc(slocal)}">阅读全文 →</a></div>
+        </aside>` : ''}
       </div>`;
   }
 
   fillSelect(document.getElementById('source-filter'), sources);
   fillSelect(document.getElementById('region-filter'), regions);
 
+  // 分类 chips 由 shell.js 渲染在固定顶栏，这里只消费选中状态
   const chips = document.getElementById('chips');
-  ['全部', ...cats].forEach((c, idx) => {
-    const b = document.createElement('button');
-    b.className = 'chip' + (idx === 0 ? ' active' : '');
-    b.textContent = c;
-    b.dataset.cat = c;
-    b.onclick = () => {
-      chips.querySelectorAll('.chip').forEach(x => x.classList.remove('active'));
-      b.classList.add('active');
-      render();
-    };
-    chips.appendChild(b);
-  });
-
+  const urlCat = new URLSearchParams(location.search).get('cat');
+  if (urlCat && chips) {
+    [...chips.querySelectorAll('.chip')].forEach(c => c.classList.toggle('active', c.dataset.cat === urlCat));
+  }
   const q = document.getElementById('search');
   const clear = document.getElementById('search-clear');
   const sf = document.getElementById('source-filter');
   const rf = document.getElementById('region-filter');
   const sort = document.getElementById('sort');
-  [q, sf, rf, sort].forEach(el => el.addEventListener('input', render));
-  clear.onclick = () => { q.value = ''; render(); q.focus(); };
+  const sections = document.getElementById('sections');
+  const titleEl = document.getElementById('section-title');
+  [q, sf, rf, sort].forEach(el => el.addEventListener('input', () => { forceResult = !!hasQuery(); render(); }));
+  clear.onclick = () => { q.value = ''; forceResult = false; render(); q.focus(); };
+
+  const CAT_ORDER = ['时政', '国际', '财经', '科技', '科学', '军事', '社会', '体育', '文化'];
+  const PER_BOARD = 4;
+  let forceResult = false;
+
+  function hasQuery() {
+    return !!(q.value.trim() || sf.value || rf.value || sort.value !== 'score');
+  }
+  function activeCat() {
+    const active = chips.querySelector('.chip.active');
+    // 顶栏分类条异步加载时先读 URL，避免「已高亮但没生效」的时序差
+    return active ? active.dataset.cat
+      : (new URLSearchParams(location.search).get('cat') || '全部');
+  }
+
+  /* 板块化头版：按分类分块，三栏排布，每块内几条横排图文条目 */
+  function renderBoards() {
+    const used = new Set(items.slice(0, 2).map(i => i.link));
+    const byCat = new Map();
+    items.forEach(i => {
+      if (used.has(i.link)) return;              // 头条/次条不重复占版面
+      if (!byCat.has(i.category)) byCat.set(i.category, []);
+      byCat.get(i.category).push(i);
+    });
+    const cats = [...CAT_ORDER.filter(c => byCat.has(c)),
+      ...[...byCat.keys()].filter(c => !CAT_ORDER.includes(c))];
+    sections.innerHTML = cats.map(c => {
+      const group = byCat.get(c);
+      return `<section class="board" id="sec-${esc(c)}">
+        <div class="board-head">
+          <span class="board-label">${esc(c)}</span>
+          <span class="board-count">${group.length} 条</span>
+          <button class="board-more" data-board-cat="${esc(c)}">查看该版全部 →</button>
+        </div>
+        <div class="board-body">${group.slice(0, PER_BOARD).map(boardItemHTML).join('')}</div>
+      </section>`;
+    }).join('');
+    return cats.length;
+  }
+
+  function scrollToBoard(cat) {
+    if (cat === '全部') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    const el = document.getElementById('sec-' + cat);
+    if (!el) return;
+    sections.querySelectorAll('.board.focus').forEach(x => x.classList.remove('focus'));
+    el.classList.add('focus');
+    el.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  }
+
+  /* 顶栏分类：无检索条件时定位到对应版面；有检索条件时按分类过滤结果 */
+  function onCat(cat, doScroll = true) {
+    if (hasQuery() || forceResult) { render(); return; }
+    const n = renderBoards();
+    document.getElementById('list-meta').textContent =
+      cat === '全部' ? `本期 ${items.length} 条 · ${n} 个版面`
+        : `本期 ${items.length} 条 · 定位「${cat}」版`;
+    if (doScroll && cat !== '全部' && document.getElementById('sec-' + cat)) scrollToBoard(cat);
+    else if (doScroll && cat === '全部') scrollToBoard(cat);
+  }
+  window.addEventListener('news:cat', e => onCat(e.detail || '全部'));
+
+  // 板块「查看该版全部」→ 切到该分类的检索结果
+  sections.addEventListener('click', e => {
+    const b = e.target.closest('[data-board-cat]');
+    if (!b) return;
+    const cat = b.dataset.boardCat;
+    chips.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c.dataset.cat === cat));
+    forceResult = true;
+    render();
+    list.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  });
 
   function render() {
-    const active = chips.querySelector('.chip.active');
-    const cat = active ? active.dataset.cat : '全部';
+    const cat = activeCat();
     const kw = q.value.trim().toLowerCase();
     const mode = sort.value;
+    const isResult = forceResult || hasQuery();
+    sections.classList.toggle('hidden', isResult);
+    list.classList.toggle('hidden', !isResult);
+    titleEl.textContent = isResult ? '检索结果' : '各版要目';
+    clear.classList.toggle('hidden', !q.value);
+
+    if (!isResult) {
+      const n = renderBoards();
+      document.getElementById('list-meta').textContent =
+        cat === '全部' ? `本期 ${items.length} 条 · ${n} 个版面`
+          : `本期 ${items.length} 条 · 定位「${cat}」版`;
+      document.getElementById('empty').classList.add('hidden');
+      return;
+    }
+
+    // 「查看该版全部」时限该分类；一旦输入检索词则跨全站检索，避免分类锁定造成误 0 命中
+    const filterCat = (forceResult && !kw && !sf.value && !rf.value) ? cat : '全部';
     const out = items.filter(i => {
-      if (cat !== '全部' && i.category !== cat) return false;
+      if (filterCat !== '全部' && i.category !== filterCat) return false;
       if (sf.value && i.source !== sf.value) return false;
       if (rf.value && i.region !== rf.value) return false;
       if (!kw) return true;
@@ -210,7 +322,6 @@ async function initIndex() {
     out.sort((a, b) => mode === 'time' ? b.published.localeCompare(a.published)
       : mode === 'source' ? a.source.localeCompare(b.source, 'zh') || b.score - a.score
       : b.score - a.score);
-    clear.classList.toggle('hidden', !q.value);
     list.innerHTML = out.map(i => entryHTML(i, kw, parMap)).join('');
     const hit = kw ? ` · 「${q.value.trim()}」命中 ${out.length} 条` : '';
     document.getElementById('list-meta').textContent =
@@ -241,8 +352,11 @@ async function initIndex() {
 
   /* —— 空结果一键重置 —— */
   function resetFilters() {
-    q.value = ''; sf.value = ''; rf.value = ''; sort.value = 'score';
+    q.value = ''; sf.value = ''; rf.value = ''; sort.value = 'score'; forceResult = false;
     chips.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c.dataset.cat === '全部'));
+    const u = new URL(location.href);
+    u.searchParams.delete('cat');
+    try { history.replaceState(null, '', u); } catch (e) { /* 忽略 */ }
     render();
     document.querySelector('.controls')?.scrollIntoView({ block: 'center', behavior: 'smooth' });
   }
@@ -255,6 +369,7 @@ async function initIndex() {
       sessionStorage.setItem(STATE_KEY, JSON.stringify({
         q: q.value, source: sf.value, region: rf.value, sort: sort.value,
         cat: chips.querySelector('.chip.active')?.dataset.cat || '全部',
+        forceResult: forceResult,
         y: window.pageYOffset || document.documentElement.scrollTop || 0,
       }));
     } catch (e) { /* 隐私模式下不可用，静默降级 */ }
@@ -270,7 +385,7 @@ async function initIndex() {
     try { s = JSON.parse(sessionStorage.getItem(STATE_KEY) || 'null'); } catch (e) { return; }
     if (!s) return;
     q.value = s.q || ''; sf.value = s.source || ''; rf.value = s.region || '';
-    sort.value = s.sort || 'score';
+    sort.value = s.sort || 'score'; forceResult = !!s.forceResult;
     chips.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c.dataset.cat === (s.cat || '全部')));
     render();
     if (s.y > 0) {
@@ -281,7 +396,10 @@ async function initIndex() {
   }
 
   render();
-  restoreState();
+  if (!sessionStorage.getItem(STATE_KEY)) {
+    const direct = new URLSearchParams(location.search).get('cat');
+    if (direct && direct !== '全部') onCat(direct, true);
+  } else restoreState();
 }
 
 initIndex();

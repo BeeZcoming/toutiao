@@ -63,5 +63,63 @@
     }
   });
 
-  window.__shell = { update, goTop, get progress() { return progress; }, get topButton() { return top; } };
+  /* —— 顶栏分类条：PC / 手机 / 详情页共用，点分类即筛选 —— */
+  const chips = document.getElementById('chips');
+  const catBar = document.getElementById('cat-bar');
+  const inArticle = location.pathname.includes('/article/');
+  const base = inArticle ? '../' : './';
+  const FALLBACK_CATS = ['时政', '国际', '财经', '科技', '科学', '军事', '社会', '体育', '文化'];
+  const curCat = new URLSearchParams(location.search).get('cat') || '全部';
+
+  function setActive(cat) {
+    if (!chips) return;
+    chips.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c.dataset.cat === cat));
+    const el = chips.querySelector('.chip.active');
+    if (el && el.scrollIntoView) el.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  }
+  function isFront() { return !!document.getElementById('list'); }
+
+  function buildCats(cats) {
+    if (!chips) return;
+    chips.innerHTML = ['全部', ...cats].map(c =>
+      `<button class="chip" data-cat="${c.replace(/[&<>"']/g, m =>
+        ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}">${c}</button>`).join('');
+    setActive(curCat);
+    chips.addEventListener('click', e => {
+      const b = e.target.closest('.chip');
+      if (!b) return;
+      const cat = b.dataset.cat;
+      setActive(cat);
+      if (isFront()) {
+        // 头版原地筛选，写进 URL 便于分享/刷新保持，不触发页面重载
+        const u = new URL(location.href);
+        if (cat === '全部') u.searchParams.delete('cat'); else u.searchParams.set('cat', cat);
+        try { history.replaceState(null, '', u); } catch (err) { /* file:// 下忽略 */ }
+        window.dispatchEvent(new CustomEvent('news:cat', { detail: cat }));
+      } else {
+        // 往期 / 刊例 / 详情页：回头版并带上分类
+        const q = cat === '全部' ? '' : '?cat=' + encodeURIComponent(cat);
+        location.href = base + 'index.html' + q;
+      }
+    });
+  }
+
+  (async function loadCats() {
+    // 固定展示全类目（导航稳定、可预期），再补上数据里出现的额外分类
+    const cats = [...FALLBACK_CATS];
+    try {
+      const r = await fetch(base + 'data/news.json', { cache: 'no-store' });
+      if (r.ok) {
+        const d = await r.json();
+        for (const c of new Set((d.items || []).map(i => i.category).filter(Boolean))) {
+          if (!cats.includes(c)) cats.push(c);
+        }
+      }
+    } catch (e) { /* 用内置分类兜底 */ }
+    buildCats(cats);
+    if (catBar) catBar.classList.add('ready');
+  })();
+
+  window.__shell = { update, goTop, setActive, buildCats, isFront,
+    get progress() { return progress; }, get topButton() { return top; } };
 })();

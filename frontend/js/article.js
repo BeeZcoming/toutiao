@@ -316,14 +316,36 @@
     } catch (e) { /* 目录不可用不影响阅读 */ }
   })();
 
-  /* 手机底栏显隐（窄屏且是详情页才出现） */
+  /* —— 手机底栏「更多」抽屉：次要操作按需展开，不常驻占屏 —— */
   const dock = $('#tts-dock');
+  const morePanel = $('#dock-more');
+  const moreToggle = $('#dock-more-toggle');
+  function setMore(open) {
+    if (!morePanel) return;
+    morePanel.classList.toggle('hidden', !open);
+    document.body.classList.toggle('more-open', open);
+    if (moreToggle) {
+      moreToggle.setAttribute('aria-expanded', String(open));
+      moreToggle.textContent = open ? '×' : '⋯';
+    }
+  }
+  if (moreToggle) moreToggle.addEventListener('click', () => {
+    setMore(morePanel.classList.contains('hidden'));
+  });
+  // 点击正文区域收起抽屉，避免遮挡阅读
+  document.addEventListener('click', e => {
+    if (document.body.classList.contains('more-open') &&
+        !e.target.closest('.tts-dock') && !e.target.closest('#dock-more')) setMore(false);
+  });
+
+  /* 手机底栏显隐（窄屏且是详情页才出现） */
   const mq = window.matchMedia('(max-width: 560px)');
   function syncDock() {
     if (!dock) return;
     const show = mq.matches;
     dock.classList.toggle('hidden', !show);
     document.body.classList.toggle('dock-on', show);
+    if (!show) setMore(false);
   }
   syncDock();
   if (mq.addEventListener) mq.addEventListener('change', syncDock);

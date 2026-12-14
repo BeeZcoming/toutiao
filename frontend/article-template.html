@@ -23,6 +23,7 @@
       <button id="theme-toggle" class="theme-btn" aria-label="切换夜间模式">夜读</button>
     </div>
   </div>
+  <div class="cat-bar" id="cat-bar"><div class="chips" id="chips" role="group" aria-label="新闻分类"></div></div>
   <div class="scroll-progressbar"><div id="scroll-progress-bar"></div></div>
 </div>
 <div class="paper">
@@ -98,9 +99,33 @@
     <p class="muted">寰宇中文报 · 自动编印 · <a href="../about.html">刊例与合规说明</a></p>
   </footer>
 
-  <!-- 手机端：所有按钮集中到底栏拇指区 -->
+  <!-- 手机端：单行拇指栏；次要操作收进按需展开的抽屉 -->
   <div id="tts-dock" class="tts-dock hidden" role="group" aria-label="听报控制">
-    <div class="dock-row">
+    <div id="dock-more" class="dock-more hidden">
+      <div class="dock-more-row">
+        <button class="tts-dock-btn icon" data-nav="prev" aria-label="上一篇">←</button>
+        <button class="tts-dock-btn icon" data-nav="next" aria-label="下一篇">→</button>
+        <button class="tts-dock-btn" data-font-size="-1" aria-label="缩小字号">A−</button>
+        <button class="tts-dock-btn" data-font-size="1" aria-label="放大字号">A＋</button>
+        <select class="tts-dock-sel" data-font-family aria-label="字体">
+          <option value="song">宋体</option>
+          <option value="hei">黑体</option>
+          <option value="kai">楷体</option>
+          <option value="system">系统</option>
+        </select>
+      </div>
+      <div class="dock-more-row">
+        <select class="tts-dock-sel wide" data-jump aria-label="本期目录"><option value="">本期目录…</option></select>
+        <select class="tts-dock-sel" data-sleep-timer aria-label="定时停止">
+          <option value="0">不定时</option>
+          <option value="15">15 分</option>
+          <option value="30">30 分</option>
+          <option value="60">60 分</option>
+        </select>
+        <a class="tts-dock-btn" href="../index.html">头版</a>
+      </div>
+    </div>
+    <div class="dock-row main">
       <button class="tts-dock-btn primary" data-listen id="listen-m" aria-pressed="false">🎧 听报</button>
       <button class="tts-dock-btn" data-tts="pause" aria-label="暂停或继续朗读" disabled>⏸</button>
       <button class="tts-dock-btn" data-tts="stop" aria-label="停止朗读">■</button>
@@ -111,26 +136,7 @@
         <option value="1.2">1.2×</option>
         <option value="1.4">1.4×</option>
       </select>
-    </div>
-    <div class="dock-row secondary">
-      <button class="tts-dock-btn icon" data-nav="prev" aria-label="上一篇">←</button>
-      <button class="tts-dock-btn icon" data-nav="next" aria-label="下一篇">→</button>
-      <button class="tts-dock-btn" data-font-size="-1" aria-label="缩小字号">A−</button>
-      <button class="tts-dock-btn" data-font-size="1" aria-label="放大字号">A＋</button>
-      <select class="tts-dock-sel" data-font-family aria-label="字体">
-        <option value="song">宋体</option>
-        <option value="hei">黑体</option>
-        <option value="kai">楷体</option>
-        <option value="system">系统</option>
-      </select>
-      <select class="tts-dock-sel wide" data-jump aria-label="本期目录"><option value="">目录…</option></select>
-      <select class="tts-dock-sel" data-sleep-timer aria-label="定时停止">
-        <option value="0">不定时</option>
-        <option value="15">15 分</option>
-        <option value="30">30 分</option>
-        <option value="60">60 分</option>
-      </select>
-      <a class="tts-dock-btn" href="../index.html">头版</a>
+      <button class="tts-dock-btn more-btn" id="dock-more-toggle" aria-expanded="false" aria-controls="dock-more">⋯</button>
     </div>
     <div class="dock-status"><span id="tts-status-m">待朗读 · 本机合成</span><span id="read-progress-m">第 {{POS}} / {{TOTAL}} 篇</span></div>
   </div>

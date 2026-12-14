@@ -8,7 +8,7 @@
 <link rel="alternate" type="application/rss+xml" title="RSS 订阅" href="./rss.xml">
 <link rel="stylesheet" href="./css/style.css">
 </head>
-<body>
+<body data-density="loose">
 <div class="paper">
   <header class="masthead">
     <div class="mast-top">
@@ -20,10 +20,12 @@
     <div class="mast-sub">THE GLOBAL CHINESE NEWS&nbsp;&nbsp;·&nbsp;&nbsp;全球中文新闻自动采集刊</div>
     <div class="mast-rule"></div>
     <nav class="mast-nav">
-      <a class="active" href="./index.html">头版</a>
+      <button class="view-tab active" id="tab-front">头版</button>
+      <button class="view-tab" id="tab-read">读报</button>
       <a href="./archive.html">往期</a>
       <a href="./about.html">刊例</a>
       <a href="./rss.xml">RSS</a>
+      <button id="density-toggle" class="theme-btn" aria-label="切换版面疏密">疏朗</button>
       <button id="theme-toggle" class="theme-btn" aria-label="切换夜间模式">夜读</button>
     </nav>
     <div class="mast-rule thin"></div>
@@ -33,23 +35,70 @@
     <div id="demo-banner" class="notice hidden">当前为<strong>演示样张</strong>，推送到 GitHub 后由 Actions 抓取真实源。</div>
     <div id="health-notice" class="notice hidden"></div>
 
-    <section class="lead-section" id="lead-section"></section>
+    <!-- 头版视图 -->
+    <div id="front-view">
+      <section class="lead-section" id="lead-section"></section>
 
-    <section class="controls">
-      <input id="search" type="search" placeholder="检索标题与正文…" autocomplete="off">
-      <select id="source-filter"><option value="">全部来源</option></select>
-      <select id="region-filter"><option value="">全部地区</option></select>
-      <select id="sort">
-        <option value="score">按重要度</option>
-        <option value="time">按时间</option>
-        <option value="source">按来源</option>
-      </select>
-      <div class="chips" id="chips"></div>
-    </section>
+      <section class="controls">
+        <div class="search-wrap">
+          <input id="search" type="search" placeholder="检索标题、摘要与正文…  / 或 Ctrl+K" autocomplete="off">
+          <button id="search-clear" class="search-clear hidden" aria-label="清除检索">×</button>
+        </div>
+        <select id="source-filter"><option value="">全部来源</option></select>
+        <select id="region-filter"><option value="">全部地区</option></select>
+        <select id="sort">
+          <option value="score">按重要度</option>
+          <option value="time">按时间</option>
+          <option value="source">按来源</option>
+        </select>
+        <div class="chips" id="chips"></div>
+      </section>
 
-    <div class="section-head"><span>各版要目</span><span id="list-meta">加载中…</span></div>
-    <div id="list" class="columns"></div>
-    <div id="empty" class="empty hidden">本期无相符条目，请更换检索条件。</div>
+      <div class="section-head"><span>各版要目</span><span id="list-meta">加载中…</span></div>
+      <div id="list" class="columns"></div>
+      <div id="empty" class="empty hidden">本期无相符条目，请更换检索条件。</div>
+    </div>
+
+    <!-- 读报视图：一次一篇，大字留白，翻页阅读 -->
+    <div id="reading-view" class="hidden">
+      <div class="read-toolbar">
+        <button id="read-prev" class="read-btn">← 上一篇</button>
+        <span id="read-progress">— / —</span>
+        <button id="read-next" class="read-btn">下一篇 →</button>
+        <span class="read-sep"></span>
+        <span class="read-font-label">字号</span>
+        <button id="font-minus" class="read-btn small" aria-label="缩小字号">A−</button>
+        <button id="font-plus" class="read-btn small" aria-label="放大字号">A＋</button>
+        <span class="read-sep"></span>
+        <button id="tts-toggle" class="read-btn tts-main" data-tts="toggle" aria-pressed="false">▶ 朗读</button>
+        <button id="tts-pause" class="read-btn small" data-tts="pause" aria-label="暂停或继续朗读" disabled>⏸</button>
+        <button id="tts-stop" class="read-btn small" data-tts="stop" aria-label="停止朗读">■</button>
+        <select id="tts-rate" class="read-sel" data-tts-rate aria-label="语速">
+          <option value="0.8">0.8×</option>
+          <option value="1" selected>1.0×</option>
+          <option value="1.2">1.2×</option>
+          <option value="1.4">1.4×</option>
+        </select>
+        <select id="tts-voice" class="read-sel" data-tts-voice aria-label="音色"><option value="">自动音色</option></select>
+        <button id="read-back" class="read-btn">回头版</button>
+      </div>
+      <div class="read-hint">← → 翻页 · Esc 回头版 · / 检索 · <span id="tts-status">朗读由浏览器本地语音合成</span></div>
+      <article id="reading-body" class="reading-sheet"></article>
+
+      <!-- 手机端拇指区朗读底栏，仅读报视图且窄屏时出现 -->
+      <div id="tts-dock" class="tts-dock hidden" role="group" aria-label="朗读控制">
+        <button class="tts-dock-btn primary" data-tts="toggle" id="tts-toggle-m" aria-pressed="false">▶ 朗读</button>
+        <button class="tts-dock-btn" data-tts="pause" id="tts-pause-m" aria-label="暂停或继续朗读" disabled>⏸</button>
+        <button class="tts-dock-btn" data-tts="stop" aria-label="停止朗读">■</button>
+        <select class="tts-dock-sel" data-tts-rate aria-label="语速">
+          <option value="0.8">0.8×</option>
+          <option value="1" selected>1.0×</option>
+          <option value="1.2">1.2×</option>
+          <option value="1.4">1.4×</option>
+        </select>
+        <span id="tts-status-m" class="tts-dock-status">浏览器本地语音</span>
+      </div>
+    </div>
   </main>
 
   <footer class="paper-footer">

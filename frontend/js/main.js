@@ -1,10 +1,8 @@
-/* 共用：明暗模式 + 卡片渲染 */
+/* 共用：夜读模式 + 工具函数 + 条目渲染 */
 (function () {
   const KEY = 'news-theme';
   const saved = localStorage.getItem(KEY);
   if (saved) document.documentElement.dataset.theme = saved;
-  else if (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches)
-    document.documentElement.dataset.theme = 'dark';
   const btn = document.getElementById('theme-toggle');
   if (btn) btn.onclick = () => {
     const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
@@ -28,21 +26,7 @@ function bjTime(iso) {
   return `${p.month}-${p.day} ${p.hour}:${p.minute}`;
 }
 
-function cardHTML(it) {
-  return `<article class="card">
-    <h3><a href="${esc(it.link)}" target="_blank" rel="noopener noreferrer">${esc(it.title)} ↗</a></h3>
-    ${it.summary ? `<p class="summary">${esc(it.summary)}</p>` : ''}
-    <div class="card-foot">
-      <span class="source">${esc(it.source)}</span>
-      <span class="badge">${esc(it.category)}</span>
-      <span>${esc(it.region || '')}</span>
-      <span>${esc(bjTime(it.published))}</span>
-      <span class="score" title="重要性评分">★ ${esc(it.score)}</span>
-    </div>
-  </article>`;
-}
-
-function fillSelect(el, values, label) {
+function fillSelect(el, values) {
   if (!el) return;
   values.forEach(v => {
     const o = document.createElement('option');
@@ -57,7 +41,23 @@ async function getJSON(path) {
   return r.json();
 }
 
-/* 首页逻辑 */
+/* 报纸式条目：标题链接到本站文章页，原文链接单独保留 */
+function entryHTML(it) {
+  const local = it.article ? `./${it.article}` : it.link;
+  return `<article class="entry">
+    <h3><a href="${esc(local)}">${esc(it.title)}</a></h3>
+    ${it.summary ? `<p class="summary">${esc(it.summary)}</p>` : ''}
+    <div class="entry-foot">
+      <span class="source">${esc(it.source)}</span>
+      <span class="badge">${esc(it.category)}</span>
+      <span>${esc(it.region || '')}</span>
+      <span>${esc(bjTime(it.published))}</span>
+      <span class="score">★ ${esc(it.score)}</span>
+    </div>
+    <a class="read-link" href="${esc(it.link)}" target="_blank" rel="noopener noreferrer">看原文 ↗</a>
+  </article>`;
+}
+
 async function initIndex() {
   const list = document.getElementById('list');
   if (!list) return;
@@ -75,6 +75,15 @@ async function initIndex() {
   const regions = [...new Set(items.map(i => i.region).filter(Boolean))].sort();
   const cats = [...new Set(items.map(i => i.category))];
 
+  // 报头日期与期号
+  const dt = new Date(data.generated_at || Date.now());
+  const cnDate = new Intl.DateTimeFormat('zh-CN', {
+    timeZone: 'Asia/Shanghai', year: 'numeric', month: 'long', day: 'numeric', weekday: 'long'
+  }).format(dt);
+  document.getElementById('mast-date').textContent = cnDate;
+  document.getElementById('mast-edition').textContent =
+    `第 ${data.date ? data.date.replace(/-/g, '') : '—'} 期 · 共 ${items.length} 条`;
+
   if (data.demo) document.getElementById('demo-banner').classList.remove('hidden');
   const notices = [];
   if (data.stale) notices.push('本次抓取未取得新条目，当前展示上次归档数据');
@@ -85,10 +94,23 @@ async function initIndex() {
     n.classList.remove('hidden');
   }
 
-  document.getElementById('stat-count').textContent = items.length;
-  document.getElementById('stat-sources').textContent = sources.length;
-  document.getElementById('stat-cats').textContent = cats.length;
-  document.getElementById('stat-time').textContent = bjTime(data.generated_at);
+  // 头条
+  if (items.length) {
+    const lead = items[0];
+    const local = lead.article ? `./${lead.article}` : lead.link;
+    document.getElementById('lead-section').innerHTML = `
+      <div class="lead-kicker">◆ 今 日 头 条 ◆ ${esc(lead.category)} · ${esc(lead.region || '')}</div>
+      <h2 class="lead-title"><a href="${esc(local)}">${esc(lead.title)}</a></h2>
+      <div class="lead-deck">
+        <div class="lead-summary">${esc(lead.summary || '（本条无摘要，请点击标题阅读正文）')}</div>
+        <div class="lead-meta">
+          <span class="source">${esc(lead.source)}</span>
+          <span>发布时间 ${esc(bjTime(lead.published))}</span>
+          <span>重要度 ★ ${esc(lead.score)}</span>
+          <span><a href="${esc(lead.link)}" target="_blank" rel="noopener noreferrer">原文出处 ↗</a></span>
+        </div>
+      </div>`;
+  }
 
   fillSelect(document.getElementById('source-filter'), sources);
   fillSelect(document.getElementById('region-filter'), regions);
@@ -121,15 +143,15 @@ async function initIndex() {
       (cat === '全部' || i.category === cat) &&
       (!sf.value || i.source === sf.value) &&
       (!rf.value || i.region === rf.value) &&
-      (!kw || (i.title + ' ' + (i.summary || '')).toLowerCase().includes(kw))
+      (!kw || (i.title + ' ' + (i.summary || '') + ' ' + i.source).toLowerCase().includes(kw))
     );
     const mode = sort.value;
     out.sort((a, b) => mode === 'time' ? b.published.localeCompare(a.published)
       : mode === 'source' ? a.source.localeCompare(b.source, 'zh') || b.score - a.score
       : b.score - a.score);
-    list.innerHTML = out.map(cardHTML).join('');
+    list.innerHTML = out.map(entryHTML).join('');
     document.getElementById('list-meta').textContent =
-      `显示 ${out.length} / ${items.length} 条 · 按${mode === 'time' ? '时间' : mode === 'source' ? '来源' : '重要性'}排序 · 点击标题跳转原文`;
+      `本期 ${items.length} 条 · 显示 ${out.length} 条 · 按${mode === 'time' ? '时间' : mode === 'source' ? '来源' : '重要度'}编排`;
     document.getElementById('empty').classList.toggle('hidden', out.length !== 0);
   }
   render();

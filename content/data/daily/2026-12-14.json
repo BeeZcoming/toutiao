@@ -1,8 +1,23 @@
 {
   "date": "2026-12-14",
-  "generated_at": "2026-12-14T07:33:12Z",
+  "generated_at": "2026-12-14T08:02:12Z",
   "count": 252,
   "items": [
+    {
+      "title": "习近平赴美出席G20峰会：接机规格、贸易、AI、能源等四大看点",
+      "link": "https://www.bbc.com/zhongwen/articles/cqevrm89mlyro/simp#1",
+      "summary": "图像来源， Getty Images Published 2026年12月13日 阅读时间: 4 分钟 据中国官方媒体报导，中国国家主席习近平周日（12月13日）上午乘专机离开北京，应美国总统特朗普邀请，赴美国佛罗里达州迈阿密出席二十国集团…",
+      "source": "BBC News 中文",
+      "group": "中文国际",
+      "region": "英国",
+      "published": "2026-12-14T07:43:02Z",
+      "time_estimated": false,
+      "category": "时政",
+      "score": 18.0,
+      "content_ok": true,
+      "article": "article/251c0b82b525.html",
+      "has_content": true
+    },
     {
       "title": "甘肃地震致至少61人死亡",
       "link": "https://cn.nytimes.com/china/20261214/china-earthquake-gansu/",
@@ -13,7 +28,10 @@
       "published": "2026-12-14T07:07:01Z",
       "time_estimated": false,
       "category": "社会",
-      "score": 18.0
+      "score": 17.9,
+      "content_ok": true,
+      "article": "article/50717848e747.html",
+      "has_content": true
     },
     {
       "title": "G20峰会：安迪·伯纳姆称若普京透过影片参加 他将公开谴责对方",
@@ -25,7 +43,10 @@
       "published": "2026-12-14T06:43:02Z",
       "time_estimated": false,
       "category": "时政",
-      "score": 17.9
+      "score": 17.9,
+      "content_ok": true,
+      "article": "article/25df6ff772b5.html",
+      "has_content": true
     },
     {
       "title": "中国官方媒体报道：甘肃省发生地震  39人死亡",
@@ -37,7 +58,70 @@
       "published": "2026-12-14T04:43:03Z",
       "time_estimated": false,
       "category": "社会",
-      "score": 17.8
+      "score": 17.7,
+      "content_ok": true,
+      "article": "article/e40526a8aa79.html",
+      "has_content": true
+    },
+    {
+      "title": "中美能源大战，如何影响你的帐单？",
+      "link": "https://www.bbc.com/zhongwen/articles/cmvg2er51z1wo/simp#3",
+      "summary": "中美能源大战，如何影响你的帐单？ Article Information Author, 贾斯汀·罗拉特（Justin Rowlatt） Role, BBC气候新闻编辑 Published 2026年11月12日 阅读时间: 6 分钟 一座…",
+      "source": "BBC News 中文",
+      "group": "中文国际",
+      "region": "英国",
+      "published": "2026-12-14T07:43:02Z",
+      "time_estimated": false,
+      "category": "科学",
+      "score": 16.0,
+      "content_ok": true,
+      "article": "article/728c78076829.html",
+      "has_content": true
+    },
+    {
+      "title": "Muse登陆台湾香港：AI代理能做什么？风险怎么防？",
+      "link": "https://www.bbc.com/zhongwen/articles/cq702yd3896yo/simp#4",
+      "summary": "图像来源， Getty Images Meta今年9月起在多个国家、地区陆续推出人工智能代理Muse。 Article Information Author, 潘柏林 Role, BBC中文特约记者 Published 2026年12月11…",
+      "source": "BBC News 中文",
+      "group": "中文国际",
+      "region": "英国",
+      "published": "2026-12-14T07:43:02Z",
+      "time_estimated": false,
+      "category": "科技",
+      "score": 16.0,
+      "content_ok": true,
+      "article": "article/52538c03a76e.html",
+      "has_content": true
+    },
+    {
+      "title": "厄瓜多宣布進入緊急狀態　因應聖嬰現象引發豪雨洪災",
+      "link": "https://www.cna.com.tw/news/aopl/202612140141.aspx",
+      "summary": "（中央社基多14日綜合外電報導）厄瓜多政府今天宣布進入為期90天的全國緊急狀態，讓總統諾波亞（Daniel Noboa）可調度約9億8000萬美元資金，因應聖嬰現象引發的豪雨及洪災。 法新社報導，聖嬰現象會使熱帶太平洋海水溫度升高，導致部分…",
+      "source": "中央社",
+      "group": "中文国际",
+      "region": "中国台湾",
+      "published": "2026-12-14T07:34:04Z",
+      "time_estimated": false,
+      "category": "时政",
+      "score": 16.0,
+      "content_ok": true,
+      "article": "article/834ca8b23eb9.html",
+      "has_content": true
+    },
+    {
+      "title": "小米公益基金会宣布紧急联动备灾伙伴驰援甘肃会宁地震救灾",
+      "link": "https://www.ithome.com/1/041/562.htm",
+      "summary": "IT之家 12 月 14 日消息，据中国地震台网正式测定，2026 年 12 月 14 日 5 时 13 分，在甘肃白银市会宁县（北纬 35.79 度，东经 105.38 度）发生 5.8 级地震，震源深度 10 公里。 小米公益基金会今日…",
+      "source": "IT之家",
+      "group": "财经科技",
+      "region": "中国大陆",
+      "published": "2026-12-14T07:22:10Z",
+      "time_estimated": false,
+      "category": "科技",
+      "score": 15.9,
+      "content_ok": true,
+      "article": "article/49c48e7a14b7.html",
+      "has_content": true
     },
     {
       "title": "美媒：爭取被押公民獲釋　美國揚言調高赴中旅行警告級別",
@@ -49,7 +133,10 @@
       "published": "2026-12-14T07:04:03Z",
       "time_estimated": false,
       "category": "时政",
-      "score": 16.0
+      "score": 15.9,
+      "content_ok": true,
+      "article": "article/2ad4e7b3b515.html",
+      "has_content": true
     },
     {
       "title": "流行文化偶像？旧金山举办黄仁勋模仿大赛",
@@ -61,19 +148,10 @@
       "published": "2026-12-14T05:37:02Z",
       "time_estimated": false,
       "category": "文化",
-      "score": 15.8
-    },
-    {
-      "title": "PureDarwin 操作系统 2026.12 发布：8 年来首个版本更新，基于苹果开源代码构建",
-      "link": "https://www.ithome.com/1/041/476.htm",
-      "summary": "IT之家 12 月 14 日消息，PureDarwin 操作系统于昨日发布了 2026.12 版本， 这是该项目八年来的第一个新版本 。 PureDarwin 是一个基于苹果的开源 Darwin 发行版构建的免费操作系统，项目本身已有约二十…",
-      "source": "IT之家",
-      "group": "财经科技",
-      "region": "中国大陆",
-      "published": "2026-12-14T05:01:13Z",
-      "time_estimated": false,
-      "category": "科技",
-      "score": 15.8
+      "score": 15.8,
+      "content_ok": true,
+      "article": "article/250dba25d90c.html",
+      "has_content": true
     },
     {
       "title": "内塔尼亚胡卸任，美以关系能否迎来转机？",
@@ -85,7 +163,10 @@
       "published": "2026-12-14T04:37:02Z",
       "time_estimated": false,
       "category": "时政",
-      "score": 15.8
+      "score": 15.7,
+      "content_ok": true,
+      "article": "article/396d9032b81d.html",
+      "has_content": true
     },
     {
       "title": "特朗普希望实现“无核化”，中国则在寻求核扩张",
@@ -97,7 +178,10 @@
       "published": "2026-12-14T04:07:02Z",
       "time_estimated": false,
       "category": "军事",
-      "score": 15.7
+      "score": 15.7,
+      "content_ok": true,
+      "article": "article/d2425a8e0720.html",
+      "has_content": true
     },
     {
       "title": "纽约市民为梁杰财举行烛光悼念活动",
@@ -109,7 +193,10 @@
       "published": "2026-12-14T03:37:02Z",
       "time_estimated": false,
       "category": "科技",
-      "score": 15.7
+      "score": 15.6,
+      "content_ok": true,
+      "article": "article/e1de9ad723a0.html",
+      "has_content": true
     },
     {
       "title": "中国失业问题：顶尖大学优异生申请了500份工作仍没有回音",
@@ -121,7 +208,10 @@
       "published": "2026-12-14T03:13:02Z",
       "time_estimated": false,
       "category": "其他",
-      "score": 15.6
+      "score": 15.6,
+      "content_ok": true,
+      "article": "article/c6eac7046bd2.html",
+      "has_content": true
     },
     {
       "title": "中国汽车正在全球取代日本车吗？相似的剧本，迥异的时代",
@@ -133,7 +223,10 @@
       "published": "2026-12-14T03:13:02Z",
       "time_estimated": false,
       "category": "国际",
-      "score": 15.6
+      "score": 15.6,
+      "content_ok": true,
+      "article": "article/589182ffa720.html",
+      "has_content": true
     },
     {
       "title": "花23万元能买一份国企工作？BBC调查中国“铁饭碗”背后的招聘陷阱",
@@ -145,7 +238,10 @@
       "published": "2026-12-14T03:13:02Z",
       "time_estimated": false,
       "category": "社会",
-      "score": 15.6
+      "score": 15.6,
+      "content_ok": true,
+      "article": "article/8e8854165dee.html",
+      "has_content": true
     },
     {
       "title": "甘肅會寧規模5.8地震　已造成14人遇難66人傷",
@@ -157,7 +253,10 @@
       "published": "2026-12-14T03:04:03Z",
       "time_estimated": false,
       "category": "社会",
-      "score": 15.6
+      "score": 15.6,
+      "content_ok": true,
+      "article": "article/15d406926e27.html",
+      "has_content": true
     },
     {
       "title": "两名美国学者遭中国拘押，特朗普预计将就此向习近平施压",
@@ -169,7 +268,10 @@
       "published": "2026-12-14T02:37:02Z",
       "time_estimated": false,
       "category": "时政",
-      "score": 15.6
+      "score": 15.5,
+      "content_ok": true,
+      "article": "article/afae57c96827.html",
+      "has_content": true
     },
     {
       "title": "中国严格限制稀土出口威胁人工智能产业",
@@ -181,19 +283,10 @@
       "published": "2026-12-14T02:37:02Z",
       "time_estimated": false,
       "category": "时政",
-      "score": 15.6
-    },
-    {
-      "title": "习近平赴美出席G20峰会：接机规格、贸易对峙、AI、能源等四大看点",
-      "link": "https://www.bbc.com/zhongwen/articles/cqevrm89mlyro/simp#0",
-      "summary": "图像来源， Getty Images Published 2 分钟前 阅读时间: 4 分钟 据中国官方媒体报导，中国国家主席习近平周日（12月13日）上午乘专机离开北京，应美国总统特朗普邀请，赴美国佛罗里达州迈阿密出席二十国集团（G20）领…",
-      "source": "BBC News 中文",
-      "group": "中文国际",
-      "region": "英国",
-      "published": "2026-12-13T03:13:02Z",
-      "time_estimated": false,
-      "category": "时政",
-      "score": 15.6
+      "score": 15.5,
+      "content_ok": true,
+      "article": "article/47b70ff53614.html",
+      "has_content": true
     },
     {
       "title": "习近平的赌注：与特朗普保持友好，以稳定中美关系",
@@ -205,7 +298,10 @@
       "published": "2026-12-14T01:07:02Z",
       "time_estimated": false,
       "category": "时政",
-      "score": 15.5
+      "score": 15.4,
+      "content_ok": true,
+      "article": "article/307a58413093.html",
+      "has_content": true
     },
     {
       "title": "移民梁杰财纽约遇害：为何引发中国网络讨伐谷爱凌等亚裔名人？",
@@ -217,7 +313,10 @@
       "published": "2026-12-14T00:43:02Z",
       "time_estimated": false,
       "category": "科技",
-      "score": 15.4
+      "score": 15.4,
+      "content_ok": true,
+      "article": "article/81cc1fed0865.html",
+      "has_content": true
     },
     {
       "title": "以色列新總理擬赴美會川普　外長宣布與西班牙愛爾蘭修復關係",
@@ -229,19 +328,25 @@
       "published": "2026-12-13T22:34:03Z",
       "time_estimated": false,
       "category": "时政",
-      "score": 15.3
+      "score": 15.2,
+      "content_ok": true,
+      "article": "article/33eeb0e84e7b.html",
+      "has_content": true
     },
     {
       "title": "德國地球科學研究中心：中國甘肅發生規模5.6地震",
       "link": "https://www.cna.com.tw/news/acn/202612140007.aspx",
-      "summary": "（中央社北京14日綜合外電報導）德國地球科學研究中心（GFZ）表示，中國甘肅省今天發生規模5.6地震。 根據GFZ的數據，這起地震的震源深度為10公里。（編譯： 洪培英 ）1151214 获取更多RSS： https://feedx.net…",
+      "summary": "（中央社北京14日綜合外電報導）德國地球科學研究中心（GFZ）表示，中國甘肅省今天發生規模5.6地震。 根據GFZ的數據，這起地震的震源深度為10公里。（編譯： 洪培英 ）1151214",
       "source": "中央社",
       "group": "中文国际",
       "region": "中国台湾",
       "published": "2026-12-13T22:04:03Z",
       "time_estimated": false,
       "category": "科学",
-      "score": 15.2
+      "score": 15.2,
+      "content_ok": true,
+      "article": "article/da6f2ad1d6c7.html",
+      "has_content": true
     },
     {
       "title": "G20峰会：白宫为“特习会”降低预期",
@@ -253,7 +358,10 @@
       "published": "2026-12-13T10:17:07Z",
       "time_estimated": false,
       "category": "时政",
-      "score": 14.2
+      "score": 14.2,
+      "content_ok": true,
+      "article": "article/bf74df6ca786.html",
+      "has_content": true
     },
     {
       "title": "“在街上不要说中文”：东京推人落轨案后，在日华人夹在悲伤与敌意之间",
@@ -265,7 +373,100 @@
       "published": "2026-12-13T10:13:02Z",
       "time_estimated": false,
       "category": "其他",
-      "score": 14.2
+      "score": 14.2,
+      "content_ok": true,
+      "article": "article/f09ff2b2a91b.html",
+      "has_content": true
+    },
+    {
+      "title": "腾讯 WorkBuddy 开放平台上线第三方应用分享能力，支持 Windows、macOS、iOS、Android 和鸿蒙系统",
+      "link": "https://www.ithome.com/1/041/567.htm",
+      "summary": "IT之家 12 月 14 日消息，腾讯云 12 月 10 日宣布，WorkBuddy 开放平台开放了「第三方应用分享接入」能力，开发者可以给自己的应用加上一个分享到 WorkBuddy 的入口。 接入后，用户在应用里点一下分享，选中 Wor…",
+      "source": "IT之家",
+      "group": "财经科技",
+      "region": "中国大陆",
+      "published": "2026-12-14T07:39:36Z",
+      "time_estimated": false,
+      "category": "科技",
+      "score": 14.0,
+      "content_ok": true,
+      "article": "article/91239811eff4.html",
+      "has_content": true
+    },
+    {
+      "title": "阿里巴巴首批救灾物资已发往甘肃会宁地震灾区，重点增加防寒保暖物资",
+      "link": "https://www.ithome.com/1/041/565.htm",
+      "summary": "IT之家 12 月 14 日消息，据中国地震台网正式测定，2026 年 12 月 14 日 5 时 13 分，在甘肃白银市会宁县（北纬 35.79 度，东经 105.38 度）发生 5.8 级地震，震源深度 10 公里。 阿里巴巴今日宣布，…",
+      "source": "IT之家",
+      "group": "财经科技",
+      "region": "中国大陆",
+      "published": "2026-12-14T07:30:48Z",
+      "time_estimated": false,
+      "category": "社会",
+      "score": 14.0,
+      "content_ok": true,
+      "article": "article/e107597863c5.html",
+      "has_content": true
+    },
+    {
+      "title": "比亚迪海狮 08 首次 OTA 升级：汽车行业首个超级 AI 智能体迪迪虾上车",
+      "link": "https://www.ithome.com/1/041/563.htm",
+      "summary": "IT之家 12 月 14 日消息，比亚迪汽车今日公布海狮 08 首次 OTA 更新内容，本次升级新增功能 15 项 、优化 8 项，核心为汽车行业首个超级 AI 智能体“迪迪虾”上车。 官方介绍称，超级 AI 智能体迪迪虾全新上线，支持七分…",
+      "source": "IT之家",
+      "group": "财经科技",
+      "region": "中国大陆",
+      "published": "2026-12-14T07:26:06Z",
+      "time_estimated": false,
+      "category": "科技",
+      "score": 14.0,
+      "content_ok": true,
+      "article": "article/6ed5fb3b7767.html",
+      "has_content": true
+    },
+    {
+      "title": "赛力斯发布物理 AI 品牌 AIROB，12 月 17 日将发布首款消费级四足机器人",
+      "link": "https://www.ithome.com/1/041/560.htm",
+      "summary": "IT之家 12 月 14 日消息，赛力斯今日发布物理 AI 品牌 AIROB，AIROB 由 AI 与 ROBOT 缩合而成。 赛力斯称，要把经过整车验证的工程能力迁移到更多机器人形态上，持续打造能长期与人共处的下一代智能体。12 月 17…",
+      "source": "IT之家",
+      "group": "财经科技",
+      "region": "中国大陆",
+      "published": "2026-12-14T07:18:37Z",
+      "time_estimated": false,
+      "category": "科技",
+      "score": 13.9,
+      "content_ok": true,
+      "article": "article/924dcacbd072.html",
+      "has_content": true
+    },
+    {
+      "title": "曜越发布 16GB×2 6000CL36 1.35V 内存模组，支持 AMD EXPO",
+      "link": "https://www.ithome.com/1/041/557.htm",
+      "summary": "IT之家 12 月 14 日消息，曜越 (Thermaltake, Tt) 近日推出了内存模组新品 RG60R516GX2-6000C36E。其支持 AMD EXPO 技术，但 未列出英特尔 XMP 3.0 支持 。 该型号隶属 TOUGH…",
+      "source": "IT之家",
+      "group": "财经科技",
+      "region": "中国大陆",
+      "published": "2026-12-14T07:12:16Z",
+      "time_estimated": false,
+      "category": "其他",
+      "score": 13.9,
+      "content_ok": true,
+      "article": "article/cf29ed7ba655.html",
+      "has_content": true
+    },
+    {
+      "title": "甘肃会宁发生 5.8 级地震：工信部披露灾区已启动 5G 异网漫游服务，通信网络运行平稳",
+      "link": "https://www.ithome.com/1/041/555.htm",
+      "summary": "IT之家 12 月 14 日消息，据中国地震台网正式测定，2026 年 12 月 14 日 5 时 13 分，在甘肃白银市会宁县（北纬 35.79 度，东经 105.38 度）发生 5.8 级地震，震源深度 10 公里。 据工信部最新披露，…",
+      "source": "IT之家",
+      "group": "财经科技",
+      "region": "中国大陆",
+      "published": "2026-12-14T07:06:33Z",
+      "time_estimated": false,
+      "category": "社会",
+      "score": 13.9,
+      "content_ok": true,
+      "article": "article/4663d608610d.html",
+      "has_content": true
     },
     {
       "title": "我国载人深潜取得新突破，“深海勇士”号完成第 1000 次下潜",
@@ -277,7 +478,10 @@
       "published": "2026-12-14T07:04:30Z",
       "time_estimated": false,
       "category": "时政",
-      "score": 14.0
+      "score": 13.9,
+      "content_ok": true,
+      "article": "article/52a0cbbbbee2.html",
+      "has_content": true
     },
     {
       "title": "甘肅會寧強震　遇難人數增至39人",
@@ -289,7 +493,10 @@
       "published": "2026-12-14T07:04:03Z",
       "time_estimated": false,
       "category": "社会",
-      "score": 14.0
+      "score": 13.9,
+      "content_ok": true,
+      "article": "article/429567bc6efd.html",
+      "has_content": true
     },
     {
       "title": "習近平會德總理後　中國商務部將ASML德國供應商解除管制",
@@ -301,7 +508,10 @@
       "published": "2026-12-14T07:04:03Z",
       "time_estimated": false,
       "category": "时政",
-      "score": 14.0
+      "score": 13.9,
+      "content_ok": true,
+      "article": "article/5536a8aef100.html",
+      "has_content": true
     },
     {
       "title": "川普提議出任駐聯合國大使　伊凡卡迅速發文婉拒",
@@ -313,7 +523,10 @@
       "published": "2026-12-14T07:04:03Z",
       "time_estimated": false,
       "category": "其他",
-      "score": 14.0
+      "score": 13.9,
+      "content_ok": true,
+      "article": "article/53f56a4465d7.html",
+      "has_content": true
     },
     {
       "title": "G20迈阿密峰会前夕",
@@ -325,7 +538,10 @@
       "published": "2026-12-14T06:50:08Z",
       "time_estimated": false,
       "category": "时政",
-      "score": 13.9
+      "score": 13.9,
+      "content_ok": true,
+      "article": "article/0db299faabd1.html",
+      "has_content": true
     },
     {
       "title": "华为终端可持续发展报告（2025-2026）发布：园区自建光伏电站年发电量超千万度、鸿蒙终端设备数破亿等",
@@ -337,7 +553,10 @@
       "published": "2026-12-14T06:49:10Z",
       "time_estimated": false,
       "category": "科技",
-      "score": 13.9
+      "score": 13.9,
+      "content_ok": true,
+      "article": "article/6336717908d2.html",
+      "has_content": true
     },
     {
       "title": "华硕、ROG 双品牌 CES 2027 发布会均定档 2027 年 1 月 5 日",
@@ -349,7 +568,10 @@
       "published": "2026-12-14T06:38:54Z",
       "time_estimated": false,
       "category": "其他",
-      "score": 13.9
+      "score": 13.9,
+      "content_ok": true,
+      "article": "article/a8443e68bb22.html",
+      "has_content": true
     },
     {
       "title": "習近平會見歐洲代表：願妥處經貿分歧　盼勿去中國化",
@@ -361,7 +583,10 @@
       "published": "2026-12-14T06:34:03Z",
       "time_estimated": false,
       "category": "时政",
-      "score": 13.9
+      "score": 13.9,
+      "content_ok": true,
+      "article": "article/a962034b79fa.html",
+      "has_content": true
     },
     {
       "title": "「嵐」成日本年度漢字　反映男團告別、颱風侵襲",
@@ -373,7 +598,10 @@
       "published": "2026-12-14T06:34:03Z",
       "time_estimated": false,
       "category": "国际",
-      "score": 13.9
+      "score": 13.9,
+      "content_ok": true,
+      "article": "article/03dd0f8a3581.html",
+      "has_content": true
     },
     {
       "title": "微軟當機取消逾250航班　印度靛藍航空營運漸回穩",
@@ -385,19 +613,10 @@
       "published": "2026-12-14T06:34:03Z",
       "time_estimated": false,
       "category": "国际",
-      "score": 13.9
-    },
-    {
-      "title": "一加 Turbo 7 Pro 手机核心配置曝光：骁龙 8 Gen5 处理器、2 亿像素大底影像，本月发布",
-      "link": "https://www.ithome.com/1/041/486.htm",
-      "summary": "IT之家 12 月 14 日消息，一加中国区总裁李杰今日宣布，一加 Turbo 7 系列手机发布会正式定档 12 月 17 日 19:00。 博主 @数码闲聊站 刚刚发文，曝光了一加 Turbo 7 Pro 手机的核心配置： 加加 Turb…",
-      "source": "IT之家",
-      "group": "财经科技",
-      "region": "中国大陆",
-      "published": "2026-12-14T06:07:41Z",
-      "time_estimated": false,
-      "category": "科技",
-      "score": 13.9
+      "score": 13.9,
+      "content_ok": true,
+      "article": "article/89197ecd3c78.html",
+      "has_content": true
     },
     {
       "title": "澳洲邦代海灘槍擊案滿週年　代理總理誓言根除反猶太主義",
@@ -409,19 +628,10 @@
       "published": "2026-12-14T06:04:03Z",
       "time_estimated": false,
       "category": "其他",
-      "score": 13.9
-    },
-    {
-      "title": "人工智能热潮推动多国电脑价格创纪录上涨，相关涨幅创约十年来新高",
-      "link": "https://www.ithome.com/1/041/482.htm",
-      "summary": "IT之家 12 月 14 日消息，据央视新闻总台环球资讯广播报道，人工智能数据中心对存储芯片的需求激增， 正推动电脑价格以有统计以来最快的速度上涨 。 英国《金融时报》分析数据显示，截至 11 月，美国电脑价格同比上涨 10.5％；截至 1…",
-      "source": "IT之家",
-      "group": "财经科技",
-      "region": "中国大陆",
-      "published": "2026-12-14T05:46:43Z",
-      "time_estimated": false,
-      "category": "科技",
-      "score": 13.9
+      "score": 13.8,
+      "content_ok": true,
+      "article": "article/ea0c68e04985.html",
+      "has_content": true
     },
     {
       "title": "美AI泡沫破裂中国也难逃波及…连习近平都出言警告过度投资",
@@ -433,7 +643,10 @@
       "published": "2026-12-14T05:46:04Z",
       "time_estimated": false,
       "category": "科技",
-      "score": 13.9
+      "score": 13.8,
+      "content_ok": true,
+      "article": "article/1d10da032bd5.html",
+      "has_content": true
     },
     {
       "title": "AI規劃登山頻出包　全球搜救人員籲先問真人",
@@ -445,7 +658,10 @@
       "published": "2026-12-14T05:34:03Z",
       "time_estimated": false,
       "category": "国际",
-      "score": 13.8
+      "score": 13.8,
+      "content_ok": true,
+      "article": "article/e57491ae3ca5.html",
+      "has_content": true
     },
     {
       "title": "港媒：中國30高球場在反腐下結業　數千人面臨失業",
@@ -457,7 +673,10 @@
       "published": "2026-12-14T05:04:04Z",
       "time_estimated": false,
       "category": "其他",
-      "score": 13.8
+      "score": 13.8,
+      "content_ok": true,
+      "article": "article/48024b448fab.html",
+      "has_content": true
     },
     {
       "title": "甘肅會寧強震釀死傷　陸委會表慰問",
@@ -469,7 +688,10 @@
       "published": "2026-12-14T05:04:04Z",
       "time_estimated": false,
       "category": "时政",
-      "score": 13.8
+      "score": 13.8,
+      "content_ok": true,
+      "article": "article/3ffddca4a75a.html",
+      "has_content": true
     },
     {
       "title": "英國石油公司出售北海業務　交易金額上看1200億",
@@ -481,19 +703,10 @@
       "published": "2026-12-14T04:34:03Z",
       "time_estimated": false,
       "category": "其他",
-      "score": 13.8
-    },
-    {
-      "title": "Muse登陆台湾香港：AI代理能做什么？风险怎么防？",
-      "link": "https://www.bbc.com/zhongwen/articles/cq702yd3896yo/simp#1",
-      "summary": "图像来源， Getty Images Meta今年9月起在多个国家、地区陆续推出人工智能代理Muse。 Article Information Author, 潘柏林 Role, BBC中文特约记者 Published 2026年12月11…",
-      "source": "BBC News 中文",
-      "group": "中文国际",
-      "region": "英国",
-      "published": "2026-12-13T05:13:02Z",
-      "time_estimated": false,
-      "category": "科技",
-      "score": 13.8
+      "score": 13.7,
+      "content_ok": true,
+      "article": "article/f7ea80b39927.html",
+      "has_content": true
     },
     {
       "title": "馬來西亞逾2/3受刑人因涉毒入獄　收容矯正壓力大",
@@ -505,7 +718,10 @@
       "published": "2026-12-14T04:04:04Z",
       "time_estimated": false,
       "category": "其他",
-      "score": 13.7
+      "score": 13.7,
+      "content_ok": true,
+      "article": "article/d64794a1337e.html",
+      "has_content": true
     },
     {
       "title": "日藥廠員工被判間諜罪　服刑期滿在北京出獄",
@@ -517,7 +733,10 @@
       "published": "2026-12-14T04:04:04Z",
       "time_estimated": false,
       "category": "国际",
-      "score": 13.7
+      "score": 13.7,
+      "content_ok": true,
+      "article": "article/808fd3fa71fa.html",
+      "has_content": true
     },
     {
       "title": "BBC財源改革　英相柏南：不對串流用戶課徵Netflix稅",
@@ -529,7 +748,10 @@
       "published": "2026-12-14T04:04:04Z",
       "time_estimated": false,
       "category": "时政",
-      "score": 13.7
+      "score": 13.7,
+      "content_ok": true,
+      "article": "article/d838e8614daf.html",
+      "has_content": true
     },
     {
       "title": "不當存取企圖波及全日空　使貨運及宅配延誤",
@@ -541,7 +763,10 @@
       "published": "2026-12-14T03:34:03Z",
       "time_estimated": false,
       "category": "国际",
-      "score": 13.7
+      "score": 13.6,
+      "content_ok": true,
+      "article": "article/476ab976e213.html",
+      "has_content": true
     },
     {
       "title": "美媒：陳吉寧落馬與上海AI發展路線悖離中央有關",
@@ -553,7 +778,10 @@
       "published": "2026-12-14T03:34:03Z",
       "time_estimated": false,
       "category": "科技",
-      "score": 13.7
+      "score": 13.6,
+      "content_ok": true,
+      "article": "article/1803b686a827.html",
+      "has_content": true
     },
     {
       "title": "彭博2027經濟8大風險台海入列　若開戰全球損失逾165兆",
@@ -565,19 +793,10 @@
       "published": "2026-12-14T03:34:03Z",
       "time_estimated": false,
       "category": "国际",
-      "score": 13.7
-    },
-    {
-      "title": "美国国防部称中国测试新型太空武器，可击中卫星",
-      "link": "https://www.bbc.com/zhongwen/articles/cw3dg0nl3ym0o/simp#3",
-      "summary": "图像来源， Getty Images The US had long warned about efforts by China and Russia to militarise space Article Information Auth…",
-      "source": "BBC News 中文",
-      "group": "中文国际",
-      "region": "英国",
-      "published": "2026-12-13T03:43:02Z",
-      "time_estimated": false,
-      "category": "军事",
-      "score": 13.7
+      "score": 13.6,
+      "content_ok": true,
+      "article": "article/94444a7cca48.html",
+      "has_content": true
     },
     {
       "title": "川普考慮讓伊凡卡任駐聯合國大使　稱可讓世界和平",
@@ -589,19 +808,25 @@
       "published": "2026-12-14T03:04:03Z",
       "time_estimated": false,
       "category": "其他",
-      "score": 13.6
+      "score": 13.6,
+      "content_ok": true,
+      "article": "article/95d185531edf.html",
+      "has_content": true
     },
     {
-      "title": "日本大型製造業信心創1991年新高　AI需求撐腰",
-      "link": "https://www.cna.com.tw/news/aopl/202612140028.aspx",
-      "summary": "（中央社東京14日綜合外電報導）根據日本銀行最新調查，受人工智慧（AI）相關需求強勁支撐，日本大型製造業者10至12月企業信心連續第7季改善，升至1991年以來最高水準。 日經亞洲（Nikkei Asia）報導，日銀今天公布最新一季短觀調查…",
-      "source": "中央社",
+      "title": "美国国防部称中国测试新型太空武器，可击中卫星",
+      "link": "https://www.bbc.com/zhongwen/articles/cw3dg0nl3ym0o/simp#3",
+      "summary": "图像来源， Getty Images The US had long warned about efforts by China and Russia to militarise space Article Information Auth…",
+      "source": "BBC News 中文",
       "group": "中文国际",
-      "region": "中国台湾",
-      "published": "2026-12-14T02:34:04Z",
+      "region": "英国",
+      "published": "2026-12-13T03:43:02Z",
       "time_estimated": false,
-      "category": "国际",
-      "score": 13.6
+      "category": "军事",
+      "score": 13.6,
+      "content_ok": true,
+      "article": "article/e91607fec9d4.html",
+      "has_content": true
     },
     {
       "title": "特朗普称曾就梁杰财案致电习近平 市长曼达尼就回应迟缓致歉",
@@ -613,7 +838,25 @@
       "published": "2026-12-13T03:13:03Z",
       "time_estimated": false,
       "category": "时政",
-      "score": 13.6
+      "score": 13.6,
+      "content_ok": true,
+      "article": "article/19e1048ac676.html",
+      "has_content": true
+    },
+    {
+      "title": "日本大型製造業信心創1991年新高　AI需求撐腰",
+      "link": "https://www.cna.com.tw/news/aopl/202612140028.aspx",
+      "summary": "（中央社東京14日綜合外電報導）根據日本銀行最新調查，受人工智慧（AI）相關需求強勁支撐，日本大型製造業者10至12月企業信心連續第7季改善，升至1991年以來最高水準。 日經亞洲（Nikkei Asia）報導，日銀今天公布最新一季短觀調查…",
+      "source": "中央社",
+      "group": "中文国际",
+      "region": "中国台湾",
+      "published": "2026-12-14T02:34:04Z",
+      "time_estimated": false,
+      "category": "国际",
+      "score": 13.5,
+      "content_ok": true,
+      "article": "article/40f1f5be0f18.html",
+      "has_content": true
     },
     {
       "title": "加拿大前總理馬丁辭世享壽88歲　財長任內推動成立G20",
@@ -625,7 +868,10 @@
       "published": "2026-12-14T02:04:03Z",
       "time_estimated": false,
       "category": "时政",
-      "score": 13.5
+      "score": 13.5,
+      "content_ok": true,
+      "article": "article/79b37fa533ba.html",
+      "has_content": true
     },
     {
       "title": "伊拉克闢謠無意退出OPEC　持續協商提高產油量因應戰爭衝擊",
@@ -637,7 +883,10 @@
       "published": "2026-12-14T00:34:03Z",
       "time_estimated": false,
       "category": "其他",
-      "score": 13.4
+      "score": 13.4,
+      "content_ok": true,
+      "article": "article/efb132af49a7.html",
+      "has_content": true
     },
     {
       "title": "加拿大前總理馬丁逝世　享壽88歲",
@@ -649,7 +898,10 @@
       "published": "2026-12-13T23:04:04Z",
       "time_estimated": false,
       "category": "时政",
-      "score": 13.3
+      "score": 13.3,
+      "content_ok": true,
+      "article": "article/cf0df2c8fc7f.html",
+      "has_content": true
     },
     {
       "title": "地震机构：中国西北部发生5.4级地震",
@@ -661,7 +913,10 @@
       "published": "2026-12-13T22:50:06Z",
       "time_estimated": false,
       "category": "社会",
-      "score": 13.3
+      "score": 13.2,
+      "content_ok": true,
+      "article": "article/4ba67108bcd9.html",
+      "has_content": true
     },
     {
       "title": "金融時報：川習G20會晤前夕　美中AI對話陷入停滯",
@@ -673,7 +928,10 @@
       "published": "2026-12-13T22:04:03Z",
       "time_estimated": false,
       "category": "时政",
-      "score": 13.2
+      "score": 13.2,
+      "content_ok": true,
+      "article": "article/cfdc3f3bbc32.html",
+      "has_content": true
     },
     {
       "title": "塞爾維亞炸藥廠爆炸增至14死　當局加強國防設施維安",
@@ -685,7 +943,10 @@
       "published": "2026-12-13T22:04:03Z",
       "time_estimated": false,
       "category": "其他",
-      "score": 13.2
+      "score": 13.2,
+      "content_ok": true,
+      "article": "article/6e07f195d9b8.html",
+      "has_content": true
     },
     {
       "title": "白宮：越南將取消多項美農工產品關稅　預計G20場邊簽協議",
@@ -697,19 +958,10 @@
       "published": "2026-12-13T21:04:03Z",
       "time_estimated": false,
       "category": "其他",
-      "score": 13.1
-    },
-    {
-      "title": "美民主黨眾議員：將索取盧比歐有關黃仁勳機密備忘錄",
-      "link": "https://www.cna.com.tw/news/aopl/202612143001.aspx",
-      "summary": "（中央社華盛頓13日綜合外電報導）美國民主黨籍聯邦眾議員海姆斯表示，他將要求政府提供國務卿盧比歐先前傳閱的一份機密情報備忘錄，其內容曾就輝達執行長黃仁勳與中國女商人黃樂的關係提出警告。 彭博（Bloomberg News）報導，海姆斯（Ji…",
-      "source": "中央社",
-      "group": "中文国际",
-      "region": "中国台湾",
-      "published": "2026-12-13T21:04:03Z",
-      "time_estimated": false,
-      "category": "时政",
-      "score": 13.1
+      "score": 13.1,
+      "content_ok": true,
+      "article": "article/1e1e008286a1.html",
+      "has_content": true
     },
     {
       "title": "德语媒体：张国清——从上海走向权力中心？",
@@ -721,7 +973,10 @@
       "published": "2026-12-13T14:47:05Z",
       "time_estimated": false,
       "category": "国际",
-      "score": 12.6
+      "score": 12.6,
+      "content_ok": true,
+      "article": "article/c0de2472de21.html",
+      "has_content": true
     },
     {
       "title": "数万人走上街头抗议德国选择党",
@@ -733,7 +988,10 @@
       "published": "2026-12-13T14:47:05Z",
       "time_estimated": false,
       "category": "国际",
-      "score": 12.6
+      "score": 12.6,
+      "content_ok": true,
+      "article": "article/d1ce08dce26e.html",
+      "has_content": true
     },
     {
       "title": "新疆羁押死亡事件：研究小组整理出294起案例",
@@ -745,7 +1003,10 @@
       "published": "2026-12-13T14:47:05Z",
       "time_estimated": false,
       "category": "国际",
-      "score": 12.6
+      "score": 12.6,
+      "content_ok": true,
+      "article": "article/9fae7868b851.html",
+      "has_content": true
     },
     {
       "title": "全美各地集会：缅怀遇害华人 呼吁严惩凶手",
@@ -757,7 +1018,10 @@
       "published": "2026-12-13T12:47:05Z",
       "time_estimated": false,
       "category": "国际",
-      "score": 12.4
+      "score": 12.4,
+      "content_ok": true,
+      "article": "article/a62c21d4e3e2.html",
+      "has_content": true
     },
     {
       "title": "德国外长访华归来，喊话中国：是时候向普京发出明确信号了",
@@ -769,7 +1033,10 @@
       "published": "2026-12-13T11:47:05Z",
       "time_estimated": false,
       "category": "国际",
-      "score": 12.4
+      "score": 12.3,
+      "content_ok": true,
+      "article": "article/84bd09a664f8.html",
+      "has_content": true
     },
     {
       "title": "特朗普称普京同意节日停火　泽连斯基表示支持",
@@ -781,7 +1048,10 @@
       "published": "2026-12-12T11:47:05Z",
       "time_estimated": false,
       "category": "国际",
-      "score": 12.4
+      "score": 12.3,
+      "content_ok": true,
+      "article": "article/5fa7295b8080.html",
+      "has_content": true
     },
     {
       "title": "墙外文摘：骗台湾为什么比打台湾更划算？",
@@ -793,7 +1063,115 @@
       "published": "2026-12-13T10:17:07Z",
       "time_estimated": false,
       "category": "其他",
-      "score": 12.2
+      "score": 12.2,
+      "content_ok": true,
+      "article": "article/8b4d07062bcc.html",
+      "has_content": true
+    },
+    {
+      "title": "对齐原厂，阿里云百炼平台将调整 DeepSeek 模型闲时策略",
+      "link": "https://www.ithome.com/1/041/573.htm",
+      "summary": "IT之家 12 月 14 日消息，阿里云今日发布公告，大模型服务平台百炼将于北京时间 2026 年 12 月 18 日 00:00:00 起（以实际变更时间为准）对 DeepSeek 系列模型的闲忙时计费时段进行调整，扩大空闲时段（闲时）优…",
+      "source": "IT之家",
+      "group": "财经科技",
+      "region": "中国大陆",
+      "published": "2026-12-14T07:55:40Z",
+      "time_estimated": false,
+      "category": "科技",
+      "score": 12.0,
+      "content_ok": true,
+      "article": "article/0ad5a6f5e667.html",
+      "has_content": true
+    },
+    {
+      "title": "或为中端阔直板铺路：华为申请注册 nova View 商标，商品 / 服务含智能手机等类别",
+      "link": "https://www.ithome.com/1/041/572.htm",
+      "summary": "IT之家 12 月 14 日消息，国家知识产权局商标局最新信息显示， 华为技术有限公司近期申请注册了“nova View”商标 ，目前处于“等待实质审查”阶段，商品 / 服务含智能手机等类别。 参考华为首款阔直板手机的命名为“Pura X …",
+      "source": "IT之家",
+      "group": "财经科技",
+      "region": "中国大陆",
+      "published": "2026-12-14T07:54:05Z",
+      "time_estimated": false,
+      "category": "科技",
+      "score": 12.0,
+      "content_ok": true,
+      "article": "article/430f5b5ecb34.html",
+      "has_content": true
+    },
+    {
+      "title": "某厂子系 2nm 性能旗舰外围配置曝光，预计为小米 REDMI K100 系列",
+      "link": "https://www.ithome.com/1/041/571.htm",
+      "summary": "IT之家 12 月 14 日消息，博主 @数码闲聊站 今日曝光某厂子系 2nm 性能旗舰，预计归属小米 REDMI K100 系列。 据其爆料，该机除了搭载顶级屏，还配备双 1115 系对称式双扬声器 + 相对大尺寸马达，带来硬件级新联调，…",
+      "source": "IT之家",
+      "group": "财经科技",
+      "region": "中国大陆",
+      "published": "2026-12-14T07:52:42Z",
+      "time_estimated": false,
+      "category": "科技",
+      "score": 12.0,
+      "content_ok": true,
+      "article": "article/db0804a3e27c.html",
+      "has_content": true
+    },
+    {
+      "title": "三星新款 25W Qi2.2 三合一无线充电器曝光：可同时充 Galaxy 手机、手表、耳机",
+      "link": "https://www.ithome.com/1/041/570.htm",
+      "summary": "IT之家 12 月 14 日消息，据科技媒体 Android Authority 今天报道，三星新款 25W Qi 2.2 三合一无线充电器近日现身 FCC（美国联邦通信委员会）认证数据库，预计将与 Galaxy S27 系列手机一同发布。…",
+      "source": "IT之家",
+      "group": "财经科技",
+      "region": "中国大陆",
+      "published": "2026-12-14T07:46:02Z",
+      "time_estimated": false,
+      "category": "科技",
+      "score": 12.0,
+      "content_ok": true,
+      "article": "article/156da4be5948.html",
+      "has_content": true
+    },
+    {
+      "title": "微星 PRO MAX OLED 271UPJW12 显示器上市：TCL 华星面板，4999 元",
+      "link": "https://www.ithome.com/1/041/569.htm",
+      "summary": "IT之家 12 月 14 日消息，电商平台已有微星 PRO MAX OLED 271UPJW12 显示器上架，售价 4,999 元。这一型号 采用 TCL 华星喷墨打印 (IJP) OLED 面板 ，拥有 RGB 条纹子像素排列， 支持 U…",
+      "source": "IT之家",
+      "group": "财经科技",
+      "region": "中国大陆",
+      "published": "2026-12-14T07:45:32Z",
+      "time_estimated": false,
+      "category": "财经",
+      "score": 12.0,
+      "content_ok": true,
+      "article": "article/a004574fba1a.html",
+      "has_content": true
+    },
+    {
+      "title": "阅文集团 CEO 侯晓楠发全员信：汇报关系不超过三层，所有干部都要深入一线",
+      "link": "https://www.ithome.com/1/041/566.htm",
+      "summary": "IT之家 12 月 14 日消息，据凤凰网科技今天报道，阅文集团 CEO 兼总裁侯晓楠近日发布全员信，提出推进组织扁平化、严格执行“负责人制”，并成立业务委员会。 IT之家从原报道获悉，该全员信提出压缩汇报线、实行“负责人制”，公司仅设公司…",
+      "source": "IT之家",
+      "group": "财经科技",
+      "region": "中国大陆",
+      "published": "2026-12-14T07:33:25Z",
+      "time_estimated": false,
+      "category": "其他",
+      "score": 12.0,
+      "content_ok": true,
+      "article": "article/a68e27a7f2ab.html",
+      "has_content": true
+    },
+    {
+      "title": "中国造量子计算机将进入泰国高校，幺正量子官宣 2027 年落地",
+      "link": "https://www.ithome.com/1/041/564.htm",
+      "summary": "IT之家 12 月 14 日消息，据合新闻今日报道，中国-东盟量子科技创新与产业发展论坛于 12 月 12 日在安徽合肥中安创谷全球路演中心举行，现场发布中国科学技术大学-朱拉隆功大学量子科学与技术联合实验室共建规划， 启动两校离子阱量子计…",
+      "source": "IT之家",
+      "group": "财经科技",
+      "region": "中国大陆",
+      "published": "2026-12-14T07:26:12Z",
+      "time_estimated": false,
+      "category": "国际",
+      "score": 12.0,
+      "content_ok": true,
+      "article": "article/7b2439a27ceb.html",
+      "has_content": true
     },
     {
       "title": "德语媒体：从珠海航展看中国军力",
@@ -805,7 +1183,10 @@
       "published": "2026-12-13T08:17:05Z",
       "time_estimated": false,
       "category": "国际",
-      "score": 12.1
+      "score": 12.0,
+      "content_ok": true,
+      "article": "article/36a7dfca5f98.html",
+      "has_content": true
     },
     {
       "title": "中朝靠拢 普京会失去平壤后援吗？",
@@ -817,7 +1198,10 @@
       "published": "2026-12-13T08:17:05Z",
       "time_estimated": false,
       "category": "国际",
-      "score": 12.1
+      "score": 12.0,
+      "content_ok": true,
+      "article": "article/6d0ccfb4dc1f.html",
+      "has_content": true
     },
     {
       "title": "DeepSeek冲刺科创板 估值目标2500亿美元",
@@ -829,7 +1213,10 @@
       "published": "2026-12-13T08:17:05Z",
       "time_estimated": false,
       "category": "财经",
-      "score": 12.1
+      "score": 12.0,
+      "content_ok": true,
+      "article": "article/520b27926817.html",
+      "has_content": true
     },
     {
       "title": "最高五万欧元：大众以高额遣散费鼓励员工离职",
@@ -841,31 +1228,10 @@
       "published": "2026-12-13T08:17:05Z",
       "time_estimated": false,
       "category": "国际",
-      "score": 12.1
-    },
-    {
-      "title": "比亚迪第三代秦 PLUS EV 车型规格公布：基于 e 平台 3.0 Evo 打造、后五连杆独立悬架设计",
-      "link": "https://www.ithome.com/1/041/553.htm",
-      "summary": "IT之家 12 月 14 日消息，比亚迪现已开始陆续释放第三代秦 PLUS EV 更多信息，新车采用全新外观内饰设计，将于 12 月 16 日上市。 据官方介绍，第三代秦 PLUS EV 采用半封闭式前脸，内饰“拿掉”钢琴烤漆，采用简洁的线…",
-      "source": "IT之家",
-      "group": "财经科技",
-      "region": "中国大陆",
-      "published": "2026-12-14T07:01:51Z",
-      "time_estimated": false,
-      "category": "财经",
-      "score": 12.0
-    },
-    {
-      "title": "特斯拉 FSD 监督版订阅地区名单新增中国",
-      "link": "https://www.ithome.com/1/041/548.htm",
-      "summary": "IT之家 12 月 14 日消息，特斯拉官网最新显示，特斯拉 FSD（Full Self-Driving，完全自动驾驶）监督版已开放订阅（Subscriptions）的地区名单中 已包含中国（China） 。 不过，目前特斯拉中国官网尚未出…",
-      "source": "IT之家",
-      "group": "财经科技",
-      "region": "中国大陆",
-      "published": "2026-12-14T06:58:38Z",
-      "time_estimated": false,
-      "category": "科技",
-      "score": 12.0
+      "score": 12.0,
+      "content_ok": true,
+      "article": "article/7552ac657541.html",
+      "has_content": true
     },
     {
       "title": "俄美会谈后，乌克兰遭导弹袭击7人遇难，俄罗斯称击落808架无人机 - RFI - 法国国际广播电台",
@@ -877,7 +1243,10 @@
       "published": "2026-10-22T09:45:02Z",
       "time_estimated": false,
       "category": "国际",
-      "score": 12.0
+      "score": 12.0,
+      "content_ok": true,
+      "article": "article/8912a5c58d9d.html",
+      "has_content": true
     },
     {
       "title": "日美印澳四方安全对话首脑峰会11月在菲律宾举行 特朗普首次参加 - RFI - 法国国际广播电台",
@@ -889,7 +1258,10 @@
       "published": "2026-10-22T09:15:03Z",
       "time_estimated": false,
       "category": "国际",
-      "score": 12.0
+      "score": 12.0,
+      "content_ok": true,
+      "article": "article/0342f4e687bc.html",
+      "has_content": true
     },
     {
       "title": "联合国警告：圣婴强度恐破纪录 全球气候与经济面临冲击 - RFI - 法国国际广播电台",
@@ -901,7 +1273,10 @@
       "published": "2026-10-21T21:45:05Z",
       "time_estimated": false,
       "category": "国际",
-      "score": 12.0
+      "score": 12.0,
+      "content_ok": true,
+      "article": "article/86ef8913016a.html",
+      "has_content": true
     },
     {
       "title": "东京消防厅“首次出动仪式”演练地震救援",
@@ -913,7 +1288,85 @@
       "published": "2026-01-07T01:12:04Z",
       "time_estimated": false,
       "category": "国际",
-      "score": 12.0
+      "score": 12.0,
+      "content_ok": true,
+      "article": "article/b393bedfa87e.html",
+      "has_content": true
+    },
+    {
+      "title": "Linux 平板 Juno Tab 4 价格公布：1249 美元起，酷睿 Ultra 5 115U 处理器",
+      "link": "https://www.ithome.com/1/041/561.htm",
+      "summary": "IT之家 12 月 14 日消息，Linux 平板 Juno Tab 4 现已开始交付，该产品采用 x86 架构处理器，拥有 13 英寸屏幕， 起售价为 1,249 美元 （IT之家注：现汇率约合 8,353 元人民币） 。 据介绍，该平板…",
+      "source": "IT之家",
+      "group": "财经科技",
+      "region": "中国大陆",
+      "published": "2026-12-14T07:18:56Z",
+      "time_estimated": false,
+      "category": "财经",
+      "score": 11.9,
+      "content_ok": true,
+      "article": "article/b624ac546429.html",
+      "has_content": true
+    },
+    {
+      "title": "马斯克：所有搭载 AI4 硬件的特斯拉车型均具备成为 Robotaxi 的能力",
+      "link": "https://www.ithome.com/1/041/558.htm",
+      "summary": "IT之家 12 月 14 日消息，埃隆 · 马斯克表示，Cybercab 并非特斯拉唯一为 Robotaxi（自动驾驶出租车）打造的车型。他指出，目前所有搭载 AI4 硬件下线的特斯拉汽车均已具备成为 Robotaxi 的能力，而 Cybe…",
+      "source": "IT之家",
+      "group": "财经科技",
+      "region": "中国大陆",
+      "published": "2026-12-14T07:17:48Z",
+      "time_estimated": false,
+      "category": "科技",
+      "score": 11.9,
+      "content_ok": true,
+      "article": "article/d008d24cd600.html",
+      "has_content": true
+    },
+    {
+      "title": "三星半导体部门禁止智能眼镜进入园区，防止技术外泄",
+      "link": "https://www.ithome.com/1/041/556.htm",
+      "summary": "IT之家 12 月 14 日消息，据韩国财经媒体 Financial News 今日报道，三星电子半导体（DS）部门发布内部通知，在单独的携入与使用标准出台前， 原则上禁止一切智能眼镜带入公司园区 。 据报道，DS 部门通知员工，不可避免需…",
+      "source": "IT之家",
+      "group": "财经科技",
+      "region": "中国大陆",
+      "published": "2026-12-14T07:06:41Z",
+      "time_estimated": false,
+      "category": "国际",
+      "score": 11.9,
+      "content_ok": true,
+      "article": "article/c0104fc6267e.html",
+      "has_content": true
+    },
+    {
+      "title": "比亚迪第三代秦 PLUS EV 车型规格公布：基于 e 平台 3.0 Evo 打造、后五连杆独立悬架设计",
+      "link": "https://www.ithome.com/1/041/553.htm",
+      "summary": "IT之家 12 月 14 日消息，比亚迪现已开始陆续释放第三代秦 PLUS EV 更多信息，新车采用全新外观内饰设计，将于 12 月 16 日上市。 据官方介绍，第三代秦 PLUS EV 采用半封闭式前脸，内饰“拿掉”钢琴烤漆，采用简洁的线…",
+      "source": "IT之家",
+      "group": "财经科技",
+      "region": "中国大陆",
+      "published": "2026-12-14T07:01:51Z",
+      "time_estimated": false,
+      "category": "财经",
+      "score": 11.9,
+      "content_ok": true,
+      "article": "article/4558bd381843.html",
+      "has_content": true
+    },
+    {
+      "title": "特斯拉 FSD 监督版订阅地区名单新增中国",
+      "link": "https://www.ithome.com/1/041/548.htm",
+      "summary": "IT之家 12 月 14 日消息，特斯拉官网最新显示，特斯拉 FSD（Full Self-Driving，完全自动驾驶）监督版已开放订阅（Subscriptions）的地区名单中 已包含中国（China） 。 不过，目前特斯拉中国官网尚未出…",
+      "source": "IT之家",
+      "group": "财经科技",
+      "region": "中国大陆",
+      "published": "2026-12-14T06:58:38Z",
+      "time_estimated": false,
+      "category": "科技",
+      "score": 11.9,
+      "content_ok": true,
+      "article": "article/1408c4342d0e.html",
+      "has_content": true
     },
     {
       "title": "字节火山引擎预告：Seedance 全新版本即将亮相",
@@ -925,7 +1378,10 @@
       "published": "2026-12-14T06:56:44Z",
       "time_estimated": false,
       "category": "其他",
-      "score": 11.9
+      "score": 11.9,
+      "content_ok": true,
+      "article": "article/ed16940a6f1c.html",
+      "has_content": true
     },
     {
       "title": "最低 iOS 14 → iOS 15：《原神》游戏 7.3 版本将提升 iOS 端设备版本要求",
@@ -937,7 +1393,10 @@
       "published": "2026-12-14T06:56:01Z",
       "time_estimated": false,
       "category": "文化",
-      "score": 11.9
+      "score": 11.9,
+      "content_ok": true,
+      "article": "article/b4252e3bd44b.html",
+      "has_content": true
     },
     {
       "title": "荣耀 X10 Note“阔直板”手机规格曝光：7.5 英寸 1080P LCD 面板、搭载骁龙入门级 5G 芯片 SM4450P",
@@ -949,7 +1408,10 @@
       "published": "2026-12-14T06:54:20Z",
       "time_estimated": false,
       "category": "科技",
-      "score": 11.9
+      "score": 11.9,
+      "content_ok": true,
+      "article": "article/254c74faec5b.html",
+      "has_content": true
     },
     {
       "title": "消息称某厂阔屏影像旗舰测试 5000 万像素双潜望，预计为华为 Pura 100 系列",
@@ -961,7 +1423,10 @@
       "published": "2026-12-14T06:53:23Z",
       "time_estimated": false,
       "category": "科技",
-      "score": 11.9
+      "score": 11.9,
+      "content_ok": true,
+      "article": "article/176bd5b42e1a.html",
+      "has_content": true
     },
     {
       "title": "韩国推出“全民 AI”免费服务：基于本土大模型，不装 App 也能用",
@@ -973,7 +1438,10 @@
       "published": "2026-12-14T06:46:49Z",
       "time_estimated": false,
       "category": "科技",
-      "score": 11.9
+      "score": 11.9,
+      "content_ok": true,
+      "article": "article/96b6b3f6e2fb.html",
+      "has_content": true
     },
     {
       "title": "荣耀 Magic9 Pro Max 手机新年限定「幸运红」配色开启预约，12 月 16 日登场",
@@ -985,7 +1453,10 @@
       "published": "2026-12-14T06:43:30Z",
       "time_estimated": false,
       "category": "科技",
-      "score": 11.9
+      "score": 11.9,
+      "content_ok": true,
+      "article": "article/88ce60f979e3.html",
+      "has_content": true
     },
     {
       "title": "华硕 ROG 超神 27 二代吹雪“PG27UCWM-W”27 英寸显示器发售：4K 240Hz / FHD 480Hz 双模，7999 元",
@@ -997,7 +1468,10 @@
       "published": "2026-12-14T06:42:37Z",
       "time_estimated": false,
       "category": "其他",
-      "score": 11.9
+      "score": 11.9,
+      "content_ok": true,
+      "article": "article/464b7fc3600e.html",
+      "has_content": true
     },
     {
       "title": "小米米家智能电动窗帘伴侣（卷帘版）首销：IP44 防水，4 个月续航，首发价 274 元",
@@ -1009,175 +1483,10 @@
       "published": "2026-12-14T06:37:57Z",
       "time_estimated": false,
       "category": "科技",
-      "score": 11.9
-    },
-    {
-      "title": "豆包手机系统级智能体服务今晚下线，消息称努比亚 M153 及 NaviX Ultra 用户可获补偿",
-      "link": "https://www.ithome.com/1/041/493.htm",
-      "summary": "IT之家 12 月 14 日消息，豆包手机助手团队今天（12 月 14 日）在社区发布公告，称因功能调整， 将于今晚 22 点下线系统级智能体服务 ，涉及努比亚 M153 和 努比亚 NaviX Ultra 两款机型，相应机型的豆包 App…",
-      "source": "IT之家",
-      "group": "财经科技",
-      "region": "中国大陆",
-      "published": "2026-12-14T06:28:42Z",
-      "time_estimated": false,
-      "category": "科技",
-      "score": 11.9
-    },
-    {
-      "title": "技嘉推出“MO27Q54G”27 英寸显示器：2K 540Hz / HD 720Hz 双模，5499 元",
-      "link": "https://www.ithome.com/1/041/492.htm",
-      "summary": "IT之家 12 月 14 日消息，技嘉现已在京东上架“MO27Q54G”27 英寸显示器，该机支持 2K@540Hz / HD@720Hz 双模，定价为 5499 元。 京东 技嘉“MO27Q54G”显示器 5499 元 直达链接 该机搭载…",
-      "source": "IT之家",
-      "group": "财经科技",
-      "region": "中国大陆",
-      "published": "2026-12-14T06:21:54Z",
-      "time_estimated": false,
-      "category": "其他",
-      "score": 11.9
-    },
-    {
-      "title": "豆包系统级智能体服务下线，消息称 GUI Agent 有机会打复活赛",
-      "link": "https://www.ithome.com/1/041/491.htm",
-      "summary": "IT之家 12 月 14 日消息，豆包手机助手团队今天在社区发布公告，称因功能调整，将于今晚 22 点下线系统级智能体服务，涉及努比亚 M153 和 努比亚 NaviX Ultra 两款机型，相应机型的豆包 App 及语音助手等功能仍能正常…",
-      "source": "IT之家",
-      "group": "财经科技",
-      "region": "中国大陆",
-      "published": "2026-12-14T06:20:17Z",
-      "time_estimated": false,
-      "category": "科技",
-      "score": 11.9
-    },
-    {
-      "title": "台积电面向在职员工推出 5 款自家厂房主题微型积木，每组 949 新台币",
-      "link": "https://www.ithome.com/1/041/490.htm",
-      "summary": "IT之家 12 月 14 日消息，台积电 (TSMC) 近期在员工专属礼品网上架了 5 款 以企业厂房为主题的微型积木 ，每组 949 新台币 （IT之家注：现汇率约合 191.7 元人民币） 。这些积木采用 ABS 材质，买家可亲手拼砌，…",
-      "source": "IT之家",
-      "group": "财经科技",
-      "region": "中国大陆",
-      "published": "2026-12-14T06:19:57Z",
-      "time_estimated": false,
-      "category": "其他",
-      "score": 11.9
-    },
-    {
-      "title": "艾利和推出 LP1000 桌面黑胶唱片机：碳纤维唱臂结构、转盘支持发光，2299 元",
-      "link": "https://www.ithome.com/1/041/489.htm",
-      "summary": "IT之家 12 月 14 日消息，艾利和现已在京东上架一款 LP1000 桌面黑胶唱片机，该产品采用碳纤维唱臂结构，转盘支持发光， 定价为 2299 元 。 京东 艾利和 LP1000 黑胶唱片机 2299 元 直达链接 LP1000 尺寸…",
-      "source": "IT之家",
-      "group": "财经科技",
-      "region": "中国大陆",
-      "published": "2026-12-14T06:13:50Z",
-      "time_estimated": false,
-      "category": "其他",
-      "score": 11.9
-    },
-    {
-      "title": "Meta 发生大规模全球宕机，Muse/Facebook/WhatsApp/Instagram 等全受影响",
-      "link": "https://www.ithome.com/1/041/487.htm",
-      "summary": "IT之家 12 月 14 日消息，Meta 似乎正遭遇大规模服务中断，影响了其旗下多项服务，包括 Muse、WhatsApp、Instagram、Facebook 和 Messenger。 关于此次中断的报告在美东时间 12 月 13 日（…",
-      "source": "IT之家",
-      "group": "财经科技",
-      "region": "中国大陆",
-      "published": "2026-12-14T06:08:58Z",
-      "time_estimated": false,
-      "category": "国际",
-      "score": 11.9
-    },
-    {
-      "title": "123 云盘回应“PC 客户端 3.3.3 版本遭供应链攻击”传言：非官方安装包，目前已取证报警",
-      "link": "https://www.ithome.com/1/041/484.htm",
-      "summary": "IT之家 12 月 14 日消息，近日网络上出现关于一系列“123 云盘 PC 端 3.3.3 版本更新包”传言，其中声称“相应版本遭供应链攻击，附带木马病毒用于窃取用户数据”。 对此，“123 云盘服务号”公众号今天（12 月 14 日）…",
-      "source": "IT之家",
-      "group": "财经科技",
-      "region": "中国大陆",
-      "published": "2026-12-14T06:01:35Z",
-      "time_estimated": false,
-      "category": "其他",
-      "score": 11.9
-    },
-    {
-      "title": "重力星球 K98SE 三模机械键盘在售：三拼键帽，双外观可选，539 元",
-      "link": "https://www.ithome.com/1/041/483.htm",
-      "summary": "IT之家 12 月 14 日消息，重力星球 (GravaStar) 上周在电商平台推出了 K98SE 三模机械键盘。 这一型号采用 2U0 98% 配列，PC 外壳 遵循家族式镂空骨骼设计 ，提供玄墨 / 昭白 2 种外观版本，售价 539…",
-      "source": "IT之家",
-      "group": "财经科技",
-      "region": "中国大陆",
-      "published": "2026-12-14T05:55:05Z",
-      "time_estimated": false,
-      "category": "其他",
-      "score": 11.9
-    },
-    {
-      "title": "微星 MPG OLED 322URDY24 显示器上市：UHD 240Hz 双模，5799 元",
-      "link": "https://www.ithome.com/1/041/481.htm",
-      "summary": "IT之家 12 月 14 日消息，微星 (MSI) 显示器新品 MPG OLED 322URDY24 现已上市。其基于 31.46\" 四层串联 WOLED 面板， 支持 UHD 240Hz / FHD 480Hz 双模切换 ，售价 5,79…",
-      "source": "IT之家",
-      "group": "财经科技",
-      "region": "中国大陆",
-      "published": "2026-12-14T05:38:42Z",
-      "time_estimated": false,
-      "category": "财经",
-      "score": 11.8
-    },
-    {
-      "title": "曝追觅系航天公司星梭科技业务停摆，总部搬迁、大规模裁员",
-      "link": "https://www.ithome.com/1/041/480.htm",
-      "summary": "IT之家 12 月 14 日消息，据界面新闻今日报道，追觅系商业航天企业 —— 星梭科技（北京）有限公司（下称“星梭科技”）的业务已陷入停摆。 有接近星梭科技的人士对该媒体称，星梭科技总部办公室已搬离原地址， 并进行了大规模裁员，只保留了少…",
-      "source": "IT之家",
-      "group": "财经科技",
-      "region": "中国大陆",
-      "published": "2026-12-14T05:31:30Z",
-      "time_estimated": false,
-      "category": "科学",
-      "score": 11.8
-    },
-    {
-      "title": "七彩虹 1kg 笔电上新：源 Air 14 Pro 搭载酷睿 Ultra 7 处理器 256V，6299 元起",
-      "link": "https://www.ithome.com/1/041/479.htm",
-      "summary": "IT之家 12 月 14 日消息，七彩虹 (Colorful) 现已在电商平台上架轻薄笔记本电脑源 Air 14 Pro。这一型号采用与更高阶 Ultra 型号相同的外部模具，但整体配置进行了调整，定价也相对较低。 源 Air 14 Pro…",
-      "source": "IT之家",
-      "group": "财经科技",
-      "region": "中国大陆",
-      "published": "2026-12-14T05:25:03Z",
-      "time_estimated": false,
-      "category": "科技",
-      "score": 11.8
-    },
-    {
-      "title": "腾讯 CodeBuddy 正式更名为 WorkBuddy Code",
-      "link": "https://www.ithome.com/1/041/477.htm",
-      "summary": "IT之家 12 月 14 日消息，腾讯公司公关总监张军今日宣布， CodeBuddy 正式更名为 WorkBuddy Code 。 根据规划， CodeBuddy 会在明日同步推出 5.0 全新版本 ，将带来更稳定的长任务执行、更灵活的人机…",
-      "source": "IT之家",
-      "group": "财经科技",
-      "region": "中国大陆",
-      "published": "2026-12-14T05:15:48Z",
-      "time_estimated": false,
-      "category": "其他",
-      "score": 11.8
-    },
-    {
-      "title": "面向下一代流媒体：Android 18 Beta 1 现 AV2 视频编解码器相关代码",
-      "link": "https://www.ithome.com/1/041/475.htm",
-      "summary": "IT之家 12 月 14 日消息，有时看视频流媒体时，因为网速稍微变慢，画面就变成一团模糊的马赛克。今年早些时候发布的 AV2 视频编解码器，就能解决这个问题。不过，要使用这些编解码器，设备必须提供支持，而这似乎正是谷歌在 Android …",
-      "source": "IT之家",
-      "group": "财经科技",
-      "region": "中国大陆",
-      "published": "2026-12-14T04:53:53Z",
-      "time_estimated": false,
-      "category": "其他",
-      "score": 11.8
-    },
-    {
-      "title": "长城汽车股价开盘 7 分钟涨停，官宣获 41 亿元补贴",
-      "link": "https://www.ithome.com/1/041/474.htm",
-      "summary": "IT之家 12 月 14 日消息，乘用车概念股今日盘中走强，长城汽车 AH 股双双大涨。 长城汽车 A 股开盘约 7 分钟涨停 ，H 股一度涨超 15%。A 股海马汽车也涨超 8%，江铃汽车、江淮汽车涨超 6%。同类港股吉利汽车涨 7.25…",
-      "source": "IT之家",
-      "group": "财经科技",
-      "region": "中国大陆",
-      "published": "2026-12-14T04:51:36Z",
-      "time_estimated": false,
-      "category": "财经",
-      "score": 11.8
+      "score": 11.9,
+      "content_ok": true,
+      "article": "article/496b603b6803.html",
+      "has_content": true
     },
     {
       "title": "[评论]韩国的土地、海洋和天空正在被朝中俄三国侵蚀",
@@ -1189,7 +1498,10 @@
       "published": "2026-12-14T04:16:04Z",
       "time_estimated": false,
       "category": "国际",
-      "score": 11.7
+      "score": 11.7,
+      "content_ok": true,
+      "article": "article/dbb417db1673.html",
+      "has_content": true
     },
     {
       "title": "「豆包手机」官宣下线智能体服务，这是 2026 年最可惜的 AI 硬件",
@@ -1201,7 +1513,10 @@
       "published": "2026-12-14T04:12:13Z",
       "time_estimated": false,
       "category": "科技",
-      "score": 11.7
+      "score": 11.7,
+      "content_ok": true,
+      "article": "article/6afd3161278f.html",
+      "has_content": true
     },
     {
       "title": "iPhone 20 周年最强新品潮，苹果还藏了一款你买不到的硬件",
@@ -1213,7 +1528,10 @@
       "published": "2026-12-14T04:10:55Z",
       "time_estimated": false,
       "category": "科技",
-      "score": 11.7
+      "score": 11.7,
+      "content_ok": true,
+      "article": "article/e6ac26dd91e5.html",
+      "has_content": true
     },
     {
       "title": "日本防卫费增长1.5倍…美国称“还不够…期待进一步增加”",
@@ -1225,7 +1543,10 @@
       "published": "2026-12-14T03:46:03Z",
       "time_estimated": false,
       "category": "国际",
-      "score": 11.7
+      "score": 11.6,
+      "content_ok": true,
+      "article": "article/1785bbd827f2.html",
+      "has_content": true
     },
     {
       "title": "[社论]称高校时局宣言是“不清楚弹劾宗旨”，尽显权力的傲慢",
@@ -1237,7 +1558,10 @@
       "published": "2026-12-14T03:46:03Z",
       "time_estimated": false,
       "category": "国际",
-      "score": 11.7
+      "score": 11.6,
+      "content_ok": true,
+      "article": "article/cd9d3e97a1a1.html",
+      "has_content": true
     },
     {
       "title": "拍照讲究天时地利人和，现在「天时」可以自己造了",
@@ -1249,7 +1573,10 @@
       "published": "2026-12-14T03:30:37Z",
       "time_estimated": false,
       "category": "其他",
-      "score": 11.7
+      "score": 11.6,
+      "content_ok": true,
+      "article": "article/09d4d3424919.html",
+      "has_content": true
     },
     {
       "title": "Anthropic创始人，向美国2000万名儿童捐赠24亿美元股票",
@@ -1261,7 +1588,10 @@
       "published": "2026-12-14T03:16:04Z",
       "time_estimated": false,
       "category": "时政",
-      "score": 11.6
+      "score": 11.6,
+      "content_ok": true,
+      "article": "article/454557980672.html",
+      "has_content": true
     },
     {
       "title": "“卡斯特罗，流亡吧”…特朗普，古巴政权更迭作战倒计时",
@@ -1273,7 +1603,10 @@
       "published": "2026-12-14T02:46:03Z",
       "time_estimated": false,
       "category": "时政",
-      "score": 11.6
+      "score": 11.6,
+      "content_ok": true,
+      "article": "article/5542c406e6db.html",
+      "has_content": true
     },
     {
       "title": "领克 900L 上市，28.98 万元的七座大车，装下了一家人，也装下了这个品牌的十年",
@@ -1285,7 +1618,10 @@
       "published": "2026-12-14T02:42:27Z",
       "time_estimated": false,
       "category": "财经",
-      "score": 11.6
+      "score": 11.6,
+      "content_ok": true,
+      "article": "article/60efcb9eae04.html",
+      "has_content": true
     },
     {
       "title": "青年们：“这就是86一代高喊的民主主义吗？”",
@@ -1297,7 +1633,10 @@
       "published": "2026-12-14T02:16:03Z",
       "time_estimated": false,
       "category": "国际",
-      "score": 11.6
+      "score": 11.5,
+      "content_ok": true,
+      "article": "article/0dec4f11f4cc.html",
+      "has_content": true
     },
     {
       "title": "早报｜苹果明年新品曝光，智能眼镜、四曲面iPhone或将亮相/充电宝乘机新规拟收紧，仅有3C或不够/OiiOii推出视频模型「大众点评」",
@@ -1309,7 +1648,10 @@
       "published": "2026-12-14T00:01:23Z",
       "time_estimated": false,
       "category": "科技",
-      "score": 11.4
+      "score": 11.3,
+      "content_ok": true,
+      "article": "article/41c828697aac.html",
+      "has_content": true
     },
     {
       "title": "媒体：激光武器被用于保护迈阿密G20峰会预防无人机攻击",
@@ -1321,7 +1663,10 @@
       "published": "2026-12-12T18:20:06Z",
       "time_estimated": false,
       "category": "军事",
-      "score": 10.9
+      "score": 10.9,
+      "content_ok": true,
+      "article": "article/483afec13fc7.html",
+      "has_content": true
     },
     {
       "title": "长平观察：习近平会和特朗普聊梁杰财案吗？",
@@ -1333,31 +1678,10 @@
       "published": "2026-12-12T16:17:04Z",
       "time_estimated": false,
       "category": "其他",
-      "score": 10.7
-    },
-    {
-      "title": "加迪·艾森科特：成功取代内塔尼亚胡的以色列新总理",
-      "link": "https://www.bbc.com/zhongwen/articles/cq1k9y90we1ro/simp#1",
-      "summary": "图像来源， BBC/Getty Images Published 6 分钟前 阅读时间: 6 分钟 加迪·艾森科特（Gadi Eisenkot）已取代本雅明·内塔尼亚胡（Benjamin Netanyahu）出任以色列总理。在他领导的新少数…",
-      "source": "BBC News 中文",
-      "group": "中文国际",
-      "region": "英国",
-      "published": "2026-12-11T15:43:02Z",
-      "time_estimated": false,
-      "category": "国际",
-      "score": 10.7
-    },
-    {
-      "title": "美国利率与经济目前情况如何？",
-      "link": "https://www.bbc.com/zhongwen/articles/cwz0kj427yvzo/simp#4",
-      "summary": "图像来源， Bloomberg via Getty Images 美国总统唐纳德·特朗普（Donald Trump，右）与美国联邦储备局主席凯文·沃什（Kevin Warsh）。 Article Information Author, 瑞秋…",
-      "source": "BBC News 中文",
-      "group": "中文国际",
-      "region": "英国",
-      "published": "2026-12-11T15:43:02Z",
-      "time_estimated": false,
-      "category": "时政",
-      "score": 10.7
+      "score": 10.7,
+      "content_ok": true,
+      "article": "article/0e54888e4800.html",
+      "has_content": true
     },
     {
       "title": "德语媒体：英伟达丑闻壮大了华盛顿对华鹰派",
@@ -1369,7 +1693,10 @@
       "published": "2026-12-12T15:17:05Z",
       "time_estimated": false,
       "category": "国际",
-      "score": 10.6
+      "score": 10.6,
+      "content_ok": true,
+      "article": "article/57acb937a22e.html",
+      "has_content": true
     },
     {
       "title": "美国学者在华遭羁押数月 其妻寄望特习会",
@@ -1381,7 +1708,40 @@
       "published": "2026-12-12T15:17:05Z",
       "time_estimated": false,
       "category": "国际",
-      "score": 10.6
+      "score": 10.6,
+      "content_ok": true,
+      "article": "article/9d0ab34de4bc.html",
+      "has_content": true
+    },
+    {
+      "title": "加迪·艾森科特：成功取代内塔尼亚胡的以色列新总理",
+      "link": "https://www.bbc.com/zhongwen/articles/cq1k9y90we1ro/simp#1",
+      "summary": "图像来源， BBC/Getty Images Published 6 分钟前 阅读时间: 6 分钟 加迪·艾森科特（Gadi Eisenkot）已取代本雅明·内塔尼亚胡（Benjamin Netanyahu）出任以色列总理。在他领导的新少数…",
+      "source": "BBC News 中文",
+      "group": "中文国际",
+      "region": "英国",
+      "published": "2026-12-11T15:43:02Z",
+      "time_estimated": false,
+      "category": "国际",
+      "score": 10.6,
+      "content_ok": true,
+      "article": "article/cbdad7a976d3.html",
+      "has_content": true
+    },
+    {
+      "title": "美国利率与经济目前情况如何？",
+      "link": "https://www.bbc.com/zhongwen/articles/cwz0kj427yvzo/simp#4",
+      "summary": "图像来源， Bloomberg via Getty Images 美国总统唐纳德·特朗普（Donald Trump，右）与美国联邦储备局主席凯文·沃什（Kevin Warsh）。 Article Information Author, 瑞秋…",
+      "source": "BBC News 中文",
+      "group": "中文国际",
+      "region": "英国",
+      "published": "2026-12-11T15:43:02Z",
+      "time_estimated": false,
+      "category": "时政",
+      "score": 10.6,
+      "content_ok": true,
+      "article": "article/701eb1a0bac4.html",
+      "has_content": true
     },
     {
       "title": "艾森科特成为以色列新总理 将如何改变这个国家？",
@@ -1393,7 +1753,10 @@
       "published": "2026-12-11T13:13:02Z",
       "time_estimated": false,
       "category": "国际",
-      "score": 10.5
+      "score": 10.4,
+      "content_ok": true,
+      "article": "article/ab1312bc49a3.html",
+      "has_content": true
     },
     {
       "title": "高处不胜寒：习近平的用人困局",
@@ -1405,19 +1768,10 @@
       "published": "2026-12-12T11:47:05Z",
       "time_estimated": false,
       "category": "国际",
-      "score": 10.4
-    },
-    {
-      "title": "美国 NASA 南希·格雷斯·罗曼太空望远镜首批图像曝光",
-      "link": "https://www.bbc.com/zhongwen/articles/cwp80p18g210o/simp#6",
-      "summary": "图像来源， NASA, STScI, Caltech/IPAC; Image Processing: Joseph DePasquale (STScI), Alyssa Pagan (STScI), Robert Hurt (Caltech…",
-      "source": "BBC News 中文",
-      "group": "中文国际",
-      "region": "英国",
-      "published": "2026-12-11T09:13:02Z",
-      "time_estimated": false,
-      "category": "国际",
-      "score": 10.1
+      "score": 10.3,
+      "content_ok": true,
+      "article": "article/1c5cd832c25b.html",
+      "has_content": true
     },
     {
       "title": "在美铁列车上偶遇拜登",
@@ -1429,7 +1783,10 @@
       "published": "2026-12-11T06:07:03Z",
       "time_estimated": false,
       "category": "其他",
-      "score": 10.0
+      "score": 10.0,
+      "content_ok": true,
+      "article": "article/548fa122a499.html",
+      "has_content": true
     },
     {
       "title": "美国联邦执法部门搜查神韵艺术团纽约总部",
@@ -1441,7 +1798,10 @@
       "published": "2026-12-11T05:37:03Z",
       "time_estimated": false,
       "category": "国际",
-      "score": 10.0
+      "score": 10.0,
+      "content_ok": true,
+      "article": "article/4f6e334c8309.html",
+      "has_content": true
     },
     {
       "title": "中国汽车出口量在全球首次突破1000万辆",
@@ -1453,7 +1813,10 @@
       "published": "2026-12-11T03:16:03Z",
       "time_estimated": false,
       "category": "国际",
-      "score": 10.0
+      "score": 10.0,
+      "content_ok": true,
+      "article": "article/347f8dbd7064.html",
+      "has_content": true
     },
     {
       "title": "中国警方通过两亿部手机反诈程序识别盘问浏览墙外财经网站人员 - RFI - 法国国际广播电台",
@@ -1465,7 +1828,10 @@
       "published": "2026-10-22T13:15:03Z",
       "time_estimated": false,
       "category": "国际",
-      "score": 10.0
+      "score": 10.0,
+      "content_ok": true,
+      "article": "article/9e9254e5d608.html",
+      "has_content": true
     },
     {
       "title": "误导脸书用户逾十年 Meta被判支付250亿美元创纪录罚款 - RFI - 法国国际广播电台",
@@ -1477,7 +1843,10 @@
       "published": "2026-10-21T21:45:03Z",
       "time_estimated": false,
       "category": "国际",
-      "score": 10.0
+      "score": 10.0,
+      "content_ok": true,
+      "article": "article/94af074ac9cd.html",
+      "has_content": true
     },
     {
       "title": "特朗普：俄乌战争“接近结束” 泽连斯基支持举行三方会谈 - RFI - 法国国际广播电台",
@@ -1489,7 +1858,10 @@
       "published": "2026-10-21T21:45:02Z",
       "time_estimated": false,
       "category": "国际",
-      "score": 10.0
+      "score": 10.0,
+      "content_ok": true,
+      "article": "article/4692c0898c2d.html",
+      "has_content": true
     },
     {
       "title": "美期中选举将至 民调显示共和党在中西部票仓面临压力 - RFI - 法国国际广播电台",
@@ -1501,7 +1873,10 @@
       "published": "2026-10-21T21:15:03Z",
       "time_estimated": false,
       "category": "国际",
-      "score": 10.0
+      "score": 10.0,
+      "content_ok": true,
+      "article": "article/c1316964f33e.html",
+      "has_content": true
     },
     {
       "title": "英国政府批准北海一处备受争议的天然气田开采项目 - RFI - 法国国际广播电台",
@@ -1513,7 +1888,10 @@
       "published": "2026-10-21T18:15:02Z",
       "time_estimated": false,
       "category": "国际",
-      "score": 10.0
+      "score": 10.0,
+      "content_ok": true,
+      "article": "article/fa509c7069cd.html",
+      "has_content": true
     },
     {
       "title": "台湾在选举前谴责中国网络攻击和散布虚假信息 - RFI - 法国国际广播电台",
@@ -1525,7 +1903,10 @@
       "published": "2026-10-21T17:15:04Z",
       "time_estimated": false,
       "category": "国际",
-      "score": 10.0
+      "score": 10.0,
+      "content_ok": true,
+      "article": "article/e9449ae14e3e.html",
+      "has_content": true
     },
     {
       "title": "快讯：鸟取县和岛根县观测到震度5强的地震",
@@ -1537,7 +1918,10 @@
       "published": "2026-01-07T01:12:04Z",
       "time_estimated": false,
       "category": "国际",
-      "score": 10.0
+      "score": 10.0,
+      "content_ok": true,
+      "article": "article/8a7399b81e30.html",
+      "has_content": true
     },
     {
       "title": "简讯：岛根县东部发生M6.2级地震 核电站无异常",
@@ -1549,7 +1933,10 @@
       "published": "2026-01-07T01:12:04Z",
       "time_estimated": false,
       "category": "国际",
-      "score": 10.0
+      "score": 10.0,
+      "content_ok": true,
+      "article": "article/5439697ae097.html",
+      "has_content": true
     },
     {
       "title": "演员广末凉子因高速追尾事故被罚70万日元",
@@ -1561,7 +1948,10 @@
       "published": "2026-01-07T01:12:04Z",
       "time_estimated": false,
       "category": "国际",
-      "score": 10.0
+      "score": 10.0,
+      "content_ok": true,
+      "article": "article/df31c737336c.html",
+      "has_content": true
     },
     {
       "title": "聚焦：高市政府新年面临选举制度改革和对华外交等难题",
@@ -1573,7 +1963,10 @@
       "published": "2026-01-07T01:12:04Z",
       "time_estimated": false,
       "category": "时政",
-      "score": 10.0
+      "score": 10.0,
+      "content_ok": true,
+      "article": "article/7da460144611.html",
+      "has_content": true
     },
     {
       "title": "详讯：岛根县东部发生M6.4级地震 核电站无异常",
@@ -1585,7 +1978,10 @@
       "published": "2026-01-07T01:12:04Z",
       "time_estimated": false,
       "category": "国际",
-      "score": 10.0
+      "score": 10.0,
+      "content_ok": true,
+      "article": "article/9a691614df38.html",
+      "has_content": true
     },
     {
       "title": "广岛核爆受害者团体发表声明抗议美国袭击委内瑞拉",
@@ -1597,7 +1993,10 @@
       "published": "2026-01-07T01:12:04Z",
       "time_estimated": false,
       "category": "国际",
-      "score": 10.0
+      "score": 10.0,
+      "content_ok": true,
+      "article": "article/057b81db9f7f.html",
+      "has_content": true
     },
     {
       "title": "中部电力滨冈核电站审查或存在蓄意低估地震的违规行为",
@@ -1609,7 +2008,10 @@
       "published": "2026-01-07T01:12:04Z",
       "time_estimated": false,
       "category": "国际",
-      "score": 10.0
+      "score": 10.0,
+      "content_ok": true,
+      "article": "article/b7bb4d4cfd80.html",
+      "has_content": true
     },
     {
       "title": "东电社长就柏崎刈羽核电站重启称将吸取福岛事故教训",
@@ -1621,7 +2023,10 @@
       "published": "2026-01-07T01:12:04Z",
       "time_estimated": false,
       "category": "时政",
-      "score": 10.0
+      "score": 10.0,
+      "content_ok": true,
+      "article": "article/2683ebcc606f.html",
+      "has_content": true
     },
     {
       "title": "岛根县东部地震致3人受伤",
@@ -1633,7 +2038,10 @@
       "published": "2026-01-07T01:12:04Z",
       "time_estimated": false,
       "category": "国际",
-      "score": 10.0
+      "score": 10.0,
+      "content_ok": true,
+      "article": "article/2e756ee91e5d.html",
+      "has_content": true
     },
     {
       "title": "福岛核事故原告团要求撤销同意柏崎核电站重启",
@@ -1645,7 +2053,10 @@
       "published": "2026-01-07T01:12:04Z",
       "time_estimated": false,
       "category": "时政",
-      "score": 10.0
+      "score": 10.0,
+      "content_ok": true,
+      "article": "article/8fe3cd52a590.html",
+      "has_content": true
     },
     {
       "title": "🔊共同网即将改版 1月7日中午全新上线",
@@ -1657,7 +2068,10 @@
       "published": "2026-01-07T01:12:04Z",
       "time_estimated": false,
       "category": "国际",
-      "score": 10.0
+      "score": 10.0,
+      "content_ok": true,
+      "article": "article/bffffcefe561.html",
+      "has_content": true
     },
     {
       "title": "澳枪击事件嫌疑人为父子：曾宣誓效忠“伊斯兰国”，行凶枪支为合法持有",
@@ -1669,7 +2083,10 @@
       "published": "2025-12-16T02:23:04Z",
       "time_estimated": false,
       "category": "社会",
-      "score": 10.0
+      "score": 10.0,
+      "content_ok": true,
+      "article": "article/e5a104b69dee.html",
+      "has_content": true
     },
     {
       "title": "儿童手表“小天才圈”调查：点赞成每日功课，有商家可解除家长管控",
@@ -1681,7 +2098,10 @@
       "published": "2025-12-15T14:23:05Z",
       "time_estimated": false,
       "category": "社会",
-      "score": 10.0
+      "score": 10.0,
+      "content_ok": true,
+      "article": "article/aea2e88808b6.html",
+      "has_content": true
     },
     {
       "title": "产地造假、年份速成、无视监管！央视曝光新会陈皮市场乱象",
@@ -1693,7 +2113,10 @@
       "published": "2025-12-15T08:23:03Z",
       "time_estimated": false,
       "category": "财经",
-      "score": 10.0
+      "score": 10.0,
+      "content_ok": true,
+      "article": "article/3ab1e02fa8f4.html",
+      "has_content": true
     },
     {
       "title": "《怦然心动》导演莱纳与妻子在家中遇害，警方尚未证实是其子所杀",
@@ -1705,7 +2128,10 @@
       "published": "2025-12-15T07:23:03Z",
       "time_estimated": false,
       "category": "国际",
-      "score": 10.0
+      "score": 10.0,
+      "content_ok": true,
+      "article": "article/7a634115fdaf.html",
+      "has_content": true
     },
     {
       "title": "旅日大熊猫“晓晓”“蕾蕾”将于明年1月回国",
@@ -1717,7 +2143,10 @@
       "published": "2025-12-15T06:53:04Z",
       "time_estimated": false,
       "category": "时政",
-      "score": 10.0
+      "score": 10.0,
+      "content_ok": true,
+      "article": "article/80341d018e55.html",
+      "has_content": true
     },
     {
       "title": "演员何晴追悼会举行，其子追思母亲：北京这场雪像是为她而下",
@@ -1729,7 +2158,10 @@
       "published": "2025-12-15T06:53:04Z",
       "time_estimated": false,
       "category": "其他",
-      "score": 10.0
+      "score": 10.0,
+      "content_ok": true,
+      "article": "article/421574aea563.html",
+      "has_content": true
     },
     {
       "title": "港澳平：坚决支持香港特区对反中乱港首恶分子黎智英依法定罪",
@@ -1741,7 +2173,10 @@
       "published": "2025-12-15T06:53:04Z",
       "time_estimated": false,
       "category": "其他",
-      "score": 10.0
+      "score": 10.0,
+      "content_ok": true,
+      "article": "article/50849a10510b.html",
+      "has_content": true
     },
     {
       "title": "澳海滩恐袭最后6分钟：103声枪响，有人脚踢被制服枪手发泄",
@@ -1753,7 +2188,10 @@
       "published": "2025-12-15T06:23:04Z",
       "time_estimated": false,
       "category": "社会",
-      "score": 10.0
+      "score": 10.0,
+      "content_ok": true,
+      "article": "article/8bc3672cfdc4.html",
+      "has_content": true
     },
     {
       "title": "云南体育局回应“运动员被索要奖金”事件：成立调查组全面开展调查",
@@ -1765,7 +2203,10 @@
       "published": "2025-12-15T06:23:04Z",
       "time_estimated": false,
       "category": "社会",
-      "score": 10.0
+      "score": 10.0,
+      "content_ok": true,
+      "article": "article/7360e6b5eb50.html",
+      "has_content": true
     },
     {
       "title": "香港特区行政长官李家超：欢迎法庭对黎智英案定罪判决",
@@ -1777,7 +2218,10 @@
       "published": "2025-12-15T05:53:04Z",
       "time_estimated": false,
       "category": "科技",
-      "score": 10.0
+      "score": 10.0,
+      "content_ok": true,
+      "article": "article/f189135a5f6f.html",
+      "has_content": true
     },
     {
       "title": "江西一男子隐瞒精神类病史被退兵，2年内不得升学、考公",
@@ -1789,7 +2233,10 @@
       "published": "2025-12-15T05:53:04Z",
       "time_estimated": false,
       "category": "时政",
-      "score": 10.0
+      "score": 10.0,
+      "content_ok": true,
+      "article": "article/b1d5426d4d1d.html",
+      "has_content": true
     },
     {
       "title": "中央生态环保督察通报天津部分地区生态保护和修复治理短板明显",
@@ -1801,7 +2248,10 @@
       "published": "2025-12-15T05:53:04Z",
       "time_estimated": false,
       "category": "科学",
-      "score": 10.0
+      "score": 10.0,
+      "content_ok": true,
+      "article": "article/27ab546c85a3.html",
+      "has_content": true
     },
     {
       "title": "携带地贫基因被解聘幼师再申诉已被受理，当地成立案件审查组",
@@ -1813,7 +2263,10 @@
       "published": "2025-12-15T05:23:03Z",
       "time_estimated": false,
       "category": "社会",
-      "score": 10.0
+      "score": 10.0,
+      "content_ok": true,
+      "article": "article/410ab86f2e01.html",
+      "has_content": true
     },
     {
       "title": "中央生态环保督察通报北京怀柔昌平生态保护和修复治理问题",
@@ -1825,7 +2278,10 @@
       "published": "2025-12-15T05:23:03Z",
       "time_estimated": false,
       "category": "社会",
-      "score": 10.0
+      "score": 10.0,
+      "content_ok": true,
+      "article": "article/d6a23e574eb0.html",
+      "has_content": true
     },
     {
       "title": "洛阳钼业加速“吸金”！拟以逾10亿美元拿下巴西4座在产金矿",
@@ -1837,7 +2293,10 @@
       "published": "2025-12-15T05:23:03Z",
       "time_estimated": false,
       "category": "国际",
-      "score": 10.0
+      "score": 10.0,
+      "content_ok": true,
+      "article": "article/22dbd7a87328.html",
+      "has_content": true
     },
     {
       "title": "澳洲枪手被击倒瞬间！嫌犯为一对父子，警方查获6把枪支",
@@ -1849,7 +2308,10 @@
       "published": "2025-12-15T05:23:03Z",
       "time_estimated": false,
       "category": "社会",
-      "score": 10.0
+      "score": 10.0,
+      "content_ok": true,
+      "article": "article/27db544186c7.html",
+      "has_content": true
     },
     {
       "title": "证监会：持续增强市场内在稳定性，讲好“股市叙事”",
@@ -1861,7 +2323,10 @@
       "published": "2025-12-15T04:53:04Z",
       "time_estimated": false,
       "category": "财经",
-      "score": 10.0
+      "score": 10.0,
+      "content_ok": true,
+      "article": "article/26df6f29b65a.html",
+      "has_content": true
     },
     {
       "title": "俄别尔哥罗德州州长表示，别尔哥罗德州遭乌军袭击，2名平民丧生",
@@ -1873,7 +2338,10 @@
       "published": "2026-12-13T06:50:06Z",
       "time_estimated": false,
       "category": "其他",
-      "score": 9.9
+      "score": 9.9,
+      "content_ok": true,
+      "article": "article/371652436678.html",
+      "has_content": true
     },
     {
       "title": "刚刚，OpenAI 宣称攻克重磅数学猜想，比黎曼猜想还惊喜",
@@ -1885,7 +2353,10 @@
       "published": "2026-12-13T03:00:08Z",
       "time_estimated": false,
       "category": "科技",
-      "score": 9.6
+      "score": 9.6,
+      "content_ok": true,
+      "article": "article/e9a5b36733d0.html",
+      "has_content": true
     },
     {
       "title": "不靠摆拍留住氛围，vivo S70 旗舰版用「光」重塑人像质感",
@@ -1897,7 +2368,10 @@
       "published": "2026-12-14T02:00:14Z",
       "time_estimated": false,
       "category": "其他",
-      "score": 9.5
+      "score": 9.5,
+      "content_ok": true,
+      "article": "article/601ccd809549.html",
+      "has_content": true
     },
     {
       "title": "早报｜GPT-6.3 Astra发布，额度翻三倍/《影之刃零》获TGA最佳动作游戏/OpenAI在上海设子公司",
@@ -1909,7 +2383,10 @@
       "published": "2026-12-12T01:00:13Z",
       "time_estimated": false,
       "category": "科技",
-      "score": 9.5
+      "score": 9.4,
+      "content_ok": true,
+      "article": "article/ddedd1698bb5.html",
+      "has_content": true
     },
     {
       "title": "派早报：民航局将充电宝 3C 要求扩大到境内始发国际航班",
@@ -1921,7 +2398,10 @@
       "published": "2026-12-13T23:31:44Z",
       "time_estimated": false,
       "category": "科技",
-      "score": 9.3
+      "score": 9.3,
+      "content_ok": true,
+      "article": "article/e6d9a650984a.html",
+      "has_content": true
     },
     {
       "title": "普京：12月11日与美国总统举行了会谈",
@@ -1933,7 +2413,10 @@
       "published": "2026-12-11T17:20:08Z",
       "time_estimated": false,
       "category": "时政",
-      "score": 8.8
+      "score": 8.8,
+      "content_ok": true,
+      "article": "article/ca1aebfb800e.html",
+      "has_content": true
     },
     {
       "title": "习近平将再会特朗普 本届G20有哪些看点？",
@@ -1945,7 +2428,10 @@
       "published": "2026-12-11T14:47:05Z",
       "time_estimated": false,
       "category": "时政",
-      "score": 8.6
+      "score": 8.6,
+      "content_ok": true,
+      "article": "article/722bc17b2c12.html",
+      "has_content": true
     },
     {
       "title": "即将登场的G20有哪些看点？",
@@ -1957,7 +2443,10 @@
       "published": "2026-12-11T14:17:05Z",
       "time_estimated": false,
       "category": "时政",
-      "score": 8.6
+      "score": 8.5,
+      "content_ok": true,
+      "article": "article/c74f3e0021c7.html",
+      "has_content": true
     },
     {
       "title": "英伟达推出防范芯片走私措施 美国会议员猛烈抨击",
@@ -1969,7 +2458,10 @@
       "published": "2026-12-11T11:47:05Z",
       "time_estimated": false,
       "category": "国际",
-      "score": 8.4
+      "score": 8.3,
+      "content_ok": true,
+      "article": "article/ee3d4f7b0a97.html",
+      "has_content": true
     },
     {
       "title": "加迪·艾森科特：从将军到以色列总理",
@@ -1981,7 +2473,10 @@
       "published": "2026-12-11T09:17:05Z",
       "time_estimated": false,
       "category": "国际",
-      "score": 8.1
+      "score": 8.1,
+      "content_ok": true,
+      "article": "article/037ef98a1794.html",
+      "has_content": true
     },
     {
       "title": "青瓦台晚餐三天后，在国会通过…“由李在明发起、为了李在明的弹劾”",
@@ -1993,7 +2488,10 @@
       "published": "2026-12-11T02:46:03Z",
       "time_estimated": false,
       "category": "时政",
-      "score": 8.0
+      "score": 8.0,
+      "content_ok": true,
+      "article": "article/d789710747cc.html",
+      "has_content": true
     },
     {
       "title": "沙特局势恶化 美下令其使馆非必要人员撤离 - RFI - 法国国际广播电台",
@@ -2005,7 +2503,10 @@
       "published": "2026-10-22T12:45:02Z",
       "time_estimated": false,
       "category": "国际",
-      "score": 8.0
+      "score": 8.0,
+      "content_ok": true,
+      "article": "article/560209e592f5.html",
+      "has_content": true
     },
     {
       "title": "中国反腐机构称，北京市副市长夏林茂已被立案调查 - RFI - 法国国际广播电台",
@@ -2017,7 +2518,10 @@
       "published": "2026-10-22T12:15:03Z",
       "time_estimated": false,
       "category": "国际",
-      "score": 8.0
+      "score": 8.0,
+      "content_ok": true,
+      "article": "article/d8da1ea9dd79.html",
+      "has_content": true
     },
     {
       "title": "港府收168人死大火报告但暂不公开 遗属批港府欲藉拖延淡化事件 加深港人失望 - RFI - 法国国际广播电台",
@@ -2029,7 +2533,10 @@
       "published": "2026-10-22T09:15:04Z",
       "time_estimated": false,
       "category": "国际",
-      "score": 8.0
+      "score": 8.0,
+      "content_ok": true,
+      "article": "article/d14b0abe251c.html",
+      "has_content": true
     },
     {
       "title": "法国暴力事件：总理会见各政党 总统召集情报部门 - RFI - 法国国际广播电台",
@@ -2041,7 +2548,10 @@
       "published": "2026-10-22T09:15:03Z",
       "time_estimated": false,
       "category": "时政",
-      "score": 8.0
+      "score": 8.0,
+      "content_ok": true,
+      "article": "article/455bdcb89ca1.html",
+      "has_content": true
     },
     {
       "title": "国安法後香港法治评分创近年新低：人权和制衡同跌逾30位　言论自由连跌七年 - RFI - 法国国际广播电台",
@@ -2053,7 +2563,10 @@
       "published": "2026-10-22T06:15:03Z",
       "time_estimated": false,
       "category": "国际",
-      "score": 8.0
+      "score": 8.0,
+      "content_ok": true,
+      "article": "article/bcb58e529cd7.html",
+      "has_content": true
     },
     {
       "title": "特朗普纵容  普京梦想与中美举行新雅尔塔会议 - RFI - 法国国际广播电台",
@@ -2065,7 +2578,10 @@
       "published": "2026-10-21T22:45:03Z",
       "time_estimated": false,
       "category": "国际",
-      "score": 8.0
+      "score": 8.0,
+      "content_ok": true,
+      "article": "article/4041811416ab.html",
+      "has_content": true
     },
     {
       "title": "默茨：德中不存在贸易战 但德国须加强自身实力 - RFI - 法国国际广播电台",
@@ -2077,7 +2593,10 @@
       "published": "2026-10-21T22:15:04Z",
       "time_estimated": false,
       "category": "国际",
-      "score": 8.0
+      "score": 8.0,
+      "content_ok": true,
+      "article": "article/9a8777ce2ce3.html",
+      "has_content": true
     },
     {
       "title": "美智库为何预估中共五中全会出席率低于80%：开除 失踪 被查 - RFI - 法国国际广播电台",
@@ -2089,7 +2608,10 @@
       "published": "2026-10-21T22:15:03Z",
       "time_estimated": false,
       "category": "国际",
-      "score": 8.0
+      "score": 8.0,
+      "content_ok": true,
+      "article": "article/49ef2ad3ea97.html",
+      "has_content": true
     },
     {
       "title": "法国幻影战机夜间训练返航坠毁 两名飞行员生还希望渺茫 - RFI - 法国国际广播电台",
@@ -2101,7 +2623,10 @@
       "published": "2026-10-21T21:45:05Z",
       "time_estimated": false,
       "category": "国际",
-      "score": 8.0
+      "score": 8.0,
+      "content_ok": true,
+      "article": "article/6376fe1df7c2.html",
+      "has_content": true
     },
     {
       "title": "法国再迎示威潮 马克龙要求严惩暴力 多地禁集会加强戒备 - RFI - 法国国际广播电台",
@@ -2113,7 +2638,10 @@
       "published": "2026-10-21T21:45:04Z",
       "time_estimated": false,
       "category": "国际",
-      "score": 8.0
+      "score": 8.0,
+      "content_ok": true,
+      "article": "article/603cfd09b943.html",
+      "has_content": true
     },
     {
       "title": "法国总理与工会代表会面 马克龙在卡塔尔呼吁采取强硬立场 - RFI - 法国国际广播电台",
@@ -2125,7 +2653,10 @@
       "published": "2026-10-21T17:45:03Z",
       "time_estimated": false,
       "category": "国际",
-      "score": 8.0
+      "score": 8.0,
+      "content_ok": true,
+      "article": "article/82005748dd4f.html",
+      "has_content": true
     },
     {
       "title": "俄罗斯1～6月现俄乌冲突后最大财政赤字",
@@ -2137,7 +2668,10 @@
       "published": "2026-07-10T06:38:03Z",
       "time_estimated": false,
       "category": "时政",
-      "score": 8.0
+      "score": 8.0,
+      "content_ok": false,
+      "article": "article/ef571cdbe852.html",
+      "has_content": false
     },
     {
       "title": "日本学者探明大脑产生厌恶情绪的机制",
@@ -2149,7 +2683,10 @@
       "published": "2026-07-10T06:08:03Z",
       "time_estimated": false,
       "category": "科学",
-      "score": 8.0
+      "score": 8.0,
+      "content_ok": false,
+      "article": "article/d44dc5dcd654.html",
+      "has_content": false
     },
     {
       "title": "日本6月企业物价上涨7.1%",
@@ -2161,7 +2698,10 @@
       "published": "2026-07-10T06:08:03Z",
       "time_estimated": false,
       "category": "国际",
-      "score": 8.0
+      "score": 8.0,
+      "content_ok": false,
+      "article": "article/b784c5dc216c.html",
+      "has_content": false
     },
     {
       "title": "三菱汽车将量产人形机器人",
@@ -2173,7 +2713,10 @@
       "published": "2026-07-10T06:08:03Z",
       "time_estimated": false,
       "category": "国际",
-      "score": 8.0
+      "score": 8.0,
+      "content_ok": false,
+      "article": "article/39e55f899cc4.html",
+      "has_content": false
     },
     {
       "title": "大众要将车型数量减半",
@@ -2185,7 +2728,10 @@
       "published": "2026-07-10T05:08:03Z",
       "time_estimated": false,
       "category": "国际",
-      "score": 8.0
+      "score": 8.0,
+      "content_ok": false,
+      "article": "article/3742d08c9d98.html",
+      "has_content": false
     },
     {
       "title": "台湾上半年出口额增长47%",
@@ -2197,7 +2743,10 @@
       "published": "2026-07-10T03:38:02Z",
       "time_estimated": false,
       "category": "财经",
-      "score": 8.0
+      "score": 8.0,
+      "content_ok": false,
+      "article": "article/b5342948037f.html",
+      "has_content": false
     },
     {
       "title": "市场在押注日元进一步贬值？",
@@ -2209,7 +2758,10 @@
       "published": "2026-07-10T03:08:02Z",
       "time_estimated": false,
       "category": "财经",
-      "score": 8.0
+      "score": 8.0,
+      "content_ok": false,
+      "article": "article/2747fe8bbaa3.html",
+      "has_content": false
     },
     {
       "title": "优衣库母公司迅销超越H&amp;M跃居全球第二",
@@ -2221,7 +2773,10 @@
       "published": "2026-07-10T03:08:02Z",
       "time_estimated": false,
       "category": "国际",
-      "score": 8.0
+      "score": 8.0,
+      "content_ok": false,
+      "article": "article/fce975ae94f8.html",
+      "has_content": false
     },
     {
       "title": "日本6月机床订单额创单月新高，中国需求坚挺",
@@ -2233,7 +2788,10 @@
       "published": "2026-07-10T02:38:03Z",
       "time_estimated": false,
       "category": "国际",
-      "score": 8.0
+      "score": 8.0,
+      "content_ok": false,
+      "article": "article/c4440c9a409e.html",
+      "has_content": false
     },
     {
       "title": "亚洲增产预期升温，铝期货价格大跌",
@@ -2245,7 +2803,10 @@
       "published": "2026-07-10T02:08:05Z",
       "time_estimated": false,
       "category": "国际",
-      "score": 8.0
+      "score": 8.0,
+      "content_ok": false,
+      "article": "article/b48c344201c4.html",
+      "has_content": false
     },
     {
       "title": "美国企业转向低成本中国AI",
@@ -2257,7 +2818,10 @@
       "published": "2026-07-10T02:08:05Z",
       "time_estimated": false,
       "category": "科技",
-      "score": 8.0
+      "score": 8.0,
+      "content_ok": false,
+      "article": "article/9d8b94a880f7.html",
+      "has_content": false
     },
     {
       "title": "伊朗暗示封锁霍尔木兹海峡",
@@ -2269,7 +2833,10 @@
       "published": "2026-07-10T01:08:03Z",
       "time_estimated": false,
       "category": "国际",
-      "score": 8.0
+      "score": 8.0,
+      "content_ok": false,
+      "article": "article/052fd90e2d74.html",
+      "has_content": false
     },
     {
       "title": "美国恢复向乌克兰提供拦截导弹",
@@ -2281,7 +2848,10 @@
       "published": "2026-07-10T01:08:02Z",
       "time_estimated": false,
       "category": "国际",
-      "score": 8.0
+      "score": 8.0,
+      "content_ok": false,
+      "article": "article/44785fb732f6.html",
+      "has_content": false
     },
     {
       "title": "全球车企单车利润集体恶化",
@@ -2293,7 +2863,10 @@
       "published": "2026-07-09T21:08:04Z",
       "time_estimated": false,
       "category": "国际",
-      "score": 8.0
+      "score": 8.0,
+      "content_ok": false,
+      "article": "article/3aebb67013ab.html",
+      "has_content": false
     },
     {
       "title": "日产出战FE，用赛车技术重振中国市场",
@@ -2305,7 +2878,10 @@
       "published": "2026-07-09T21:08:04Z",
       "time_estimated": false,
       "category": "财经",
-      "score": 8.0
+      "score": 8.0,
+      "content_ok": false,
+      "article": "article/73df3bb14363.html",
+      "has_content": false
     },
     {
       "title": "从山田控股与EDION合并看到的日本家电连锁经营难局",
@@ -2317,7 +2893,10 @@
       "published": "2026-07-09T21:08:04Z",
       "time_estimated": false,
       "category": "国际",
-      "score": 8.0
+      "score": 8.0,
+      "content_ok": false,
+      "article": "article/805c14ff23c4.html",
+      "has_content": false
     },
     {
       "title": "苹果与博通签订300亿美元半导体采购合同",
@@ -2329,7 +2908,10 @@
       "published": "2026-07-09T07:38:03Z",
       "time_estimated": false,
       "category": "科技",
-      "score": 8.0
+      "score": 8.0,
+      "content_ok": false,
+      "article": "article/ecb753d5c239.html",
+      "has_content": false
     },
     {
       "title": "本田推出“小改款”飞度",
@@ -2341,7 +2923,10 @@
       "published": "2026-07-09T07:38:03Z",
       "time_estimated": false,
       "category": "其他",
-      "score": 8.0
+      "score": 8.0,
+      "content_ok": false,
+      "article": "article/66a318fca688.html",
+      "has_content": false
     },
     {
       "title": "亚开行：2026年亚洲GDP增速将放缓至4.9%",
@@ -2353,7 +2938,10 @@
       "published": "2026-07-09T06:38:03Z",
       "time_estimated": false,
       "category": "财经",
-      "score": 8.0
+      "score": 8.0,
+      "content_ok": false,
+      "article": "article/a94fb276bd2f.html",
+      "has_content": false
     },
     {
       "title": "中国6月CPI同比上涨1.0%",
@@ -2365,7 +2953,10 @@
       "published": "2026-07-09T06:08:03Z",
       "time_estimated": false,
       "category": "国际",
-      "score": 8.0
+      "score": 8.0,
+      "content_ok": false,
+      "article": "article/85d4c525351c.html",
+      "has_content": false
     },
     {
       "title": "明治大学马术部马匹在川崎市街头“徘徊”",
@@ -2377,7 +2968,10 @@
       "published": "2026-01-07T01:12:04Z",
       "time_estimated": false,
       "category": "国际",
-      "score": 8.0
+      "score": 8.0,
+      "content_ok": true,
+      "article": "article/0cfa6b528b0f.html",
+      "has_content": true
     },
     {
       "title": "大阪IR建设计划曝光 拟建27层博彩酒店",
@@ -2389,7 +2983,10 @@
       "published": "2026-01-07T01:12:04Z",
       "time_estimated": false,
       "category": "其他",
-      "score": 8.0
+      "score": 8.0,
+      "content_ok": true,
+      "article": "article/5621d82a4c1e.html",
+      "has_content": true
     },
     {
       "title": "快讯：岛根核电站未出现异常",
@@ -2401,7 +2998,10 @@
       "published": "2026-01-07T01:12:04Z",
       "time_estimated": false,
       "category": "国际",
-      "score": 8.0
+      "score": 8.0,
+      "content_ok": true,
+      "article": "article/7b5a10ad185b.html",
+      "has_content": true
     },
     {
       "title": "加盟美职棒太空人队的今井达也在休斯顿出席记者会",
@@ -2413,7 +3013,9 @@
       "published": "2026-01-07T01:12:04Z",
       "time_estimated": false,
       "category": "国际",
-      "score": 8.0
+      "score": 8.0,
+      "article": "article/4de81dd07e47.html",
+      "has_content": false
     },
     {
       "title": "快讯：山阳新干线部分区间停电而暂停运行",
@@ -2425,7 +3027,9 @@
       "published": "2026-01-07T01:12:04Z",
       "time_estimated": false,
       "category": "国际",
-      "score": 8.0
+      "score": 8.0,
+      "article": "article/e38241a419ad.html",
+      "has_content": false
     },
     {
       "title": "细田守《无尽的斯嘉丽》入围安妮奖3项提名",
@@ -2437,7 +3041,9 @@
       "published": "2026-01-07T01:12:04Z",
       "time_estimated": false,
       "category": "国际",
-      "score": 8.0
+      "score": 8.0,
+      "article": "article/8b3882eab8d6.html",
+      "has_content": false
     },
     {
       "title": "索尼本田合作的EV将于2027年投放日本市场",
@@ -2449,7 +3055,9 @@
       "published": "2026-01-07T01:12:04Z",
       "time_estimated": false,
       "category": "国际",
-      "score": 8.0
+      "score": 8.0,
+      "article": "article/73d82423c031.html",
+      "has_content": false
     },
     {
       "title": "日企就委内瑞拉局势关注汽车出口与可可豆供应",
@@ -2461,7 +3069,9 @@
       "published": "2026-01-07T01:12:04Z",
       "time_estimated": false,
       "category": "国际",
-      "score": 8.0
+      "score": 8.0,
+      "article": "article/dbc5cc46b3bb.html",
+      "has_content": false
     },
     {
       "title": "高市称韩国和意大利首脑近期将访日",
@@ -2473,7 +3083,9 @@
       "published": "2026-01-07T01:12:04Z",
       "time_estimated": false,
       "category": "时政",
-      "score": 8.0
+      "score": 8.0,
+      "article": "article/3717441342e7.html",
+      "has_content": false
     },
     {
       "title": "立民党党首称将与高市政权“切实对峙”",
@@ -2485,7 +3097,9 @@
       "published": "2026-01-07T01:12:04Z",
       "time_estimated": false,
       "category": "时政",
-      "score": 8.0
+      "score": 8.0,
+      "article": "article/d2cac6115f88.html",
+      "has_content": false
     },
     {
       "title": "快讯：日经指数收报52518.08点 创新高",
@@ -2497,7 +3111,9 @@
       "published": "2026-01-07T01:12:04Z",
       "time_estimated": false,
       "category": "财经",
-      "score": 8.0
+      "score": 8.0,
+      "article": "article/88dc5d5414b5.html",
+      "has_content": false
     },
     {
       "title": "自民党正式启动2026年工作 高市呼吁团结",
@@ -2509,7 +3125,9 @@
       "published": "2026-01-07T01:12:04Z",
       "time_estimated": false,
       "category": "时政",
-      "score": 8.0
+      "score": 8.0,
+      "article": "article/c13400331ee3.html",
+      "has_content": false
     },
     {
       "title": "日本10年期国债票面利率升至2.1%创28年高位",
@@ -2521,7 +3139,9 @@
       "published": "2026-01-07T01:12:04Z",
       "time_estimated": false,
       "category": "国际",
-      "score": 8.0
+      "score": 8.0,
+      "article": "article/a3931edb0a14.html",
+      "has_content": false
     },
     {
       "title": "今治造船将JMU纳入旗下 力图在国际竞争中胜出",
@@ -2533,7 +3153,9 @@
       "published": "2026-01-07T01:12:04Z",
       "time_estimated": false,
       "category": "国际",
-      "score": 8.0
+      "score": 8.0,
+      "article": "article/5c290584e320.html",
+      "has_content": false
     },
     {
       "title": "详讯：日经指数收报52518.08点 创新高",
@@ -2545,7 +3167,9 @@
       "published": "2026-01-07T01:12:04Z",
       "time_estimated": false,
       "category": "财经",
-      "score": 8.0
+      "score": 8.0,
+      "article": "article/b85f508115fb.html",
+      "has_content": false
     },
     {
       "title": "日官房长官对美国袭击委内瑞拉未予置评",
@@ -2557,7 +3181,9 @@
       "published": "2026-01-07T01:12:04Z",
       "time_estimated": false,
       "category": "国际",
-      "score": 8.0
+      "score": 8.0,
+      "article": "article/ccc5b137ae4a.html",
+      "has_content": false
     },
     {
       "title": "日本长期国债收益率升至2.130%",
@@ -2569,7 +3195,9 @@
       "published": "2026-01-07T01:12:04Z",
       "time_estimated": false,
       "category": "国际",
-      "score": 8.0
+      "score": 8.0,
+      "article": "article/175d47db2479.html",
+      "has_content": false
     },
     {
       "title": "日本经济团体举办新年祝贺会 展现涨薪意愿",
@@ -2581,7 +3209,9 @@
       "published": "2026-01-07T01:12:04Z",
       "time_estimated": false,
       "category": "时政",
-      "score": 8.0
+      "score": 8.0,
+      "article": "article/fedd57e3df0f.html",
+      "has_content": false
     },
     {
       "title": "这颗星球，总有一些生命让人念念不忘",
@@ -2593,7 +3223,9 @@
       "published": "2026-12-12T04:08:33Z",
       "time_estimated": false,
       "category": "其他",
-      "score": 7.7
+      "score": 7.7,
+      "article": "article/80789f2fa234.html",
+      "has_content": false
     },
     {
       "title": "我们购买的设备，真的属于我们吗？一份来自普通消费者的观察报告",
@@ -2605,7 +3237,9 @@
       "published": "2026-12-13T02:48:46Z",
       "time_estimated": false,
       "category": "财经",
-      "score": 7.6
+      "score": 7.6,
+      "article": "article/8993ac0940ea.html",
+      "has_content": false
     },
     {
       "title": "刚刚，GPT-6.3 Astra 深夜掀桌！审美在线、额度爆涨，网友：该叫 GPT-7",
@@ -2617,7 +3251,9 @@
       "published": "2026-12-11T23:35:25Z",
       "time_estimated": false,
       "category": "其他",
-      "score": 7.3
+      "score": 7.3,
+      "article": "article/9a0caf712b66.html",
+      "has_content": false
     },
     {
       "title": "中美无人机专利授权量差距有多大？",
@@ -2629,7 +3265,9 @@
       "published": "2026-12-11T15:50:20Z",
       "time_estimated": false,
       "category": "其他",
-      "score": 6.7
+      "score": 6.7,
+      "article": "article/d013b2c103f8.html",
+      "has_content": false
     },
     {
       "title": "俄成功发射安加拉-1.2运载火箭",
@@ -2641,7 +3279,9 @@
       "published": "2026-12-11T14:50:17Z",
       "time_estimated": false,
       "category": "科学",
-      "score": 6.6
+      "score": 6.6,
+      "article": "article/e11510d29b12.html",
+      "has_content": false
     },
     {
       "title": "媒体：基辅因其挑衅行为或将失去美国和欧洲的援助",
@@ -2653,7 +3293,9 @@
       "published": "2026-12-11T11:50:10Z",
       "time_estimated": false,
       "category": "国际",
-      "score": 6.4
+      "score": 6.3,
+      "article": "article/56dc55bebc31.html",
+      "has_content": false
     },
     {
       "title": "日本社会活动家：日本在北海道部署导弹是在没有紧张局势的地方制造紧张局势",
@@ -2665,7 +3307,9 @@
       "published": "2026-12-11T10:50:11Z",
       "time_estimated": false,
       "category": "国际",
-      "score": 6.3
+      "score": 6.2,
+      "article": "article/0e305b9e0162.html",
+      "has_content": false
     },
     {
       "title": "内塔尼亚胡呼吁参加反对艾森科特政府的抗议活动",
@@ -2677,7 +3321,9 @@
       "published": "2026-12-11T10:50:11Z",
       "time_estimated": false,
       "category": "时政",
-      "score": 6.3
+      "score": 6.2,
+      "article": "article/e21b604c9908.html",
+      "has_content": false
     },
     {
       "title": "老板的需求比战斗机还难追，珠海航展 AI 干活，我看飞机",
@@ -2689,7 +3335,9 @@
       "published": "2026-12-11T10:00:14Z",
       "time_estimated": false,
       "category": "科技",
-      "score": 6.2
+      "score": 6.2,
+      "article": "article/a87e99ebd22f.html",
+      "has_content": false
     },
     {
       "title": "Claude 之父卷入「窃书」丑闻，柯达却想给人类文明留份「底稿」",
@@ -2701,19 +3349,9 @@
       "published": "2026-12-11T08:56:09Z",
       "time_estimated": false,
       "category": "文化",
-      "score": 6.1
-    },
-    {
-      "title": "把六个座位换成六个气缸，宝马 M240i 才是「理想的家」",
-      "link": "https://www.ifanr.com/1700562?utm_source=rss&utm_medium=rss&utm_campaign",
-      "summary": "汽车市场也需要一台「理光 GR」。 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。",
-      "source": "爱范儿",
-      "group": "财经科技",
-      "region": "中国大陆",
-      "published": "2026-12-11T08:24:23Z",
-      "time_estimated": false,
-      "category": "财经",
-      "score": 6.1
+      "score": 6.1,
+      "article": "article/efb319b88482.html",
+      "has_content": false
     },
     {
       "title": "如何看待可穿戴设备给出的健康建议？",
@@ -2725,7 +3363,23 @@
       "published": "2026-12-12T07:53:54Z",
       "time_estimated": false,
       "category": "其他",
-      "score": 6.0
+      "score": 6.0,
+      "article": "article/f7bc131bccf7.html",
+      "has_content": false
+    },
+    {
+      "title": "把六个座位换成六个气缸，宝马 M240i 才是「理想的家」",
+      "link": "https://www.ifanr.com/1700562?utm_source=rss&utm_medium=rss&utm_campaign",
+      "summary": "汽车市场也需要一台「理光 GR」。 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。",
+      "source": "爱范儿",
+      "group": "财经科技",
+      "region": "中国大陆",
+      "published": "2026-12-11T08:24:23Z",
+      "time_estimated": false,
+      "category": "财经",
+      "score": 6.0,
+      "article": "article/e7802fdcbbb4.html",
+      "has_content": false
     },
     {
       "title": "李在明总统支持率35",
@@ -2737,7 +3391,9 @@
       "published": "2026-12-11T06:16:04Z",
       "time_estimated": false,
       "category": "时政",
-      "score": 6.0
+      "score": 6.0,
+      "article": "article/9ec81e9356a2.html",
+      "has_content": false
     },
     {
       "title": "美贸易代表，点名韩国汽车产业…“洗白中国产零部件”",
@@ -2749,7 +3405,9 @@
       "published": "2026-12-11T05:46:03Z",
       "time_estimated": false,
       "category": "国际",
-      "score": 6.0
+      "score": 6.0,
+      "article": "article/823c460d885d.html",
+      "has_content": false
     },
     {
       "title": "TGA 2026 汇总：《逆转裁判》十年归来，GTA 6 领跑诸神之战",
@@ -2761,7 +3419,9 @@
       "published": "2026-12-11T05:17:44Z",
       "time_estimated": false,
       "category": "其他",
-      "score": 6.0
+      "score": 6.0,
+      "article": "article/65fa970bdaed.html",
+      "has_content": false
     },
     {
       "title": "预售价 33.98 万元！标配线控底盘，但智己 LS9 2.0 不只想做一辆好开的车",
@@ -2773,7 +3433,9 @@
       "published": "2026-12-11T04:41:31Z",
       "time_estimated": false,
       "category": "科学",
-      "score": 6.0
+      "score": 6.0,
+      "article": "article/df4ab8215eb3.html",
+      "has_content": false
     },
     {
       "title": "执政19年的内塔尼亚胡下台…以色列因埃森科特政府而动荡",
@@ -2785,7 +3447,9 @@
       "published": "2026-12-11T03:46:03Z",
       "time_estimated": false,
       "category": "时政",
-      "score": 6.0
+      "score": 6.0,
+      "article": "article/db3a74c5cb5d.html",
+      "has_content": false
     },
     {
       "title": "[社论]总统帮着弹劾大法院院长，是否违反护宪义务？",
@@ -2797,7 +3461,9 @@
       "published": "2026-12-11T03:46:03Z",
       "time_estimated": false,
       "category": "时政",
-      "score": 6.0
+      "score": 6.0,
+      "article": "article/14bc1027dba5.html",
+      "has_content": false
     },
     {
       "title": "[万物相]AI翻译与“幽灵人类”",
@@ -2809,7 +3475,9 @@
       "published": "2026-12-11T03:16:03Z",
       "time_estimated": false,
       "category": "科技",
-      "score": 6.0
+      "score": 6.0,
+      "article": "article/c78c8975e260.html",
+      "has_content": false
     },
     {
       "title": "朝核威胁、中核增强…日着手“战时运入核武器”",
@@ -2821,7 +3489,9 @@
       "published": "2026-12-11T02:46:03Z",
       "time_estimated": false,
       "category": "军事",
-      "score": 6.0
+      "score": 6.0,
+      "article": "article/35d387287a93.html",
+      "has_content": false
     },
     {
       "title": "早报｜明年全球手机出货或跌破10亿部/苹果靠MacBook Neo登顶美国PC榜/GTA6获IGN年度游戏",
@@ -2833,7 +3503,9 @@
       "published": "2026-12-11T00:10:18Z",
       "time_estimated": false,
       "category": "科技",
-      "score": 6.0
+      "score": 6.0,
+      "article": "article/d8b81140d570.html",
+      "has_content": false
     },
     {
       "title": "特朗普：美军从欧洲撤出或增强美国安全",
@@ -2845,7 +3517,9 @@
       "published": "2026-12-10T15:20:07Z",
       "time_estimated": false,
       "category": "国际",
-      "score": 6.0
+      "score": 6.0,
+      "article": "article/dd0287785d27.html",
+      "has_content": false
     },
     {
       "title": "从5%到30%：中国迈向制造强国",
@@ -2857,7 +3531,9 @@
       "published": "2026-12-10T14:50:07Z",
       "time_estimated": false,
       "category": "其他",
-      "score": 6.0
+      "score": 6.0,
+      "article": "article/749fcf9c8666.html",
+      "has_content": false
     },
     {
       "title": "5499 元起，小米 18 标准版来了：双 2 亿影像下放，电池比 Pro 还大",
@@ -2869,7 +3545,9 @@
       "published": "2026-12-10T13:27:00Z",
       "time_estimated": false,
       "category": "科技",
-      "score": 6.0
+      "score": 6.0,
+      "article": "article/c0dca5585f0f.html",
+      "has_content": false
     },
     {
       "title": "3.2 秒破百！奔驰推出纯电 AMG C 53，起售价 8 万欧元",
@@ -2881,7 +3559,9 @@
       "published": "2026-12-10T10:28:18Z",
       "time_estimated": false,
       "category": "其他",
-      "score": 6.0
+      "score": 6.0,
+      "article": "article/1d0164453ef3.html",
+      "has_content": false
     },
     {
       "title": "前 iOS 灵魂设计师，正在为 AI 重新发明手机",
@@ -2893,7 +3573,9 @@
       "published": "2026-12-10T08:32:57Z",
       "time_estimated": false,
       "category": "科技",
-      "score": 6.0
+      "score": 6.0,
+      "article": "article/a2ad763d88b2.html",
+      "has_content": false
     },
     {
       "title": "快 20 岁的 Kindle 越卖越贵，为什么买单的年轻人却越来越多？",
@@ -2905,7 +3587,9 @@
       "published": "2026-12-10T08:18:28Z",
       "time_estimated": false,
       "category": "其他",
-      "score": 6.0
+      "score": 6.0,
+      "article": "article/0c8321a9115a.html",
+      "has_content": false
     },
     {
       "title": "中国人犯案后“怕我也被推下去”…东京市民背靠站台墙壁等车",
@@ -2917,7 +3601,9 @@
       "published": "2026-12-10T06:46:04Z",
       "time_estimated": false,
       "category": "国际",
-      "score": 6.0
+      "score": 6.0,
+      "article": "article/d46faeeaf939.html",
+      "has_content": false
     },
     {
       "title": "以前买 Mac 交「苹果税」，现在买 Mac 避「AI 税」",
@@ -2929,7 +3615,9 @@
       "published": "2026-12-10T06:20:18Z",
       "time_estimated": false,
       "category": "科技",
-      "score": 6.0
+      "score": 6.0,
+      "article": "article/5bced1bf0cb5.html",
+      "has_content": false
     },
     {
       "title": "纽约在200个地铁站部署防卫军",
@@ -2941,7 +3629,9 @@
       "published": "2026-12-10T03:16:03Z",
       "time_estimated": false,
       "category": "国际",
-      "score": 6.0
+      "score": 6.0,
+      "article": "article/db39b57eeb5d.html",
+      "has_content": false
     },
     {
       "title": "[评论]如果是卢武铉，会大闹着不想接受审判吗？",
@@ -2953,7 +3643,9 @@
       "published": "2026-12-10T03:16:03Z",
       "time_estimated": false,
       "category": "时政",
-      "score": 6.0
+      "score": 6.0,
+      "article": "article/b830b4c7fd4c.html",
+      "has_content": false
     },
     {
       "title": "半导体实现“国民收入4万5000美元”",
@@ -2965,7 +3657,9 @@
       "published": "2026-12-10T02:46:03Z",
       "time_estimated": false,
       "category": "国际",
-      "score": 6.0
+      "score": 6.0,
+      "article": "article/168e1ee7b52d.html",
+      "has_content": false
     },
     {
       "title": "[社论]言行不一，韩国经济受困于“金星焕风险”",
@@ -2977,7 +3671,9 @@
       "published": "2026-12-10T02:46:03Z",
       "time_estimated": false,
       "category": "国际",
-      "score": 6.0
+      "score": 6.0,
+      "article": "article/5f25eb597f6f.html",
+      "has_content": false
     },
     {
       "title": "2026年度最时尚人物：风格不止于衣着",
@@ -2989,7 +3685,9 @@
       "published": "2026-12-09T05:50:06Z",
       "time_estimated": false,
       "category": "国际",
-      "score": 6.0
+      "score": 6.0,
+      "article": "article/4f3344db3044.html",
+      "has_content": false
     },
     {
       "title": "俄安全会议秘书：俄中合作降低冲突风险",
@@ -3001,7 +3699,9 @@
       "published": "2026-12-08T08:20:06Z",
       "time_estimated": false,
       "category": "时政",
-      "score": 6.0
+      "score": 6.0,
+      "article": "article/4aa2ed257b72.html",
+      "has_content": false
     },
     {
       "title": "一架来自北京的飞机因故障在谢列梅捷沃机场紧急降落",
@@ -3013,7 +3713,9 @@
       "published": "2026-12-06T22:20:07Z",
       "time_estimated": false,
       "category": "其他",
-      "score": 6.0
+      "score": 6.0,
+      "article": "article/0af00492999f.html",
+      "has_content": false
     },
     {
       "title": "媒体：一架美国政府飞机飞往莫斯科",
@@ -3025,7 +3727,9 @@
       "published": "2026-12-06T20:20:07Z",
       "time_estimated": false,
       "category": "时政",
-      "score": 6.0
+      "score": 6.0,
+      "article": "article/27d3c30897ac.html",
+      "has_content": false
     }
   ]
 }

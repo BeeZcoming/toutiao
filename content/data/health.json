@@ -11,7 +11,7 @@
       "status": "failed",
       "count": 0,
       "error": "ClientResponseError: 404, message='Not Found', url='https://feedx.net/rss/ft.xml'",
-      "ms": 424
+      "ms": 393
     },
     {
       "name": "朝日新闻",
@@ -20,7 +20,7 @@
       "status": "failed",
       "count": 0,
       "error": "ClientResponseError: 404, message='Not Found', url='https://feedx.net/rss/asahi.xml'",
-      "ms": 884
+      "ms": 462
     },
     {
       "name": "果壳",
@@ -29,7 +29,7 @@
       "status": "failed",
       "count": 0,
       "error": "ClientResponseError: 404, message='NOT FOUND', url='https://www.guokr.com/rss/'",
-      "ms": 2060
+      "ms": 1929
     },
     {
       "name": "联合早报",
@@ -38,7 +38,7 @@
       "status": "failed",
       "count": 0,
       "error": "ClientResponseError: 404, message='Not Found', url='https://feedx.net/rss/zaobaotoday.xml'",
-      "ms": 420
+      "ms": 426
     },
     {
       "name": "路透中文网",
@@ -47,7 +47,7 @@
       "status": "failed",
       "count": 0,
       "error": "ClientResponseError: 404, message='Not Found', url='https://feedx.net/rss/reuters.xml'",
-      "ms": 420
+      "ms": 426
     },
     {
       "name": "量子位",
@@ -56,7 +56,7 @@
       "status": "failed",
       "count": 0,
       "error": "ClientResponseError: 403, message='Forbidden', url='https://www.qbitai.com/feed'",
-      "ms": 2275
+      "ms": 2421
     },
     {
       "name": "36氪",
@@ -65,7 +65,7 @@
       "status": "empty",
       "count": 0,
       "error": "解析到 0 条有效条目",
-      "ms": 2942
+      "ms": 2252
     },
     {
       "name": "BBC News 中文",
@@ -74,7 +74,7 @@
       "status": "ok",
       "count": 20,
       "error": "",
-      "ms": 693
+      "ms": 395
     },
     {
       "name": "IT之家",
@@ -83,7 +83,7 @@
       "status": "ok",
       "count": 30,
       "error": "",
-      "ms": 1181
+      "ms": 1128
     },
     {
       "name": "中央社",
@@ -92,7 +92,7 @@
       "status": "ok",
       "count": 30,
       "error": "",
-      "ms": 883
+      "ms": 522
     },
     {
       "name": "俄罗斯卫星通讯社",
@@ -101,7 +101,7 @@
       "status": "ok",
       "count": 16,
       "error": "",
-      "ms": 312
+      "ms": 91
     },
     {
       "name": "共同网",
@@ -110,7 +110,7 @@
       "status": "ok",
       "count": 30,
       "error": "",
-      "ms": 794
+      "ms": 480
     },
     {
       "name": "少数派",
@@ -119,7 +119,7 @@
       "status": "ok",
       "count": 10,
       "error": "",
-      "ms": 2096
+      "ms": 1764
     },
     {
       "name": "德国之声",
@@ -128,7 +128,7 @@
       "status": "ok",
       "count": 20,
       "error": "",
-      "ms": 380
+      "ms": 198
     },
     {
       "name": "日经中文网",
@@ -137,7 +137,7 @@
       "status": "ok",
       "count": 20,
       "error": "",
-      "ms": 768
+      "ms": 462
     },
     {
       "name": "朝鲜日报网",
@@ -146,7 +146,7 @@
       "status": "ok",
       "count": 20,
       "error": "",
-      "ms": 720
+      "ms": 426
     },
     {
       "name": "机器之心",
@@ -155,7 +155,7 @@
       "status": "empty",
       "count": 0,
       "error": "解析到 0 条有效条目",
-      "ms": 1824
+      "ms": 1581
     },
     {
       "name": "法国国际广播电台",
@@ -164,7 +164,7 @@
       "status": "ok",
       "count": 20,
       "error": "",
-      "ms": 258
+      "ms": 121
     },
     {
       "name": "澎湃新闻",
@@ -173,7 +173,7 @@
       "status": "ok",
       "count": 20,
       "error": "",
-      "ms": 828
+      "ms": 546
     },
     {
       "name": "爱范儿",
@@ -182,7 +182,7 @@
       "status": "ok",
       "count": 20,
       "error": "",
-      "ms": 2275
+      "ms": 2104
     },
     {
       "name": "知乎每日精选",
@@ -191,7 +191,7 @@
       "status": "empty",
       "count": 0,
       "error": "解析到 0 条有效条目",
-      "ms": 2023
+      "ms": 1203
     },
     {
       "name": "纽约时报中文网",
@@ -200,9 +200,14 @@
       "status": "ok",
       "count": 10,
       "error": "",
-      "ms": 420
+      "ms": 150
     }
   ],
-  "generated_at": "2026-12-14T07:33:12Z",
+  "generated_at": "2026-12-14T08:02:12Z",
+  "content": {
+    "requested": 200,
+    "ok": 180,
+    "failed": 20
+  },
   "fallback": false
 }

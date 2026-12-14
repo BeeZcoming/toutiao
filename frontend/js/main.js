@@ -207,6 +207,9 @@ async function initIndex() {
   }
   const q = document.getElementById('search');
   const clear = document.getElementById('search-clear');
+  // 从其它页顶栏搜索跳转过来时带 ?q=，先填回搜索框
+  const urlQ = new URLSearchParams(location.search).get('q');
+  if (urlQ) q.value = urlQ;
   const sf = document.getElementById('source-filter');
   const rf = document.getElementById('region-filter');
   const sort = document.getElementById('sort');

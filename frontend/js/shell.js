@@ -104,6 +104,72 @@
     });
   }
 
+  /* —— 手机端菜单面板：导航与偏好不再和搜索框抢宽度 —— */
+  const navToggle = document.getElementById('nav-toggle');
+  const navPanel = document.getElementById('nav-panel');
+  function setNav(open) {
+    if (!navPanel) return;
+    navPanel.classList.toggle('open', open);
+    document.body.classList.toggle('nav-open', open);
+    if (navToggle) {
+      navToggle.setAttribute('aria-expanded', String(open));
+      navToggle.setAttribute('aria-label', open ? '收起菜单' : '展开菜单');
+      navToggle.textContent = open ? '×' : '☰';
+    }
+  }
+  if (navToggle) navToggle.addEventListener('click', () => {
+    setNav(!navPanel.classList.contains('open'));
+  });
+  document.addEventListener('click', e => {
+    if (document.body.classList.contains('nav-open') &&
+        !e.target.closest('#nav-panel') && !e.target.closest('#nav-toggle')) setNav(false);
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && document.body.classList.contains('nav-open')) setNav(false);
+  });
+
+  /* —— 顶栏检索：头版原地检索，其它页回车回头版并带 ?q= —— */
+  const search = document.getElementById('search');
+  const searchClear = document.getElementById('search-clear');
+  if (search) {
+    const sync = () => { if (searchClear) searchClear.classList.toggle('hidden', !search.value); };
+    sync();
+    search.addEventListener('input', sync);
+    if (searchClear) searchClear.addEventListener('click', () => {
+      search.value = ''; sync();
+      search.dispatchEvent(new Event('input', { bubbles: true }));
+      search.focus();
+    });
+    function submitSearch() {
+      const kw = search.value.trim();
+      if (isFront()) {
+        // 头版由 main.js 实时检索，这里只把关键词写进 URL 便于分享
+        const u = new URL(location.href);
+        if (kw) u.searchParams.set('q', kw); else u.searchParams.delete('q');
+        try { history.replaceState(null, '', u); } catch (err) { /* file:// 下忽略 */ }
+        window.dispatchEvent(new CustomEvent('news:search', { detail: kw }));
+      } else {
+        const q = kw ? '?q=' + encodeURIComponent(kw) : '';
+        location.href = base + 'index.html' + q;
+      }
+    }
+    search.addEventListener('keydown', e => {
+      if (e.key === 'Enter') { e.preventDefault(); submitSearch(); }
+      else if (e.key === 'Escape') { search.value = ''; sync(); search.blur(); }
+    });
+    // 非头版页面用放大镜按钮提交（头版交给 main.js 实时筛选）
+    if (!isFront()) {
+      const go = document.createElement('button');
+      go.className = 'search-go';
+      go.type = 'button';
+      go.setAttribute('aria-label', '检索');
+      go.textContent = '⌕';
+      go.addEventListener('click', submitSearch);
+      search.parentElement.classList.add('has-go');
+      search.parentElement.appendChild(go);
+    }
+  }
+
   (async function loadCats() {
     // 固定展示全类目（导航稳定、可预期），再补上数据里出现的额外分类
     const cats = [...FALLBACK_CATS];

@@ -63,7 +63,7 @@
   const pauses = $$('[data-tts="pause"]');
   const listenBtns = $$('[data-listen]');
   const rateSels = $$('[data-tts-rate]');
-  const voiceSel = $('[data-tts-voice]');
+  const voiceSels = $$('[data-tts-voice]');
   const autoBtns = $$('[data-listen-auto]');
   const sleepSels = $$('[data-sleep-timer]');
   const jumpSels = $$('[data-jump]');
@@ -121,14 +121,16 @@
   function refreshVoices() {
     if (!supported) return;
     voices = synth.getVoices().filter(v => /^zh[-_]/i.test(v.lang) || /Chinese|中文|普通话|國語/i.test(v.name));
-    if (!voiceSel) return;
-    const cur = voiceSel.value;
-    voiceSel.innerHTML = '<option value="">自动音色</option>' +
-      voices.map((v, i) => `<option value="${i}">${v.name} (${v.lang})</option>`).join('');
-    voiceSel.value = cur;
+    const cur = voiceSels.map(s => s.value).find(v => v !== '') || '';
+    voiceSels.forEach(s => {
+      s.innerHTML = '<option value="">自动</option>' +
+        voices.map((v, i) => `<option value="${i}">${v.name} (${v.lang})</option>`).join('');
+      s.value = cur;
+    });
   }
   function pickVoice() {
-    if (voiceSel && voiceSel.value !== '' && voices[Number(voiceSel.value)]) return voices[Number(voiceSel.value)];
+    const chosen = voiceSels.map(s => s.value).find(v => v !== '');
+    if (chosen !== undefined && voices[Number(chosen)]) return voices[Number(chosen)];
     return voices.find(v => /zh[-_]CN/i.test(v.lang)) || voices[0] || null;
   }
   async function keepAwake(on) {
@@ -259,6 +261,7 @@
       sleepEnds = 0; exitListen(); toast(`${minutes} 分钟定时到，已停止朗读`);
     }, minutes * 60000);
     sleepSels.forEach(s => { s.value = String(minutes); });
+    setStatus(active ? '朗读中' : '待朗读');   // 立刻显示剩余分钟，不用等下一句
     toast(`已设 ${minutes} 分钟后自动停止`);
   }
 
@@ -284,6 +287,11 @@
     if (active) start(ci);
   }));
   sleepSels.forEach(s => s.addEventListener('change', () => setSleep(Number(s.value) || 0)));
+  voiceSels.forEach(s => s.addEventListener('change', () => {
+    const v = s.value;
+    voiceSels.forEach(x => { x.value = v; });   // 桌面工具条与手机底栏同步
+    if (active) start(ci);                      // 立刻用新音色重读当前段
+  }));
   syncAuto(); syncUI();
 
   /* 点正文段落从该段开始朗读；选中文字时不触发 */
@@ -316,36 +324,14 @@
     } catch (e) { /* 目录不可用不影响阅读 */ }
   })();
 
-  /* —— 手机底栏「更多」抽屉：次要操作按需展开，不常驻占屏 —— */
+  /* 手机底栏显隐（窄屏且是详情页才出现）；内部控件全部常显，无抽屉 */
   const dock = $('#tts-dock');
-  const morePanel = $('#dock-more');
-  const moreToggle = $('#dock-more-toggle');
-  function setMore(open) {
-    if (!morePanel) return;
-    morePanel.classList.toggle('hidden', !open);
-    document.body.classList.toggle('more-open', open);
-    if (moreToggle) {
-      moreToggle.setAttribute('aria-expanded', String(open));
-      moreToggle.textContent = open ? '×' : '⋯';
-    }
-  }
-  if (moreToggle) moreToggle.addEventListener('click', () => {
-    setMore(morePanel.classList.contains('hidden'));
-  });
-  // 点击正文区域收起抽屉，避免遮挡阅读
-  document.addEventListener('click', e => {
-    if (document.body.classList.contains('more-open') &&
-        !e.target.closest('.tts-dock') && !e.target.closest('#dock-more')) setMore(false);
-  });
-
-  /* 手机底栏显隐（窄屏且是详情页才出现） */
   const mq = window.matchMedia('(max-width: 560px)');
   function syncDock() {
     if (!dock) return;
     const show = mq.matches;
     dock.classList.toggle('hidden', !show);
     document.body.classList.toggle('dock-on', show);
-    if (!show) setMore(false);
   }
   syncDock();
   if (mq.addEventListener) mq.addEventListener('change', syncDock);

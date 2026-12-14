@@ -1,0 +1,208 @@
+{
+  "total_sources": 22,
+  "ok": 13,
+  "empty": 3,
+  "failed": 6,
+  "sources": [
+    {
+      "name": "FT中文网",
+      "group": "中文国际",
+      "url": "https://feedx.net/rss/ft.xml",
+      "status": "failed",
+      "count": 0,
+      "error": "ClientResponseError: 404, message='Not Found', url='https://feedx.net/rss/ft.xml'",
+      "ms": 363
+    },
+    {
+      "name": "朝日新闻",
+      "group": "中文国际",
+      "url": "https://feedx.net/rss/asahi.xml",
+      "status": "failed",
+      "count": 0,
+      "error": "ClientResponseError: 404, message='Not Found', url='https://feedx.net/rss/asahi.xml'",
+      "ms": 949
+    },
+    {
+      "name": "果壳",
+      "group": "科学科普",
+      "url": "https://www.guokr.com/rss/",
+      "status": "failed",
+      "count": 0,
+      "error": "ClientResponseError: 404, message='NOT FOUND', url='https://www.guokr.com/rss/'",
+      "ms": 2495
+    },
+    {
+      "name": "联合早报",
+      "group": "中文国际",
+      "url": "https://feedx.net/rss/zaobaotoday.xml",
+      "status": "failed",
+      "count": 0,
+      "error": "ClientResponseError: 404, message='Not Found', url='https://feedx.net/rss/zaobaotoday.xml'",
+      "ms": 363
+    },
+    {
+      "name": "路透中文网",
+      "group": "中文国际",
+      "url": "https://feedx.net/rss/reuters.xml",
+      "status": "failed",
+      "count": 0,
+      "error": "ClientResponseError: 404, message='Not Found', url='https://feedx.net/rss/reuters.xml'",
+      "ms": 696
+    },
+    {
+      "name": "量子位",
+      "group": "财经科技",
+      "url": "https://www.qbitai.com/feed",
+      "status": "failed",
+      "count": 0,
+      "error": "ClientResponseError: 403, message='Forbidden', url='https://www.qbitai.com/feed'",
+      "ms": 2781
+    },
+    {
+      "name": "36氪",
+      "group": "财经科技",
+      "url": "https://36kr.com/feed",
+      "status": "empty",
+      "count": 0,
+      "error": "解析到 0 条有效条目",
+      "ms": 3058
+    },
+    {
+      "name": "BBC News 中文",
+      "group": "中文国际",
+      "url": "https://feedx.net/rss/bbc.xml",
+      "status": "ok",
+      "count": 20,
+      "error": "",
+      "ms": 700
+    },
+    {
+      "name": "IT之家",
+      "group": "财经科技",
+      "url": "https://www.ithome.com/rss/",
+      "status": "ok",
+      "count": 30,
+      "error": "",
+      "ms": 1367
+    },
+    {
+      "name": "中央社",
+      "group": "中文国际",
+      "url": "https://feedx.net/rss/cna.xml",
+      "status": "ok",
+      "count": 30,
+      "error": "",
+      "ms": 880
+    },
+    {
+      "name": "俄罗斯卫星通讯社",
+      "group": "中文国际",
+      "url": "https://feedx.net/rss/sputnik.xml",
+      "status": "ok",
+      "count": 16,
+      "error": "",
+      "ms": 168
+    },
+    {
+      "name": "共同网",
+      "group": "中文国际",
+      "url": "https://feedx.net/rss/kyodo.xml",
+      "status": "ok",
+      "count": 30,
+      "error": "",
+      "ms": 949
+    },
+    {
+      "name": "少数派",
+      "group": "财经科技",
+      "url": "https://sspai.com/feed",
+      "status": "ok",
+      "count": 10,
+      "error": "",
+      "ms": 2513
+    },
+    {
+      "name": "德国之声",
+      "group": "中文国际",
+      "url": "https://feedx.net/rss/dw.xml",
+      "status": "ok",
+      "count": 20,
+      "error": "",
+      "ms": 257
+    },
+    {
+      "name": "日经中文网",
+      "group": "中文国际",
+      "url": "https://feedx.net/rss/nikkei.xml",
+      "status": "ok",
+      "count": 20,
+      "error": "",
+      "ms": 810
+    },
+    {
+      "name": "朝鲜日报网",
+      "group": "中文国际",
+      "url": "https://feedx.net/rss/chosun.xml",
+      "status": "ok",
+      "count": 20,
+      "error": "",
+      "ms": 751
+    },
+    {
+      "name": "机器之心",
+      "group": "财经科技",
+      "url": "https://www.jiqizhixin.com/rss",
+      "status": "empty",
+      "count": 0,
+      "error": "解析到 0 条有效条目",
+      "ms": 1901
+    },
+    {
+      "name": "法国国际广播电台",
+      "group": "中文国际",
+      "url": "https://feedx.net/rss/rfi.xml",
+      "status": "ok",
+      "count": 20,
+      "error": "",
+      "ms": 362
+    },
+    {
+      "name": "澎湃新闻",
+      "group": "中国大陆",
+      "url": "https://feedx.net/rss/thepaper.xml",
+      "status": "ok",
+      "count": 20,
+      "error": "",
+      "ms": 919
+    },
+    {
+      "name": "爱范儿",
+      "group": "财经科技",
+      "url": "https://www.ifanr.com/feed",
+      "status": "ok",
+      "count": 20,
+      "error": "",
+      "ms": 2494
+    },
+    {
+      "name": "知乎每日精选",
+      "group": "科学科普",
+      "url": "https://www.zhihu.com/rss",
+      "status": "empty",
+      "count": 0,
+      "error": "解析到 0 条有效条目",
+      "ms": 2000
+    },
+    {
+      "name": "纽约时报中文网",
+      "group": "中文国际",
+      "url": "https://feedx.net/rss/nytimes.xml",
+      "status": "ok",
+      "count": 10,
+      "error": "",
+      "ms": 314
+    }
+  ],
+  "generated_at": "2026-12-14T07:24:35Z",
+  "fallback": false
+}

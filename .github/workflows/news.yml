@@ -12,21 +12,18 @@ on:
         type: boolean
         default: false
 
-permissions:
-  contents: write
-  pages: write
-  id-token: write
-
 concurrency:
   group: news-pages
   cancel-in-progress: false
 
 jobs:
+  # 构建 job 不挂 environment：环境规则不匹配也拦不到它，
+  # 抓取、归档、产物上传照常完成，日志里能清楚区分「构建挂了」还是「部署被拒」。
   build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      contents: write   # 归档数据回推
+      pages: write      # configure-pages 需要
     steps:
       - uses: actions/checkout@v4
         with:
@@ -48,8 +45,10 @@ jobs:
             python src/build.py
           fi
 
-      # 归档回推属于锦上添花：dist/ 已生成，任何 git 冲突都不得阻断站点发布
+      # 归档回推属于锦上添花：dist/ 已生成，任何 git 冲突都不得阻断产物上传。
+      # 演示模式不回推，避免把演示数据写进仓库、污染下次真实构建的降级数据。
       - name: 归档数据回推仓库
+        if: github.ref == 'refs/heads/main' && !inputs.demo
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -75,5 +74,17 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist/
+
+  # 只有这个 job 引用 github-pages 环境，环境保护规则只作用于最后一步。
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
         uses: actions/deploy-pages@v4

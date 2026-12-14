@@ -83,8 +83,26 @@ def image_block(url: str, source: str, cls: str = "news-figure") -> str:
             f'</figure>')
 
 
+def nav_block(url: str, title: str, side: str) -> str:
+    """文章末尾的翻篇块；边界处给可回头的落点，不留死链接。"""
+    e = html.escape
+    label = "← 上一篇" if side == "prev" else "下一篇 →"
+    short = (title or "").strip()
+    if len(short) > 42:
+        short = short[:42] + "…"
+    if url:
+        return (f'<a class="anav {side}" href="{e(url)}">'
+                f'<span class="anav-kicker">{label}</span><strong>{e(short)}</strong></a>')
+    if side == "prev":
+        return ('<a class="anav prev" href="../index.html">'
+                '<span class="anav-kicker">← 已是本期第一篇</span><strong>返回头版</strong></a>')
+    return ('<span class="anav next disabled">'
+            '<span class="anav-kicker">← 已是本期最后一篇</span><strong>读完本期，回看往期</strong></span>')
+
+
 def render_article(it: dict, template: str, *, pos: int = 1, total: int = 1,
-                   prev_url: str = "", next_url: str = "") -> str:
+                   prev_url: str = "", next_url: str = "",
+                   prev_title: str = "", next_title: str = "") -> str:
     e = html.escape
     if it.get("paragraphs"):
         body = '<div class="article-body">' + "".join(
@@ -104,6 +122,8 @@ def render_article(it: dict, template: str, *, pos: int = 1, total: int = 1,
         "IMAGE_BLOCK": image_block(it.get("image", ""), it["source"]),
         "POS": str(pos), "TOTAL": str(total),
         "PREV_URL": e(prev_url), "NEXT_URL": e(next_url),
+        "PREV_BLOCK": nav_block(prev_url, prev_title, "prev"),
+        "NEXT_BLOCK": nav_block(next_url, next_title, "next"),
         "BODY": body,
     }
     out = template
@@ -300,9 +320,12 @@ def main() -> int:
     for idx, it in enumerate(items):
         prev_url = f"./{Path(items[idx - 1]['article']).name}" if idx > 0 else ""
         next_url = f"./{Path(items[idx + 1]['article']).name}" if idx + 1 < total else ""
+        prev_title = items[idx - 1]["title"] if idx > 0 else ""
+        next_title = items[idx + 1]["title"] if idx + 1 < total else ""
         p = DIST / it["article"]
         p.write_text(render_article(it, template, pos=idx + 1, total=total,
-                                   prev_url=prev_url, next_url=next_url), encoding="utf-8")
+                                   prev_url=prev_url, next_url=next_url,
+                                   prev_title=prev_title, next_title=next_title), encoding="utf-8")
         made += 1
     (DIST / "rss.xml").write_text(
         build_rss(items, args.title, args.site_url or "./"), encoding="utf-8")

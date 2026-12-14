@@ -1,6 +1,6 @@
 {
   "date": "2026-12-14",
-  "generated_at": "2026-12-14T08:02:12Z",
+  "generated_at": "2026-12-14T08:11:58Z",
   "count": 252,
   "items": [
     {
@@ -103,7 +103,7 @@
       "published": "2026-12-14T07:34:04Z",
       "time_estimated": false,
       "category": "时政",
-      "score": 16.0,
+      "score": 15.9,
       "content_ok": true,
       "article": "article/834ca8b23eb9.html",
       "has_content": true
@@ -334,21 +334,6 @@
       "has_content": true
     },
     {
-      "title": "德國地球科學研究中心：中國甘肅發生規模5.6地震",
-      "link": "https://www.cna.com.tw/news/acn/202612140007.aspx",
-      "summary": "（中央社北京14日綜合外電報導）德國地球科學研究中心（GFZ）表示，中國甘肅省今天發生規模5.6地震。 根據GFZ的數據，這起地震的震源深度為10公里。（編譯： 洪培英 ）1151214",
-      "source": "中央社",
-      "group": "中文国际",
-      "region": "中国台湾",
-      "published": "2026-12-13T22:04:03Z",
-      "time_estimated": false,
-      "category": "科学",
-      "score": 15.2,
-      "content_ok": true,
-      "article": "article/da6f2ad1d6c7.html",
-      "has_content": true
-    },
-    {
       "title": "G20峰会：白宫为“特习会”降低预期",
       "link": "https://www.dw.com/zh/G20峰会：白宫为“特习会”降低预期/a-80211674",
       "summary": "Karl Sexton 2026-12-13T09:47:06.066Z G20峰会：白宫为“特习会”降低预期 （德国之声中文网）今年的第四次“特习会”将以晚宴形式进行。今年11月的亚太经合组织峰会期间，中国党和国家领导人习近平在深圳热情款…",
@@ -379,6 +364,51 @@
       "has_content": true
     },
     {
+      "title": "香港也要學習中共20屆五中全會精神",
+      "link": "https://www.cna.com.tw/news/acn/202612140088.aspx",
+      "summary": "（中央社記者 張謙 香港14日電）香港當局今天舉辦中共20屆五中全會精神宣講會，行政長官李家超說，學習貫徹20屆五中全會精神，對香港具有重要的現實指導意義。 宣講會早上在政府總部舉行，李家超致辭說，香港已制定第一個「五年規畫」，以系統性的中…",
+      "source": "中央社",
+      "group": "中文国际",
+      "region": "中国台湾",
+      "published": "2026-12-14T08:04:04Z",
+      "time_estimated": false,
+      "category": "其他",
+      "score": 14.0,
+      "content_ok": true,
+      "article": "article/5c20fb35408b.html",
+      "has_content": true
+    },
+    {
+      "title": "伊朗攻擊科威特　鎖定當地美軍基地無人機通訊中心",
+      "link": "https://www.cna.com.tw/news/aopl/202612140155.aspx",
+      "summary": "（中央社科威特市14日綜合外電報導）伊朗官媒伊朗通訊社（IRNA）今天報導，伊斯蘭革命衛隊鎖定科威特阿里賽勒姆空軍基地（Ali Al Salem Air Base）內一座用於引導美軍無人機的通訊中心。這是數週來首度傳出伊朗攻擊科威特。 路透…",
+      "source": "中央社",
+      "group": "中文国际",
+      "region": "中国台湾",
+      "published": "2026-12-14T08:04:04Z",
+      "time_estimated": false,
+      "category": "国际",
+      "score": 14.0,
+      "content_ok": true,
+      "article": "article/10b865940b94.html",
+      "has_content": true
+    },
+    {
+      "title": "日本餐廳消費稅維持10%　官方祭600億元補助",
+      "link": "https://www.cna.com.tw/news/aopl/202612140158.aspx",
+      "summary": "（中央社東京14日綜合外電報導）日本預計在明年4月起調降食品消費稅率到1%，可能影響小規模農家以及餐廳等餐飲業者，日本政府為此將準備一年總額3000億日圓（約新台幣600億元），以補助小農與餐飲業者。 日本參議院通過減稅法案 消費稅將首度調…",
+      "source": "中央社",
+      "group": "中文国际",
+      "region": "中国台湾",
+      "published": "2026-12-14T08:04:04Z",
+      "time_estimated": false,
+      "category": "时政",
+      "score": 14.0,
+      "content_ok": true,
+      "article": "article/735ebda686aa.html",
+      "has_content": true
+    },
+    {
       "title": "腾讯 WorkBuddy 开放平台上线第三方应用分享能力，支持 Windows、macOS、iOS、Android 和鸿蒙系统",
       "link": "https://www.ithome.com/1/041/567.htm",
       "summary": "IT之家 12 月 14 日消息，腾讯云 12 月 10 日宣布，WorkBuddy 开放平台开放了「第三方应用分享接入」能力，开发者可以给自己的应用加上一个分享到 WorkBuddy 的入口。 接入后，用户在应用里点一下分享，选中 Wor…",
@@ -403,7 +433,7 @@
       "published": "2026-12-14T07:30:48Z",
       "time_estimated": false,
       "category": "社会",
-      "score": 14.0,
+      "score": 13.9,
       "content_ok": true,
       "article": "article/e107597863c5.html",
       "has_content": true
@@ -418,7 +448,7 @@
       "published": "2026-12-14T07:26:06Z",
       "time_estimated": false,
       "category": "科技",
-      "score": 14.0,
+      "score": 13.9,
       "content_ok": true,
       "article": "article/6ed5fb3b7767.html",
       "has_content": true
@@ -673,7 +703,7 @@
       "published": "2026-12-14T05:04:04Z",
       "time_estimated": false,
       "category": "其他",
-      "score": 13.8,
+      "score": 13.7,
       "content_ok": true,
       "article": "article/48024b448fab.html",
       "has_content": true
@@ -688,7 +718,7 @@
       "published": "2026-12-14T05:04:04Z",
       "time_estimated": false,
       "category": "时政",
-      "score": 13.8,
+      "score": 13.7,
       "content_ok": true,
       "article": "article/3ffddca4a75a.html",
       "has_content": true
@@ -898,7 +928,7 @@
       "published": "2026-12-13T23:04:04Z",
       "time_estimated": false,
       "category": "时政",
-      "score": 13.3,
+      "score": 13.2,
       "content_ok": true,
       "article": "article/cf0df2c8fc7f.html",
       "has_content": true
@@ -934,36 +964,6 @@
       "has_content": true
     },
     {
-      "title": "塞爾維亞炸藥廠爆炸增至14死　當局加強國防設施維安",
-      "link": "https://www.cna.com.tw/news/aopl/202612140006.aspx",
-      "summary": "（中央社巴瑞克13日綜合外電報導）塞爾維亞首都貝爾格勒郊區一座炸藥工廠發生連環爆炸，造成14人死亡、逾1700人受傷，並導致數百棟民宅嚴重受損後，當局今天宣布，加強重要國防設施的安全戒備。 路透社報導，這座由國營軍火與化學製造企業經營的工廠…",
-      "source": "中央社",
-      "group": "中文国际",
-      "region": "中国台湾",
-      "published": "2026-12-13T22:04:03Z",
-      "time_estimated": false,
-      "category": "其他",
-      "score": 13.2,
-      "content_ok": true,
-      "article": "article/6e07f195d9b8.html",
-      "has_content": true
-    },
-    {
-      "title": "白宮：越南將取消多項美農工產品關稅　預計G20場邊簽協議",
-      "link": "https://www.cna.com.tw/news/aopl/202612140005.aspx",
-      "summary": "（中央社華盛頓13日綜合外電報導）美國貿易代表葛里爾今天宣布，根據一項美國與越南預計在20國集團（G20）峰會場邊簽署的協議，越南將取消對美國多項工業與農產品的關稅。 葛里爾（Jamieson Greer）告訴福斯新聞（Fox News）：…",
-      "source": "中央社",
-      "group": "中文国际",
-      "region": "中国台湾",
-      "published": "2026-12-13T21:04:03Z",
-      "time_estimated": false,
-      "category": "其他",
-      "score": 13.1,
-      "content_ok": true,
-      "article": "article/1e1e008286a1.html",
-      "has_content": true
-    },
-    {
       "title": "德语媒体：张国清——从上海走向权力中心？",
       "link": "https://www.dw.com/zh/德语媒体：张国清——从上海走向权力中心？/a-80182570",
       "summary": "null 媒体看中国 2026-12-09T15:14:37.335Z 德语媒体：张国清——从上海走向权力中心？ （德国之声中文网）新闻平台《Table.Briefings》分析文章指出，前任陈吉宁落马后，张国清担负起了稳定上海局势、推进上…",
@@ -973,7 +973,7 @@
       "published": "2026-12-13T14:47:05Z",
       "time_estimated": false,
       "category": "国际",
-      "score": 12.6,
+      "score": 12.5,
       "content_ok": true,
       "article": "article/c0de2472de21.html",
       "has_content": true
@@ -988,7 +988,7 @@
       "published": "2026-12-13T14:47:05Z",
       "time_estimated": false,
       "category": "国际",
-      "score": 12.6,
+      "score": 12.5,
       "content_ok": true,
       "article": "article/d1ce08dce26e.html",
       "has_content": true
@@ -1003,7 +1003,7 @@
       "published": "2026-12-13T14:47:05Z",
       "time_estimated": false,
       "category": "国际",
-      "score": 12.6,
+      "score": 12.5,
       "content_ok": true,
       "article": "article/9fae7868b851.html",
       "has_content": true
@@ -1066,6 +1066,21 @@
       "score": 12.2,
       "content_ok": true,
       "article": "article/8b4d07062bcc.html",
+      "has_content": true
+    },
+    {
+      "title": "谁才是最好用的 AI 视频模型？LibTV Arena 盲测 8 大模型，结果很意外",
+      "link": "https://www.ifanr.com/1700917?utm_source=rss&utm_medium=rss&utm_campaign",
+      "summary": "让真正的创作者给 AI 视频打分！ #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。",
+      "source": "爱范儿",
+      "group": "财经科技",
+      "region": "中国大陆",
+      "published": "2026-12-14T08:05:14Z",
+      "time_estimated": false,
+      "category": "科技",
+      "score": 12.0,
+      "content_ok": true,
+      "article": "article/88af572663b7.html",
       "has_content": true
     },
     {
@@ -1141,36 +1156,6 @@
       "score": 12.0,
       "content_ok": true,
       "article": "article/a004574fba1a.html",
-      "has_content": true
-    },
-    {
-      "title": "阅文集团 CEO 侯晓楠发全员信：汇报关系不超过三层，所有干部都要深入一线",
-      "link": "https://www.ithome.com/1/041/566.htm",
-      "summary": "IT之家 12 月 14 日消息，据凤凰网科技今天报道，阅文集团 CEO 兼总裁侯晓楠近日发布全员信，提出推进组织扁平化、严格执行“负责人制”，并成立业务委员会。 IT之家从原报道获悉，该全员信提出压缩汇报线、实行“负责人制”，公司仅设公司…",
-      "source": "IT之家",
-      "group": "财经科技",
-      "region": "中国大陆",
-      "published": "2026-12-14T07:33:25Z",
-      "time_estimated": false,
-      "category": "其他",
-      "score": 12.0,
-      "content_ok": true,
-      "article": "article/a68e27a7f2ab.html",
-      "has_content": true
-    },
-    {
-      "title": "中国造量子计算机将进入泰国高校，幺正量子官宣 2027 年落地",
-      "link": "https://www.ithome.com/1/041/564.htm",
-      "summary": "IT之家 12 月 14 日消息，据合新闻今日报道，中国-东盟量子科技创新与产业发展论坛于 12 月 12 日在安徽合肥中安创谷全球路演中心举行，现场发布中国科学技术大学-朱拉隆功大学量子科学与技术联合实验室共建规划， 启动两校离子阱量子计…",
-      "source": "IT之家",
-      "group": "财经科技",
-      "region": "中国大陆",
-      "published": "2026-12-14T07:26:12Z",
-      "time_estimated": false,
-      "category": "国际",
-      "score": 12.0,
-      "content_ok": true,
-      "article": "article/7b2439a27ceb.html",
       "has_content": true
     },
     {
@@ -1291,6 +1276,36 @@
       "score": 12.0,
       "content_ok": true,
       "article": "article/b393bedfa87e.html",
+      "has_content": true
+    },
+    {
+      "title": "阅文集团 CEO 侯晓楠发全员信：汇报关系不超过三层，所有干部都要深入一线",
+      "link": "https://www.ithome.com/1/041/566.htm",
+      "summary": "IT之家 12 月 14 日消息，据凤凰网科技今天报道，阅文集团 CEO 兼总裁侯晓楠近日发布全员信，提出推进组织扁平化、严格执行“负责人制”，并成立业务委员会。 IT之家从原报道获悉，该全员信提出压缩汇报线、实行“负责人制”，公司仅设公司…",
+      "source": "IT之家",
+      "group": "财经科技",
+      "region": "中国大陆",
+      "published": "2026-12-14T07:33:25Z",
+      "time_estimated": false,
+      "category": "其他",
+      "score": 11.9,
+      "content_ok": true,
+      "article": "article/a68e27a7f2ab.html",
+      "has_content": true
+    },
+    {
+      "title": "中国造量子计算机将进入泰国高校，幺正量子官宣 2027 年落地",
+      "link": "https://www.ithome.com/1/041/564.htm",
+      "summary": "IT之家 12 月 14 日消息，据合新闻今日报道，中国-东盟量子科技创新与产业发展论坛于 12 月 12 日在安徽合肥中安创谷全球路演中心举行，现场发布中国科学技术大学-朱拉隆功大学量子科学与技术联合实验室共建规划， 启动两校离子阱量子计…",
+      "source": "IT之家",
+      "group": "财经科技",
+      "region": "中国大陆",
+      "published": "2026-12-14T07:26:12Z",
+      "time_estimated": false,
+      "category": "国际",
+      "score": 11.9,
+      "content_ok": true,
+      "article": "article/7b2439a27ceb.html",
       "has_content": true
     },
     {
@@ -1603,7 +1618,7 @@
       "published": "2026-12-14T02:46:03Z",
       "time_estimated": false,
       "category": "时政",
-      "score": 11.6,
+      "score": 11.5,
       "content_ok": true,
       "article": "article/5542c406e6db.html",
       "has_content": true
@@ -1618,7 +1633,7 @@
       "published": "2026-12-14T02:42:27Z",
       "time_estimated": false,
       "category": "财经",
-      "score": 11.6,
+      "score": 11.5,
       "content_ok": true,
       "article": "article/60efcb9eae04.html",
       "has_content": true
@@ -1663,7 +1678,7 @@
       "published": "2026-12-12T18:20:06Z",
       "time_estimated": false,
       "category": "军事",
-      "score": 10.9,
+      "score": 10.8,
       "content_ok": true,
       "article": "article/483afec13fc7.html",
       "has_content": true
@@ -2428,7 +2443,7 @@
       "published": "2026-12-11T14:47:05Z",
       "time_estimated": false,
       "category": "时政",
-      "score": 8.6,
+      "score": 8.5,
       "content_ok": true,
       "article": "article/722bc17b2c12.html",
       "has_content": true
@@ -2999,9 +3014,8 @@
       "time_estimated": false,
       "category": "国际",
       "score": 8.0,
-      "content_ok": true,
       "article": "article/7b5a10ad185b.html",
-      "has_content": true
+      "has_content": false
     },
     {
       "title": "加盟美职棒太空人队的今井达也在休斯顿出席记者会",
@@ -3265,7 +3279,7 @@
       "published": "2026-12-11T15:50:20Z",
       "time_estimated": false,
       "category": "其他",
-      "score": 6.7,
+      "score": 6.6,
       "article": "article/d013b2c103f8.html",
       "has_content": false
     },
@@ -3603,20 +3617,6 @@
       "category": "国际",
       "score": 6.0,
       "article": "article/d46faeeaf939.html",
-      "has_content": false
-    },
-    {
-      "title": "以前买 Mac 交「苹果税」，现在买 Mac 避「AI 税」",
-      "link": "https://www.ifanr.com/1699994?utm_source=rss&utm_medium=rss&utm_campaign",
-      "summary": "除了算力够用，更在于：端侧模型与真前沿的距离越来越近了。 #欢迎关注爱范儿官方微信公众号：爱范儿（微信号：ifanr），更多精彩内容第一时间为您奉上。",
-      "source": "爱范儿",
-      "group": "财经科技",
-      "region": "中国大陆",
-      "published": "2026-12-10T06:20:18Z",
-      "time_estimated": false,
-      "category": "科技",
-      "score": 6.0,
-      "article": "article/5bced1bf0cb5.html",
       "has_content": false
     },
     {

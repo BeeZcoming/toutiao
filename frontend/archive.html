@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>归档 · 全球中文新闻导读</title>
+<link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <div class="brand"><span class="brand-mark">闻</span><div><h1>全球中文新闻导读</h1><p class="tagline">历史归档</p></div></div>
+    <nav>
+      <a href="./index.html">今日</a><a class="active" href="./archive.html">归档</a>
+      <a href="./about.html">关于</a><a href="./rss.xml">RSS</a>
+      <button id="theme-toggle" class="icon-btn" aria-label="切换明暗模式">◐</button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <h2 class="section-title">按日期回看</h2>
+  <p class="muted">归档数据由每次构建写入仓库的 <code>content/data/daily/</code>，默认保留 180 天。</p>
+  <div class="archive-layout">
+    <ul id="date-list" class="date-list"></ul>
+    <div id="archive-body" class="card-grid"><p class="muted">选择左侧日期查看当日条目。</p></div>
+  </div>
+</main>
+<footer class="site-footer"><div class="wrap"><p class="muted">仅展示标题、极短摘要与原文链接，版权归原作者及原媒体所有。</p></div></footer>
+<script src="./js/main.js"></script>
+<script src="./js/archive.js"></script>
+</body>
+</html>

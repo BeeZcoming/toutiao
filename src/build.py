@@ -238,6 +238,19 @@ def main() -> int:
         shutil.copyfile(DATA_DIR / name, DIST / "data" / name)
     copy_tree(DAILY_DIR, DIST / "data" / "daily")
 
+    # 读报模式数据：纯文本正文，只随站点发布、不写进 Git 归档
+    reading = [{
+        "article": it["article"], "title": it["title"], "link": it["link"],
+        "source": it["source"], "category": it.get("category", ""),
+        "region": it.get("region", ""), "published": it["published"],
+        "score": it["score"], "summary": it.get("summary", ""),
+        "paragraphs": it.get("paragraphs", []),
+    } for it in items]
+    write_json(DIST / "data" / "reading.json", {
+        "generated_at": iso_now(), "date": today, "count": len(reading),
+        "with_content": want_content, "items": reading,
+    })
+
     # 逐篇生成静态文章页
     (DIST / "article").mkdir(parents=True, exist_ok=True)
     template = TEMPLATE.read_text(encoding="utf-8")

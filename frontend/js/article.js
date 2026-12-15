@@ -224,7 +224,12 @@
     syncUI();
   }
   function finish() {
-    const nextUrl = page.dataset.next;
+    // 连读按事件去重：优先跳到下一个不同事件的簇代表，避免连着读同题的多个版本。
+    // 旧构建没有 data-next-story 时回退到原来的「下一篇」，行为不倒退。
+    const hasStoryAttr = page.hasAttribute('data-next-story');
+    const nextUrl = autoNext
+      ? (hasStoryAttr ? (page.dataset.nextStory || '') : (page.dataset.next || ''))
+      : (page.dataset.next || '');
     if (autoNext && nextUrl && !document.hidden) {
       // 静态站没有 SPA 路由，连读靠跳转到下一篇并在新页续播
       try { sessionStorage.setItem('news-listen-continue', '1'); } catch (e) { /* 忽略 */ }
@@ -414,5 +419,6 @@
 
   /* 暴露给测试与调试 */
   window.__article = { buildChunks, start, stop, enterListen, exitListen, togglePause,
-    get chunks() { return chunks; }, get active() { return active; }, get autoNext() { return autoNext; } };
+    get chunks() { return chunks; }, get active() { return active; }, get autoNext() { return autoNext; },
+    get nextStory() { return page.dataset.nextStory || ''; } };
 })();

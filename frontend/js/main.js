@@ -81,6 +81,24 @@ async function getJSON(path) {
   return r.json();
 }
 
+/* 同题角标：只在簇代表上显示，点开列各家标题 + 来源 + 原文链接，不复制正文表达 */
+function storyBadgeHTML(it) {
+  if (it.is_primary === false || !(it.story_size > 1) || !it.story_id) return '';
+  return `<button class="story-badge" type="button" data-story="${esc(it.story_id)}"
+    data-cur="${esc(it.link)}" aria-expanded="false">另有 ${esc(it.story_size - 1)} 家报道</button>`;
+}
+/* 老归档没有 story 字段时全部当作独立事件，行为不倒退。
+   若筛选条件把簇代表排除，则在剩余集合里补一个代表，不让事件凭空消失。 */
+function foldStories(arr) {
+  const pick = new Map();
+  arr.forEach(i => {
+    const sid = i.story_id || i.link;
+    const cur = pick.get(sid);
+    if (!cur || (cur.is_primary === false && i.is_primary !== false)) pick.set(sid, i);
+  });
+  return arr.filter(i => pick.get(i.story_id || i.link) === i);
+}
+
 /* 头版条目：整块都可点进详情页，详情页内可选听报 */
 function entryHTML(it, kw, parMap) {
   const local = it.article ? `./${it.article}` : it.link;
@@ -106,6 +124,7 @@ function entryHTML(it, kw, parMap) {
       <span>${esc(it.region || '')}</span>
       <span>${esc(bjTime(it.published))}</span>
       <span class="score">★ ${esc(it.score)}</span>
+      ${storyBadgeHTML(it)}
     </div>
     <a class="read-link" href="${esc(local)}">阅读全文 →</a>
   </article>`;
@@ -121,7 +140,7 @@ function boardItemHTML(it) {
     <div class="bitem-text">
       <h4><a href="${esc(local)}">${esc(it.title)}</a></h4>
       ${sum ? `<p class="bitem-sum">${esc(sum)}${(it.summary || '').length > 52 ? '…' : ''}</p>` : ''}
-      <div class="bitem-foot"><span class="source">${esc(it.source)}</span>${it.read_minutes ? `<span>${esc(it.read_minutes)} 分钟阅读</span>` : ''}</div>
+      <div class="bitem-foot"><span class="source">${esc(it.source)}</span>${it.read_minutes ? `<span>${esc(it.read_minutes)} 分钟阅读</span>` : ''}${storyBadgeHTML(it)}</div>
     </div>
   </article>`;
 }
@@ -144,6 +163,14 @@ async function initIndex() {
   const sources = [...new Set(items.map(i => i.source))].sort();
   const regions = [...new Set(items.map(i => i.region).filter(Boolean))].sort();
   const parMap = new Map((reading?.items || []).map(r => [r.article, r.paragraphs || []]));
+  // 同题簇索引：用于角标展开与「按事件折叠」
+  const storyMap = new Map();
+  items.forEach(i => {
+    if (!i.story_id) return;
+    if (!storyMap.has(i.story_id)) storyMap.set(i.story_id, []);
+    storyMap.get(i.story_id).push(i);
+  });
+  const storyCount = data.stories || storyMap.size || items.length;
 
   const dt = new Date(data.generated_at || Date.now());
   const cnDate = new Intl.DateTimeFormat('zh-CN', {
@@ -151,7 +178,7 @@ async function initIndex() {
   }).format(dt);
   document.getElementById('mast-date').textContent = cnDate;
   document.getElementById('mast-edition').textContent =
-    `第 ${data.date ? data.date.replace(/-/g, '') : '—'} 期 · 共 ${items.length} 条`;
+    `第 ${data.date ? data.date.replace(/-/g, '') : '—'} 期 · ${storyCount} 个事件 / ${items.length} 条`;
 
   if (data.demo) document.getElementById('demo-banner').classList.remove('hidden');
   const notices = [];
@@ -163,11 +190,13 @@ async function initIndex() {
     n.classList.remove('hidden');
   }
 
-  // 头版主区：主条「左图 + 右文」+ 次条窄栏，全部取自真实条目，不造编辑栏目
-  if (items.length) {
-    const lead = items[0];
+  // 头版主区：主条「左图 + 右文」+ 次条窄栏，全部取自真实条目，不造编辑栏目。
+  // 头条与次条按事件去重，避免同一事件的多个版本同时占满头版。
+  const primaries = foldStories(items);
+  if (primaries.length) {
+    const lead = primaries[0];
     const local = lead.article ? `./${lead.article}` : lead.link;
-    const second = items[1];
+    const second = primaries[1];
     const slocal = second ? (second.article ? `./${second.article}` : second.link) : '';
     document.getElementById('lead-section').innerHTML = `
       <div class="lead-grid">
@@ -181,6 +210,7 @@ async function initIndex() {
               <span class="source">${esc(lead.source)}</span>
               <span>发布时间 ${esc(bjTime(lead.published))}</span>
               ${lead.read_minutes ? `<span>${esc(lead.read_minutes)} 分钟阅读</span>` : ''}
+              ${storyBadgeHTML(lead)}
               <a class="lead-enter" href="${esc(local)}">阅读全文 →</a>
             </div>
           </div>
@@ -191,6 +221,7 @@ async function initIndex() {
           <h3><a href="${esc(slocal)}">${esc(second.title)}</a></h3>
           ${second.summary ? `<p class="side-summary">${esc(second.summary.slice(0, 58))}${second.summary.length > 58 ? '…' : ''}</p>` : ''}
           <div class="side-foot"><span class="source">${esc(second.source)}</span>
+            ${storyBadgeHTML(second)}
             <a href="${esc(slocal)}">阅读全文 →</a></div>
         </aside>` : ''}
       </div>`;
@@ -213,9 +244,11 @@ async function initIndex() {
   const sf = document.getElementById('source-filter');
   const rf = document.getElementById('region-filter');
   const sort = document.getElementById('sort');
+  const storyFoldEl = document.getElementById('story-fold');
   const sections = document.getElementById('sections');
   const titleEl = document.getElementById('section-title');
   [q, sf, rf, sort].forEach(el => el.addEventListener('input', () => { forceResult = !!hasQuery(); render(); }));
+  if (storyFoldEl) storyFoldEl.addEventListener('change', () => render());
   clear.onclick = () => { q.value = ''; forceResult = false; render(); q.focus(); };
 
   const CAT_ORDER = ['时政', '国际', '财经', '科技', '科学', '军事', '社会', '体育', '文化'];
@@ -234,10 +267,12 @@ async function initIndex() {
 
   /* 板块化头版：按分类分块，三栏排布，每块内几条横排图文条目 */
   function renderBoards() {
-    const used = new Set(items.slice(0, 2).map(i => i.link));
-    const byCat = new Map();
+    const used = new Set(primaries.slice(0, 2).map(i => i.story_id || i.link));
+    const byCat = new Map(), catTotal = new Map();
+    items.forEach(i => catTotal.set(i.category, (catTotal.get(i.category) || 0) + 1));
     items.forEach(i => {
-      if (used.has(i.link)) return;              // 头条/次条不重复占版面
+      if (i.is_primary === false) return;        // 同题只占一个版位，不删稿
+      if (used.has(i.story_id || i.link)) return; // 头条/次条不重复占版面
       if (!byCat.has(i.category)) byCat.set(i.category, []);
       byCat.get(i.category).push(i);
     });
@@ -248,7 +283,7 @@ async function initIndex() {
       return `<section class="board" id="sec-${esc(c)}">
         <div class="board-head">
           <span class="board-label">${esc(c)}</span>
-          <span class="board-count">${group.length} 条</span>
+          <span class="board-count">${group.length} 个事件 · ${catTotal.get(c) || group.length} 条</span>
           <button class="board-more" data-board-cat="${esc(c)}">查看该版全部 →</button>
         </div>
         <div class="board-body">${group.slice(0, PER_BOARD).map(boardItemHTML).join('')}</div>
@@ -274,8 +309,8 @@ async function initIndex() {
     if (hasQuery() || forceResult) { render(); return; }
     const n = renderBoards();
     document.getElementById('list-meta').textContent =
-      cat === '全部' ? `本期 ${items.length} 条 · ${n} 个版面`
-        : `本期 ${items.length} 条 · 定位「${cat}」版`;
+      cat === '全部' ? `本期 ${storyCount} 个事件 / ${items.length} 条 · ${n} 个版面`
+        : `本期 ${storyCount} 个事件 / ${items.length} 条 · 定位「${cat}」版`;
     if (doScroll && cat !== '全部' && document.getElementById('sec-' + cat)) scrollToBoard(cat);
     else if (doScroll && cat === '全部') scrollToBoard(cat);
   }
@@ -292,6 +327,42 @@ async function initIndex() {
     list.scrollIntoView({ block: 'start', behavior: 'smooth' });
   });
 
+  /* —— 同题角标：就地展开各家报道（标题 + 来源 + 原文链接），不复制正文 —— */
+  function peersHTML(sid, curLink) {
+    const arr = (storyMap.get(sid) || []).filter(p => p.link !== curLink);
+    if (!arr.length) return '<p class="story-peers-note">该簇暂无其它报道。</p>';
+    // 窄栏里标题会被省略号截掉，数量交给角标与行数体现，这里只留版名
+    return `<div class="story-peers-inline-head">同题报道 · ${arr.length} 家</div>` +
+      arr.map(p => {
+        const local = p.article ? `./${p.article}` : p.link;
+        return `<div class="peer-row"><a href="${esc(local)}">${esc(p.title)}</a>` +
+          `<span class="peer-source">${esc(p.source)}</span>` +
+          `<a class="peer-origin" href="${esc(p.link)}" rel="noopener">原文 ↗</a></div>`;
+      }).join('') +
+      '<p class="story-peers-note">仅列标题、来源与原文链接，观点与表述以原文为准。</p>';
+  }
+  function onStoryBadge(e) {
+    const b = e.target.closest('.story-badge');
+    if (!b) return;
+    e.preventDefault(); e.stopPropagation();
+    // 展开块放进卡片内部，避免破坏 grid / multi-column 布局
+    const card = b.closest('.entry, .bitem, .lead-main, .lead-side');
+    if (!card) return;
+    const old = card.querySelector('.story-peers-inline');
+    if (old) {
+      old.remove(); b.setAttribute('aria-expanded', 'false'); b.classList.remove('open');
+      return;
+    }
+    const div = document.createElement('div');
+    div.className = 'story-peers-inline';
+    div.innerHTML = peersHTML(b.dataset.story || '', b.dataset.cur || '');
+    card.appendChild(div);
+    b.setAttribute('aria-expanded', 'true'); b.classList.add('open');
+  }
+  sections.addEventListener('click', onStoryBadge);
+  list.addEventListener('click', onStoryBadge);
+  document.getElementById('lead-section').addEventListener('click', onStoryBadge);
+
   function render() {
     const cat = activeCat();
     const kw = q.value.trim().toLowerCase();
@@ -301,12 +372,13 @@ async function initIndex() {
     list.classList.toggle('hidden', !isResult);
     titleEl.textContent = isResult ? '检索结果' : '各版要目';
     clear.classList.toggle('hidden', !q.value);
+    if (storyFoldEl) storyFoldEl.classList.toggle('hidden', !isResult);
 
     if (!isResult) {
       const n = renderBoards();
       document.getElementById('list-meta').textContent =
-        cat === '全部' ? `本期 ${items.length} 条 · ${n} 个版面`
-          : `本期 ${items.length} 条 · 定位「${cat}」版`;
+        cat === '全部' ? `本期 ${storyCount} 个事件 / ${items.length} 条 · ${n} 个版面`
+          : `本期 ${storyCount} 个事件 / ${items.length} 条 · 定位「${cat}」版`;
       document.getElementById('empty').classList.add('hidden');
       return;
     }
@@ -325,11 +397,15 @@ async function initIndex() {
     out.sort((a, b) => mode === 'time' ? b.published.localeCompare(a.published)
       : mode === 'source' ? a.source.localeCompare(b.source, 'zh') || b.score - a.score
       : b.score - a.score);
-    list.innerHTML = out.map(i => entryHTML(i, kw, parMap)).join('');
-    const hit = kw ? ` · 「${q.value.trim()}」命中 ${out.length} 条` : '';
+    const fold = !storyFoldEl || storyFoldEl.value !== 'all';
+    const shown = fold ? foldStories(out) : out;
+    const hiddenPeers = out.length - shown.length;
+    list.innerHTML = shown.map(i => entryHTML(i, kw, parMap)).join('');
+    const hit = (kw ? ` · 「${q.value.trim()}」命中 ${out.length} 条` : '')
+      + (fold && hiddenPeers ? ` · 另有 ${hiddenPeers} 条同题报道已折叠` : '');
     document.getElementById('list-meta').textContent =
-      `本期 ${items.length} 条 · 显示 ${out.length} 条 · 按${mode === 'time' ? '时间' : mode === 'source' ? '来源' : '重要度'}编排${hit}`;
-    document.getElementById('empty').classList.toggle('hidden', out.length !== 0);
+      `本期 ${storyCount} 个事件 / ${items.length} 条 · 显示 ${shown.length} 条 · 按${mode === 'time' ? '时间' : mode === 'source' ? '来源' : '重要度'}编排${hit}`;
+    document.getElementById('empty').classList.toggle('hidden', shown.length !== 0);
   }
 
   /* 版面疏密 */
@@ -355,7 +431,9 @@ async function initIndex() {
 
   /* —— 空结果一键重置 —— */
   function resetFilters() {
-    q.value = ''; sf.value = ''; rf.value = ''; sort.value = 'score'; forceResult = false;
+    q.value = ''; sf.value = ''; rf.value = ''; sort.value = 'score';
+    if (storyFoldEl) storyFoldEl.value = 'fold';
+    forceResult = false;
     chips.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c.dataset.cat === '全部'));
     const u = new URL(location.href);
     u.searchParams.delete('cat');

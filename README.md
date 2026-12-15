@@ -35,20 +35,23 @@
 │   ├── css/style.css           # 报纸铅字排版 + 四档字体 + 手机底栏
 │   └── js/shell.js / main.js / archive.js / article.js
 │                              # 全站固定顶栏 / 头版 / 往期 / 详情页听报
-├── content/data/         # 轻量归档（Git 持久化，不含正文）
+├── content/data/         # Git 持久化的归档
 │   ├── news.json / archive.json / health.json
-│   └── daily/YYYY-MM-DD.json
+│   ├── daily/YYYY-MM-DD.json       # B 档：轻量索引，无 paragraphs
+│   └── fulltext/YYYY-MM-DD/<id>.json  # A 档：开放许可源正文（仅许可允许者）
+├── .content-cache/       # C 档：其余源正文，7 天滚动窗口（actions/cache，已 gitignore）
 ├── dist/                 # 站点产物（CI 生成，已 gitignore）
 │   ├── index.html / archive.html / about.html / rss.xml
-│   ├── article/<id>.html      # 逐篇正文页
+│   ├── article/<id>.html      # 逐篇正文页（当期 + A/C 档存档）
 │   └── data/
-│       └── reading.json       # 读报模式用的纯文本正文（只发站点，不进 Git）
+│       ├── reading.json          # 读报模式用的当期正文纯文本
+│       └── fulltext-index.json   # 存档清单：哪些 article id 有本地正文页
 └── .github/workflows/news.yml  # build + deploy 双 job
 ```
 
-数据流：`SOURCES → RSS 并发抓取 → 去重/分类/评分 → 正文抓取（纯文本段落）→ 同题聚类（打 story_id / 选簇代表）→ 轻量归档 + 文章页 → dist/ → deploy-pages`。
+数据流：`SOURCES → RSS 并发抓取 → 去重/分类/评分 → 正文抓取（纯文本段落）→ 同题聚类（打 story_id / 选簇代表）→ 三档留存 → dist/ → deploy-pages`。
 
-**正文不进 Git**：`content/data/` 只存标题、摘要、链接、分类等轻量字段；每篇正文渲染成 `dist/article/<id>.html` 随当期站点发布。这样归档回推不会把仓库撑爆，也避免正文永久留在提交历史里。
+**默认正文不长期进 Git**：B 档索引只存标题、摘要、链接、分类等轻量字段；C 档正文放 `.content-cache/`，由 `actions/cache` 跨 run 传递，7 天窗口且**从不进提交历史**；只有 A 档（许可证明确允许全文转载的源）才把正文写进 `content/data/fulltext/`。这样既让往期能回读正文，又不把仓库撑爆、不把无授权正文永久留在历史里。详见「配置说明 → 三档留存」。
 
 ---
 
@@ -69,7 +72,9 @@
 | 正文篇数上限 | `--content-limit 200`（CI 默认），`0` = 不限 |
 | 正文并发 / 超时 / 单篇字数 | `--content-concurrency` / `--content-timeout` / `--content-max-chars` |
 | 正文容器选择器 | `src/fetcher.py` 的 `CONTENT_SELECTORS` / `DROP_TAGS` |
-| 入选门槛 / 归档保留 | `--min-score 6.0` / `--days 180` |
+| 入选门槛 / 轻量索引保留 | `--min-score 6.0` / `--days 180`（B 档） |
+| **A 档开放许可正文存档窗口** | `--fulltext-days 180` |
+| **C 档正文缓存窗口** | `--content-cache-days 7` |
 | RSS 站点地址 | `--site-url https://你的域名/` |
 
 本地预览（无需网络，演示样张）：
@@ -79,6 +84,31 @@ python src/build.py --demo
 cd dist && python -m http.server 8080     # http://localhost:8080
 ```
 本地真实抓一次：`python src/build.py --content-limit 30 --content-concurrency 4`。
+
+### 三档留存（按「有没有授权」划，不按「想留多久」划）
+
+| 档 | 对象 | 存什么 | 放哪 | 窗口 | 进 Git |
+|---|---|---|---|---|---|
+| **A** | 许可明确允许全文转载/再分发的源 | 正文纯文本 + 署名 + 回链信息 | `content/data/fulltext/<date>/<id>.json` | `--fulltext-days 180` | ✅ |
+| **B** | 全部源 | 轻量索引（标题/链接/来源/时间/分类，**无 paragraphs**） | `content/data/daily/<date>.json` | `--days 180` | ✅ |
+| **C** | 其余源的正文 | 正文纯文本 | `.content-cache/bundle.json`（`actions/cache`） | `--content-cache-days 7` | ❌ |
+
+**为什么这样分**：延长无授权正文的存续时间只是放大暴露面，不会让行为变合法；而许可允许的源留久一点才有「可查的历史库」价值。7 天缓存档是折中——给近期往期正文一个可回读窗口，靠 GitHub Actions 的 cache（本身 7 天未访问自动过期）+ `build.py` 按日期 prune 双保险，且不落进提交历史。
+
+配置一个 A 档源（`src/sources.py`）：
+
+```python
+{"name": "联合国新闻中文", ..., "feed_origin": "official",
+ "license": "un-news-verbatim", "archive_full": True}
+```
+
+`validate_sources()` 会校验：`archive_full=True` 必须同时有 `license`，且第三方中转源不得直接标开放许可，否则构建直接退出。逐篇例外也有防线：条目摘要或正文前几段出现 `CC BY-NC-ND` / `CC BY-ND` / `ALL RIGHTS RESERVED` 等标记时，`archive_eligible()` 会把它退回 C 档，不擅自长期存档。
+
+**许可条件与代码的关系**：UN News 许可要求「整篇刊出、不编辑、适当署名、回链」，而 `--content-max-chars` 会截断、报纸版式会重排。因此 A 档存档页会明确标注 `excerpt`（本站为节选，全文请见原文），并且文章页始终保留原始出处与原文链接。若某源许可要求严格不可改写，建议对该源用 `content: False` 退回索引形态。
+
+**往期页怎么读**：`build.py` 生成 `dist/data/fulltext-index.json`，列出 A + C 档当前有哪些本地文章页；`archive.js` 据此决定往期条目是进 `./article/<id>.html` 还是「前往原文 →」，并在合订页头写明「N 篇可回读存档正文」或「当期正文已过留存窗口，全部前往原文」。窗口外的日期仍保留 180 天可翻的轻量索引。存档文章页顶部有 `archive-note`，标明属于开放许可存档还是七天缓存。
+
+**观察指标**：`health.json` 的 `archive` 段给出 `fulltext_items` / `cache_items` / `archived_articles` 和三个窗口；Actions 日志里也有 `[archive]` 一行。全文检索目前覆盖**当期** `reading.json`，存档正文通过往期页回读。
 
 ---
 
@@ -159,8 +189,8 @@ PC 与手机端共用一条**固定顶栏**（`#site-bar`，`position: fixed`）
 | **手机左右滑动翻篇** | 在正文区域左滑下一篇 / 右滑上一篇（水平 >90px、垂直 <70px、900ms 内），避开按钮/下拉与文字选择；首次打开提示一次手势 |
 | **可访问性** | `:focus-visible` 焦点描边、`prefers-reduced-motion` 下关闭平滑滚动与过渡、`scroll-padding-top` 锚点补偿 |
 | **降级兜底** | `requestAnimationFrame` / `sessionStorage` 不可用时静默降级，不影响主流程 |
-| **检索结果页** | 结果区上方有摘要条（命中数 / 版面数 / 折叠数 / 排序方式）与按版面细分的 chips；首屏只渲染 24 条，点「显示更多」每次递增 24 条；长摘要与正文命中片段限行，避免一屏全是文字 |
-| **往期页分版限量** | 往期按真实分类分版，每版先列 8 条 +「展开该版剩余 N 条 →」，可收起；页头标出当日总条数与版面数。12-14 的 252 条实测页面高度从约 2.8 万像素降到约 7 千像素 |
+| **检索结果页** | 一旦进入检索/筛选结果视图，**头版头条与今日次条整体隐藏**（它们与当前条件无关，不该占首屏），清空条件自动恢复；结果区上方有摘要条（命中数 / 版面数 / 折叠数 / 排序方式）与按版面细分的 chips；首屏只渲染 24 条，点「显示更多」每次递增 24 条；长摘要与正文命中片段限行，避免一屏全是文字 |
+| **往期页分版限量** | 往期按真实分类分版，每版先列 8 条 +「展开该版剩余 N 条 →」，可收起；页头标出当日总条数与版面数、可回读存档正文的篇数。12-14 的 252 条实测页面高度从约 2.8 万像素降到约 7 千像素 |
 | **连读跳转提示不常驻** | 只有续播确实被浏览器拒绝时才短暂显示「再点一次朗读」提示，**3.5 秒自动消失**，也可点掉；正常续播完全不出现，用户主动开读时立即让位 |
 
 ### 同题聚类（多源不刷屏）

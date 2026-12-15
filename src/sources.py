@@ -27,33 +27,9 @@ SOURCES: list[dict] = [
     {"name": "日经中文网", "url": "https://feedx.net/rss/nikkei.xml", "group": "中文国际", "region": "日本", "weight": 4},
     {"name": "中央社", "url": "https://feedx.net/rss/cna.xml", "group": "中文国际", "region": "中国台湾", "weight": 4},
     {"name": "澎湃新闻", "url": "https://feedx.net/rss/thepaper.xml", "group": "中国大陆", "region": "中国大陆", "weight": 5},
-
-# 全球之声中文
-{
-    "name": "全球之声中文",
-    "url": "https://zh.globalvoices.org/feed/",
-    "group": "中文国际",
-    "region": "国际",
-    "weight": 4,
-}
-
-# 美国之音中文
-{
-    "name": "美国之音中文",
-    "url": "https://www.voachinese.com/api/zmgqpe$ezq",
-    "group": "中文国际",
-    "region": "美国",
-    "weight": 5,
-}
-
-# 联合国新闻中文
-{
-    "name": "联合国新闻中文",
-    "url": "https://news.un.org/feed/subscribe/zh/news/all/rss.xml",
-    "group": "国际组织",
-    "region": "联合国",
-    "weight": 5,
-}
+    {"name": "全球之声中文", "url": "https://zh.globalvoices.org/feed/", "group": "中文国际", "region": "国际", "weight": 4,}
+    {"name": "美国之音中文", "url": "https://www.voachinese.com/api/zmgqpe$ezq", "group": "中文国际", "region": "美国", "weight": 5,}
+    {"name": "联合国新闻中文", "url": "https://news.un.org/feed/subscribe/zh/news/all/rss.xml", "group": "国际组织", "region": "联合国", "weight": 5,}
    
     # —— 公开 feed（需自检，失效就关掉）——
     {"name": "36氪", "url": "https://36kr.com/feed", "group": "财经科技", "region": "中国大陆", "weight": 3},

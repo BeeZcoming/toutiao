@@ -39,6 +39,7 @@
     <div class="mast-rule"></div>
     <div class="mast-rule thin"></div>
   </header>
+<div class="prose-layout">
   <main class="prose">
     <div class="section-head"><span>本刊刊例</span><span>技术说明与内容边界</span></div>
 
@@ -56,15 +57,44 @@
     </ul>
 
     <h2>更新与数据</h2>
-    <p>默认每天两次（UTC 04:17 / 12:17，即北京时间 12:17 / 20:17）由 schedule 触发，也支持手动 Run workflow。平台高负载时计划任务可能延迟或被丢弃，本刊不承诺实时性。</p>
-    <p>轻量归档（标题、摘要、链接、分类）写入仓库 <code>content/data/</code> 作 Git 持久化；<strong>正文不写入 Git</strong>，仅随当期站点产物发布，避免仓库膨胀。源存活状态见 <a href="./data/health.json"><code>data/health.json</code></a>。</p>
+    <p>默认每天四期（UTC 00:17 / 04:17 / 10:17 / 14:17，即北京时间 08:17 / 12:17 / 18:17 / 22:17）由 schedule 触发，也支持手动 Run workflow。平台高负载时计划任务可能延迟或被丢弃，本刊不承诺实时性。</p>
+    <p>数据按<strong>授权分三档留存</strong>：许可明确允许全文转载的源（如联合国新闻、全球之声）正文写入 <code>content/data/fulltext/</code> 长期存档；全部源的轻量索引（标题、摘要、链接、分类，无正文）写入 <code>daily/</code> 保留 180 天；其余源正文只进 7 天构建缓存、<strong>不写入 Git</strong>。这样往期能回读近期正文，又不让无授权复制件长期留在提交历史里。源存活状态见 <a href="./data/health.json"><code>data/health.json</code></a>。</p>
 
     <h2>免责声明</h2>
     <p>正文自动采集自第三方公开页面，未经人工逐条核实，可能因源站改版、反爬或截断出现缺漏、错排；涉及重大决策请点击原文链接并交叉验证。</p>
   </main>
+
+  <!-- 右侧数据栏：把宽屏留白变成「本期速览」，与报纸边栏的语言一致 -->
+  <aside class="prose-side" aria-label="本站运行数据">
+    <div class="side-block">
+      <div class="side-block-head">本期速览</div>
+      <div id="prose-side-body" class="side-block-body"><p class="side-loading">载入本期数据…</p></div>
+    </div>
+    <div class="side-block">
+      <div class="side-block-head">三档留存</div>
+      <dl class="side-tiers">
+        <dt><span class="tier-tag a">A</span> 开放许可源正文</dt><dd>长期存档 · 进 Git</dd>
+        <dt><span class="tier-tag b">B</span> 全部源轻量索引</dt><dd>180 天 · 无正文</dd>
+        <dt><span class="tier-tag c">C</span> 其余源正文</dt><dd>7 天缓存 · 不进 Git</dd>
+      </dl>
+      <p class="side-note">按「有没有授权」划档，不按「想留多久」划。许可要求整篇不编辑的源，存档页会明确标注节选与原文链接。</p>
+    </div>
+    <div class="side-block">
+      <div class="side-block-head">刊例索引</div>
+      <nav class="side-links" aria-label="快捷入口">
+        <a href="./index.html">→ 返回头版</a>
+        <a href="./archive.html">→ 往期合订</a>
+        <a href="./rss.xml">→ RSS 订阅</a>
+        <a href="./data/health.json">→ 源存活报告</a>
+        <a href="./data/fulltext-index.json">→ 存档清单</a>
+      </nav>
+    </div>
+  </aside>
+  </div>
   <footer class="paper-footer"><div class="mast-rule"></div><p class="muted">寰宇中文报 · GitHub Actions + GitHub Pages</p></footer>
 </div>
 <script src="./js/shell.js"></script>
 <script src="./js/main.js"></script>
+<script src="./js/about.js"></script>
 </body>
 </html>

@@ -39,6 +39,15 @@ jobs:
       - name: 安装依赖
         run: pip install -r requirements.txt
 
+      # C 档正文缓存：跨 run 恢复最近一份，key 带 run_id 保证每期都写新快照。
+      # GitHub 的 cache 本身 7 天未访问自动过期，build.py 再做一次按日期 prune，
+      # 两道一起构成 7 天滚动窗口；这个目录不进 Git（.gitignore 已忽略）。
+      - uses: actions/cache@v4
+        with:
+          path: .content-cache
+          key: content-cache-${{ github.run_id }}
+          restore-keys: content-cache-
+
       - name: 抓取并构建站点
         run: |
           if [ "${{ inputs.demo }}" = "true" ]; then

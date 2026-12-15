@@ -73,7 +73,15 @@
 
     <div class="section-head grand"><span id="section-title">各版要目</span><span id="list-meta">加载中…</span></div>
     <div id="sections" class="sections"></div>
+    <!-- 检索结果摘要条：命中构成、按版面细分、分批加载，避免一次性平铺几百条 -->
+    <div id="result-bar" class="result-bar hidden">
+      <div class="result-summary" id="result-summary"></div>
+      <div class="result-cats" id="result-cats" role="group" aria-label="按版面细分结果"></div>
+    </div>
     <div id="list" class="columns hidden"></div>
+    <div id="result-more-wrap" class="result-more-wrap hidden">
+      <button id="result-more" class="result-more" type="button"></button>
+    </div>
     <div id="empty" class="empty hidden">
       本期无相符条目，请更换检索条件。
       <button id="reset-filters" class="reset-btn">清除全部筛选</button>

@@ -7,6 +7,15 @@
   const PER_BOARD = 8;   // 每版首屏条数，避免 252 条一次性撑出几万像素的长页
   const box = document.getElementById('archive-body');
   let currentOpen = new Set();   // 已展开的版名，切换日期时清空
+  // 由 build.py 生成：A 开放许可存档 + C 七天正文缓存共有哪些本地文章页
+  let fullIndex = { articles: {} };
+  try { fullIndex = await getJSON('./data/fulltext-index.json'); } catch (e) { /* 缺清单时全部直达原文 */ }
+  const idx = fullIndex.articles || {};
+
+  function localArticle(it) {
+    const aid = String(it.article || '').replace(/^article\//, '').replace(/\.html$/, '');
+    return aid && idx[aid] ? it : null;
+  }
 
   function renderDay(day, d) {
     const arr = day.items || [];
@@ -19,8 +28,11 @@
     });
     const cats = [...CAT_ORDER.filter(c => byCat.has(c)),
       ...[...byCat.keys()].filter(c => !CAT_ORDER.includes(c))];
+    const readable = arr.filter(localArticle).length;
     box.innerHTML =
-      `<div class="archive-day-head">${esc(d)} 合订 · 共 ${arr.length} 条 / ${cats.length} 个版面 · 每版先列 ${PER_BOARD} 条</div>` +
+      `<div class="archive-day-head">${esc(d)} 合订 · 共 ${arr.length} 条 / ${cats.length} 个版面 · 每版先列 ${PER_BOARD} 条`
+      + (readable ? ` · ${readable} 篇可回读存档正文` : ' · 当期正文已过留存窗口，全部前往原文')
+      + `</div>` +
       cats.map(c => {
         const group = byCat.get(c), rest = group.length - PER_BOARD;
         const open = currentOpen.has(c);
@@ -31,7 +43,7 @@
             <span class="board-count">${group.length} 条</span>
             ${rest > 0 ? `<button class="board-more" type="button" data-archive-more="${esc(c)}">${open ? '收起' : `展开该版剩余 ${rest} 条`} →</button>` : ''}
           </div>
-          <div class="archive-board-body">${shown.map(it => entryHTML(it, '', null, true)).join('')}</div>
+          <div class="archive-board-body">${shown.map(it => entryHTML(it, '', null, !localArticle(it))).join('')}</div>
         </section>`;
       }).join('');
   }

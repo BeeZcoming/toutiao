@@ -392,6 +392,9 @@ async function initIndex() {
     const isResult = forceResult || hasQuery();
     sections.classList.toggle('hidden', isResult);
     list.classList.toggle('hidden', !isResult);
+    // 检索/筛选结果视图里，头版头条与次条和当前条件无关，不该一直挂在结果上方占首屏
+    const leadSection = document.getElementById('lead-section');
+    if (leadSection) leadSection.classList.toggle('hidden', isResult);
     titleEl.textContent = isResult ? '检索结果' : '各版要目';
     clear.classList.toggle('hidden', !q.value);
     if (storyFoldEl) storyFoldEl.classList.toggle('hidden', !isResult);

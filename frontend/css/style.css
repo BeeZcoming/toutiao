@@ -673,3 +673,47 @@ html[data-theme="dark"] .paper-footer { background: #0f0e0c; }
   .anav.next { text-align: left; align-items: flex-start; }
   .anav strong { font-size: 15px; }
 }
+
+/* —— 同题报道：角标 + 展开列表（只列标题/来源/原文链接，不复制正文） —— */
+.story-badge { position: relative; z-index: 2; background: transparent;
+  border: 1px solid var(--red); color: var(--red); font-family: var(--sans);
+  font-size: 10px; line-height: 1.6; letter-spacing: .3px; padding: 0 5px;
+  cursor: pointer; white-space: nowrap; }
+.story-badge:hover, .story-badge.open { background: var(--red); color: #fff; }
+html[data-theme="dark"] .story-badge:hover,
+html[data-theme="dark"] .story-badge.open { color: #fff6e2; }
+.story-peers-inline { border-left: 3px solid var(--red); background: var(--paper-2);
+  padding: 10px 14px 8px; margin: 0 0 12px; break-inside: avoid; }
+.story-peers-inline-head, .story-peers-head { font-family: var(--sans);
+  font-size: 11px; letter-spacing: 2px; color: var(--red); margin-bottom: 6px; }
+.peer-row { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap;
+  padding: 5px 0; border-bottom: 1px dotted var(--line); font-size: 12.5px;
+  line-height: 1.6; }
+.peer-row > a:first-child { flex: 1 1 60%; min-width: 0; overflow-wrap: anywhere; }
+.peer-row > a:first-child:hover { color: var(--red); text-decoration: underline; }
+.peer-source { font-family: var(--sans); font-size: 10.5px; color: var(--muted); }
+.peer-origin { font-family: var(--sans); font-size: 10.5px; color: var(--red); }
+.story-peers-note { font-family: var(--sans); font-size: 10.5px;
+  color: var(--muted); margin: 8px 0 0; line-height: 1.7; }
+.story-peers { border-top: 3px double var(--line-heavy);
+  border-bottom: 1px solid var(--line); margin: 28px 0 6px; padding: 14px 0 6px; }
+.story-peers ul { list-style: none; padding: 0; margin: 0; }
+.story-peers li { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap;
+  padding: 7px 0; border-bottom: 1px dotted var(--line); font-size: 14px; line-height: 1.7; }
+.story-peers li > a:first-child { flex: 1 1 65%; min-width: 0; }
+.story-peers li > a:first-child:hover { color: var(--red); text-decoration: underline; }
+@media (max-width: 560px) {
+  .story-peers-inline { padding: 8px 10px; }
+  .peer-row { font-size: 12px; }
+  .story-peers li { font-size: 13px; }
+}
+
+/* 窄栏（今日次条 / 分版条目）里的同题展开块：避免标题折行、链接乱跳 */
+.lead-side .story-peers-inline, .bitem .story-peers-inline { padding: 8px 10px; }
+.lead-side .story-peers-inline-head, .bitem .story-peers-inline-head,
+.lead-main .story-peers-inline-head { white-space: nowrap; overflow: hidden;
+  text-overflow: ellipsis; font-size: 10.5px; letter-spacing: 1px; }
+.lead-side .peer-row, .bitem .peer-row { gap: 6px; }
+.lead-side .peer-row > a:first-child, .bitem .peer-row > a:first-child {
+  flex: 1 1 100%; font-size: 12px; }
+.lead-side .story-peers-note, .bitem .story-peers-note { display: none; }

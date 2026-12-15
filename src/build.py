@@ -1,13 +1,16 @@
 """
-构建入口：抓取 RSS -> 抓取原文正文 -> 轻量归档 JSON -> 生成报纸式静态站点 dist/ -> 生成 rss.xml。
+构建入口：抓取 RSS -> 抓取原文正文 -> 分档归档 -> 生成报纸式静态站点 dist/ -> 生成 rss.xml。
 
-正文只随当期站点产物发布（dist/article/*.html），不写入 Git 归档，避免仓库膨胀。
+三档留存（按「有没有授权」划，不按「想留多久」划）：
+  A 开放许可源  : 正文写进 content/data/fulltext/，随 Git 长期存档（--fulltext-days）
+  B 全部源      : 轻量索引 content/data/daily/，无 paragraphs（--days，默认 180）
+  C 其余源正文  : 只进 .content-cache/（由 actions/cache 跨 run 恢复），7 天窗口，不进 Git
 用法：
     python src/build.py                    # 正常抓取（CI 用这个）
     python src/build.py --demo             # 演示样张，本地无网络也能预览
     python src/build.py --no-content       # 只抓 RSS，不抓正文（退回索引站形态）
     python src/build.py --content-limit 0  # 不限制抓正文的篇数
-    python src/build.py --days 90          # 归档保留 90 天
+    python src/build.py --days 90          # 轻量索引保留 90 天
 """
 from __future__ import annotations
 
@@ -27,13 +30,21 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from fetcher import collect, cluster_stories  # noqa: E402
+from sources import validate_sources  # noqa: E402
 
 SHANGHAI = timezone(timedelta(hours=8))
 DATA_DIR = ROOT / "content" / "data"
 DAILY_DIR = DATA_DIR / "daily"
+FULLTEXT_DIR = DATA_DIR / "fulltext"          # A 档：开放许可源正文，进 Git
+CACHE_DIR = ROOT / ".content-cache"           # C 档：其余源正文，只进 Actions cache
+CACHE_FILE = CACHE_DIR / "bundle.json"
 FRONTEND = ROOT / "frontend"
 TEMPLATE = FRONTEND / "article-template.html"
 DIST = ROOT / "dist"
+
+# 开放许可源里也可能混有「本社转载稿 / 更严格许可」的逐篇例外，
+# 命中这些标记时退回 C 档，不擅自长期存档。
+RESTRICTED_MARKERS = ("CC BY-NC-ND", "CC BY-ND", "不得演绎", "禁止演绎", "ALL RIGHTS RESERVED")
 
 
 def iso_now() -> str:
@@ -64,6 +75,53 @@ def prune_archive(days: int) -> None:
     for f in DAILY_DIR.glob("*.json"):
         if f.stem < cutoff:
             f.unlink()
+
+
+def prune_fulltext(days: int) -> None:
+    """A 档按自身窗口清理；目录名就是日期。"""
+    if not FULLTEXT_DIR.exists():
+        return
+    cutoff = (datetime.now(SHANGHAI) - timedelta(days=days)).date().isoformat()
+    for d in FULLTEXT_DIR.iterdir():
+        if d.is_dir() and d.name < cutoff:
+            shutil.rmtree(d)
+
+
+def archive_eligible(it: dict) -> bool:
+    """是否属于 A 档：有许可、显式开启、抓到正文、且无更严格许可标记。"""
+    if not it.get("archive_full") or not it.get("license"):
+        return False
+    if not it.get("paragraphs"):
+        return False
+    blob = (it.get("summary", "") + " " + " ".join(it["paragraphs"][:3])).upper()
+    return not any(m in blob for m in RESTRICTED_MARKERS)
+
+
+def load_cache() -> dict[str, dict]:
+    try:
+        obj = json.loads(CACHE_FILE.read_text(encoding="utf-8"))
+        if isinstance(obj.get("items"), dict):
+            return obj["items"]
+    except Exception:
+        pass
+    return {}
+
+
+def prune_cache(items: dict[str, dict], days: int) -> dict[str, dict]:
+    cutoff = (datetime.now(SHANGHAI) - timedelta(days=days)).date().isoformat()
+    return {k: v for k, v in items.items() if v.get("date", "") >= cutoff}
+
+
+def archive_record(it: dict, date: str, tier: str) -> dict:
+    """存档条目的统一结构：正文 + 渲染文章页所需的最小元信息。"""
+    keys = ("title", "link", "source", "category", "region", "published", "score",
+            "summary", "image", "paragraphs", "story_id", "is_primary", "story_size",
+            "content_allowed", "license")
+    out = {k: it.get(k, "" if k in ("summary", "image", "license") else None) for k in keys}
+    out.update({"date": date, "tier": tier,
+                "article": it.get("article", f"article/{article_id(it['link'])}.html"),
+                "excerpt": any("正文已截断" in p for p in it.get("paragraphs", []))})
+    return out
 
 
 def article_id(link: str) -> str:
@@ -120,7 +178,8 @@ def story_block(it: dict, peers: list[dict]) -> str:
 def render_article(it: dict, template: str, *, pos: int = 1, total: int = 1,
                    prev_url: str = "", next_url: str = "",
                    prev_title: str = "", next_title: str = "",
-                   next_story_url: str = "", peers: list[dict] | None = None) -> str:
+                   next_story_url: str = "", peers: list[dict] | None = None,
+                   archive_note: str = "") -> str:
     e = html.escape
     if it.get("paragraphs"):
         body = '<div class="article-body">' + "".join(
@@ -150,6 +209,7 @@ def render_article(it: dict, template: str, *, pos: int = 1, total: int = 1,
         "NEXT_STORY_URL": e(next_story_url),
         "STORY_BLOCK": story_block(it, peers or []),
         "BODY": body,
+        "ARCHIVE_NOTE": f'<div class="archive-note">{e(archive_note)}</div>' if archive_note else "",
     }
     out = template
     for k, v in repl.items():
@@ -241,9 +301,16 @@ def main() -> int:
     ap.add_argument("--content-concurrency", type=int, default=6)
     ap.add_argument("--content-timeout", type=int, default=12)
     ap.add_argument("--content-max-chars", type=int, default=12000, help="单篇正文最大字符数")
+    ap.add_argument("--content-cache-days", type=int, default=7, help="C 档正文构建缓存窗口（天），不进 Git")
+    ap.add_argument("--fulltext-days", type=int, default=180, help="A 档开放许可源正文存档窗口（天），进 Git")
     ap.add_argument("--site-url", default="", help="站点完整 URL，用于 rss.xml；留空则用相对地址")
     ap.add_argument("--title", default="寰宇中文报")
     args = ap.parse_args()
+    errs = validate_sources()
+    if errs:
+        for x in errs:
+            print("[build] 源配置错误：" + x, file=sys.stderr)
+        return 2
 
     now = datetime.now(timezone.utc)
     today = datetime.now(SHANGHAI).date().isoformat()
@@ -308,6 +375,43 @@ def main() -> int:
         return out
 
     lite = [light(i) for i in items]
+
+    # —— 三档留存：A 进 Git 长期存档，C 进 7 天构建缓存，B 维持 180 天轻量索引 ——
+    # demo 模式完全跳过，避免演示正文被写进 Git 存档或 Actions cache。
+    cache: dict[str, dict] = {} if args.demo else prune_cache(load_cache(), args.content_cache_days)
+    fulltext: dict[str, dict] = {}
+    if not args.demo:
+        for f in sorted(FULLTEXT_DIR.glob("*/*.json")):
+            try:
+                rec = json.loads(f.read_text(encoding="utf-8"))
+                fulltext[Path(rec["article"]).stem] = rec
+            except Exception:
+                continue
+        for it in items:
+            if not archive_eligible(it):
+                continue
+            rec = archive_record(it, today, "A")
+            write_json(FULLTEXT_DIR / today / f"{article_id(it['link'])}.json", rec)
+            fulltext[article_id(it["link"])] = rec
+        for it in items:
+            if not it.get("paragraphs"):
+                continue
+            aid = article_id(it["link"])
+            if aid in fulltext:          # A 档不重复进 C 档
+                continue
+            cache[aid] = archive_record(it, today, "C")
+        prune_fulltext(args.fulltext_days)
+        write_json(CACHE_FILE, {
+            "updated": iso_now(), "days": args.content_cache_days, "items": cache,
+        })
+    archived = {**cache, **fulltext}      # A 档优先覆盖同 id 的 C 档记录
+    health["archive"] = {
+        "index_days": args.days, "fulltext_days": args.fulltext_days,
+        "content_cache_days": args.content_cache_days,
+        "fulltext_items": len(fulltext), "cache_items": len(cache),
+        "archived_articles": len(archived),
+    }
+
     write_json(DATA_DIR / "news.json", {
         "generated_at": iso_now(), "date": today, "count": len(lite),
         "sources": sorted({i["source"] for i in lite}), "items": lite,
@@ -377,6 +481,32 @@ def main() -> int:
                                    next_story_url=next_story.get(idx, ""),
                                    peers=by_story.get(it["story_id"], [])), encoding="utf-8")
         made += 1
+
+    # 存档正文（A 开放许可 + C 七天缓存）一并渲染成文章页，往期条目因此可回读。
+    # 这些页面每次构建重新生成，C 档不进 Git 提交历史；A 档数据进 Git、页面仍在 dist。
+    for aid, rec in archived.items():
+        p = DIST / "article" / f"{aid}.html"
+        if p.exists():
+            continue                      # 本期已生成带翻篇/同题块的完整版
+        tier = rec.get("tier", "C")
+        note = (f"开放许可存档 · 许可 {rec.get('license', '')} · 收录于 {rec.get('date', '')}"
+                if tier == "A" else
+                f"往期正文缓存 · 收录于 {rec.get('date', '')} · 仅保留 {args.content_cache_days} 天")
+        if rec.get("excerpt"):
+            note += " · 本站为节选，全文请见原文"
+        p.write_text(render_article(rec, template, pos=1, total=1, archive_note=note),
+                     encoding="utf-8")
+    write_json(DIST / "data" / "fulltext-index.json", {
+        "generated_at": iso_now(),
+        "days": {"fulltext": args.fulltext_days, "cache": args.content_cache_days},
+        "count": len(archived),
+        "articles": {
+            aid: {"date": r.get("date", ""), "tier": r.get("tier", "C"),
+                  "license": r.get("license", ""), "excerpt": bool(r.get("excerpt"))}
+            for aid, r in archived.items()
+        },
+    })
+
     (DIST / "rss.xml").write_text(
         build_rss(items, args.title, args.site_url or "./"), encoding="utf-8")
 
@@ -387,6 +517,10 @@ def main() -> int:
         print(f"[content] 正文 {cstats['ok']}/{cstats['requested']} 篇成功，{cstats['failed']} 篇降级 | 生成文章页 {made} 个")
     mode_note = "仅热链引用、不下载不缓存" if want_images else "已关闭配图"
     print(f"[images] 配图 {cstats['images']}/{len(items)} 条（{cstats['image_mode']}：{mode_note}）")
+    a = health["archive"]
+    print(f"[archive] A 开放许可存档 {a['fulltext_items']} 篇（{a['fulltext_days']} 天，进 Git） / "
+          f"C 正文缓存 {a['cache_items']} 篇（{a['content_cache_days']} 天，不进 Git） / "
+          f"B 轻量索引 {a['index_days']} 天 | 可回读文章页 {a['archived_articles']} 个")
     if health.get("failed"):
         for h in health["sources"]:
             if h["status"] == "failed":

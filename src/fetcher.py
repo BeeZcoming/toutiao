@@ -161,6 +161,8 @@ def parse_feed(body: bytes, src: dict, now: datetime, summary_limit: int, max_pe
             "score": score_item(title, src, ts, now),
             "content_allowed": src.get("content", True),
             "feed_origin": src.get("feed_origin", "unknown"),
+            "license": src.get("license", ""),
+            "archive_full": bool(src.get("archive_full", False)),
             "_title_key": _norm_title(title),
             "_url_key": _norm_url(link),
         })

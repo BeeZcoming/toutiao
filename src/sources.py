@@ -8,12 +8,21 @@
 3. 标注「需自检」的公开 feed 请先看 health.json 的 ok 字段再决定是否保留。
 4. 没有官方 RSS 的站点，可换成自架 RSSHub 路由（示例见文件末尾）。
 
-字段说明（新增三项均为可选，不写时按括号里的默认值处理）：
+字段说明（均为可选，不写时按括号里的默认值处理）：
   enabled      (True)  是否参与本期抓取；collect() 会过滤掉 False 的源
   content      (True)  是否允许对该源条目抓取原文正文；False 时该源只做
                        标题 + 摘要 + 原文链接 + 署名，文章页显示「前往原文」
   feed_origin         仅作技术标记：official / thirdparty / selfhost，
                        便于在 health.json 里按来源类型统计，不参与评分
+  license             A 档（开放许可源）的许可标识。只有填了它才能 archive_full，
+                       build.py 会校验，防止手滑把禁止转载的源塞进长期存档。
+  archive_full (False) 是否把该源正文写进 content/data/fulltext/ 长期存档。
+                       B/C 档源不填，正文只进当期站点与 7 天构建缓存。
+
+三档留存：
+  A 开放许可源：正文进 Git 长期存档（--fulltext-days，默认 180）
+  B 全部源：轻量索引进 Git（--days，默认 180），无 paragraphs
+  C 其余源正文：只进 Actions cache 的 .content-cache/，7 天窗口，不进 Git
 """
 from __future__ import annotations
 
@@ -38,9 +47,18 @@ SOURCES: list[dict] = [
     {"name": "澎湃新闻", "url": "https://feedx.net/rss/thepaper.xml", "group": "中国大陆", "region": "中国大陆", "weight": 5, "enabled": True, "content": True, "feed_origin": "thirdparty"},
 
     # —— 用户新增：第一方域名，尚未在真实环境验证，上线后看 health.json ——
-    {"name": "全球之声中文", "url": "https://zh.globalvoices.org/feed/", "group": "中文国际", "region": "国际", "weight": 4, "enabled": True, "content": True, "feed_origin": "official"},
-    {"name": "美国之音中文", "url": "https://www.voachinese.com/api/zmgqpe", "group": "中文国际", "region": "美国", "weight": 5, "enabled": True, "content": True, "feed_origin": "official"},
-    {"name": "联合国新闻中文", "url": "https://news.un.org/feed/subscribe/zh/news/all/rss.xml", "group": "国际组织", "region": "联合国", "weight": 5, "enabled": True, "content": True, "feed_origin": "official"},
+    # A 档：许可明确允许全文转载/再分发，正文才允许长期进 Git 存档。
+    # UN News 许可条件：整篇刊出、不编辑、适当署名、回链 news.un.org、非商业。
+    # 全球之声中文为 CC BY 3.0（署名即可）；其部分转载稿另标 CC BY-NC-ND，
+    # build.py 会按条目标记跳过这类例外，不擅自长期存档。
+    {"name": "全球之声中文", "url": "https://zh.globalvoices.org/feed/", "group": "中文国际", "region": "国际", "weight": 4,
+     "enabled": True, "content": True, "feed_origin": "official",
+     "license": "cc-by-3.0", "archive_full": True},
+    {"name": "美国之音中文", "url": "https://www.voachinese.com/api/zmgqpe", "group": "中文国际", "region": "美国", "weight": 5,
+     "enabled": True, "content": True, "feed_origin": "official"},
+    {"name": "联合国新闻中文", "url": "https://news.un.org/feed/subscribe/zh/news/all/rss.xml", "group": "国际组织", "region": "联合国", "weight": 5,
+     "enabled": True, "content": True, "feed_origin": "official",
+     "license": "un-news-verbatim", "archive_full": True},
 
     # —— 公开 feed（需自检，失效就关掉）——
     {"name": "36氪", "url": "https://36kr.com/feed", "group": "财经科技", "region": "中国大陆", "weight": 3, "enabled": False, "content": True, "feed_origin": "official"},          # 12-14: empty
@@ -74,6 +92,17 @@ IMPORTANCE_KEYWORDS = [
     "上线", "开源", "事故", "地震", "台风", "遇难", "停火", "突破", "批准", "通过",
     "警告", "辞职", "就任", "会谈", "禁令", "解禁", "涨价", "降价", "创历史", "破纪录",
 ]
+
+def validate_sources() -> list[str]:
+    """返回配置错误列表；build.py 在启用长期存档前调用，避免把禁止转载源塞进 Git。"""
+    errs = []
+    for s in SOURCES:
+        if s.get("archive_full") and not s.get("license"):
+            errs.append(f"{s['name']}: archive_full=True 必须同时提供 license")
+        if s.get("license") and s.get("feed_origin") == "thirdparty":
+            errs.append(f"{s['name']}: 第三方中转源不应直接标开放许可")
+    return errs
+
 
 # 可选：自架 RSSHub 后，把下面这类地址按需补进 SOURCES（feed_origin 标 selfhost）
 # {"name": "某平台日报", "url": "https://your-rsshub.example.com/weibo/user/123456",

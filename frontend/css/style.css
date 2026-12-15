@@ -393,7 +393,8 @@ html[data-theme="dark"] .listen-main.on { color: #fff6e2; }
 .resume-hint { position: fixed; left: 50%; transform: translateX(-50%); bottom: 108px;
   z-index: 55; max-width: 86vw; background: var(--paper); border: 1px solid var(--red);
   color: var(--red); font-family: var(--sans); font-size: 11.5px; line-height: 1.7;
-  padding: 9px 14px; border-radius: 3px; box-shadow: 0 4px 14px rgba(0,0,0,.14); }
+  padding: 9px 14px; border-radius: 3px; box-shadow: 0 4px 14px rgba(0,0,0,.14);
+  cursor: pointer; transition: opacity .25s ease; }
 .resume-hint.hidden { display: none; }
 
 /* 朗读控件与正在朗读的段落 */
@@ -717,3 +718,54 @@ html[data-theme="dark"] .story-badge.open { color: #fff6e2; }
 .lead-side .peer-row > a:first-child, .bitem .peer-row > a:first-child {
   flex: 1 1 100%; font-size: 12px; }
 .lead-side .story-peers-note, .bitem .story-peers-note { display: none; }
+
+/* ============================================================
+   检索结果页：摘要条 + 版面细分 + 分批加载
+   ============================================================ */
+.result-bar { border-top: 2px solid var(--line-heavy); border-bottom: 1px solid var(--line);
+  padding: 10px 0 12px; margin: 0 0 16px; font-family: var(--sans); }
+.result-summary { font-size: 11.5px; color: var(--ink-soft); letter-spacing: .4px;
+  line-height: 1.8; }
+.result-cats { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+.result-cat { font-family: var(--sans); font-size: 11.5px; color: var(--ink-soft);
+  background: transparent; border: 1px solid var(--line); padding: 4px 10px;
+  cursor: pointer; line-height: 1.5; }
+.result-cat:hover { border-color: var(--red); color: var(--red); }
+.result-cat.on { background: var(--red); color: #fff; border-color: var(--red); }
+html[data-theme="dark"] .result-cat.on { color: #fff6e2; }
+.result-more-wrap { text-align: center; padding: 22px 0 8px; }
+.result-more { font-family: var(--sans); font-size: 13px; letter-spacing: 1px;
+  color: var(--red); background: transparent; border: 1px solid var(--red);
+  padding: 9px 28px; cursor: pointer; min-height: 44px; }
+.result-more:hover { background: var(--red); color: #fff; }
+
+/* ============================================================
+   往期页：按版面分组，块内两栏，避免一次性铺出几万像素长页
+   ============================================================ */
+#archive-body.archive-boards { column-count: auto; columns: auto; display: block; padding-top: 0; }
+.archive-day-head { font-family: var(--sans); font-size: 11.5px; color: var(--muted);
+  border-bottom: 1px solid var(--line); padding: 0 0 8px; margin-bottom: 18px;
+  letter-spacing: .4px; }
+.archive-board { margin-bottom: 26px; }
+.archive-board-body { display: grid; grid-template-columns: 1fr 1fr; column-gap: 30px; }
+.archive-board-body .entry { break-inside: avoid; }
+@media (max-width: 860px) { .archive-board-body { grid-template-columns: 1fr; } }
+@media (max-width: 560px) {
+  .result-cats { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; }
+  .result-cat { white-space: nowrap; }
+  .board-more { font-size: 12px; padding: 8px 0; }
+}
+
+/* 检索结果：长摘要与正文命中片段限行，避免撑破多栏节奏、一屏全是文字 */
+#list .entry .summary, #list .entry .hit-snippet {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3;
+  overflow: hidden; }
+body[data-density="loose"] #list .entry .summary { -webkit-line-clamp: 2; }
+
+/* 手机：栏目名与统计信息分行，避免「检索结果」被挤成两行 */
+@media (max-width: 560px) {
+  .section-head.grand { flex-direction: column; align-items: flex-start; gap: 2px;
+    font-size: 18px; letter-spacing: 2px; }
+  .section-head.grand span:first-child { text-indent: 4px; }
+  .section-head.grand span:last-child { font-size: 10.5px; letter-spacing: 0; line-height: 1.6; }
+}

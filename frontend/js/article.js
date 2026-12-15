@@ -54,6 +54,7 @@
   let rate = Number(localStorage.getItem('news-tts-rate') || 1) || 1;
   let autoNext = localStorage.getItem('news-auto-next') === '1';
   let sleepTimer = null, sleepEnds = 0, wakeLock = null, toastTimer = null;
+  let resumeTimer = null, resumePending = false;
 
   const synth = window.speechSynthesis;
   const Utter = window.SpeechSynthesisUtterance;
@@ -87,6 +88,17 @@
     toastEl.textContent = msg; toastEl.classList.remove('hidden');
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => toastEl.classList.add('hidden'), 2800);
+  }
+  /* 连读跳转提示：只在确实启动失败时短暂出现，绝不常驻悬浮 */
+  function hideResumeHint() {
+    clearTimeout(resumeTimer);
+    if (resumeHint) resumeHint.classList.add('hidden');
+  }
+  function showResumeHint() {
+    if (!resumeHint) return;
+    resumeHint.classList.remove('hidden');
+    clearTimeout(resumeTimer);
+    resumeTimer = setTimeout(hideResumeHint, 3500);
   }
   function syncUI() {
     toggles.forEach(b => {
@@ -188,6 +200,7 @@
       if (ev && (ev.error === 'canceled' || ev.error === 'interrupted')) return;
       done = true; clearTimeout(watchdog);
       stop(); setStatus('朗读被浏览器中断，可重试', true);
+      if (resumePending) showResumeHint();
     };
     clearTimeout(watchdog);
     watchdog = setTimeout(() => {
@@ -196,10 +209,14 @@
       try { synth.cancel(); } catch (e) { /* 忽略 */ }
       setTimeout(() => { if (active) speakAt(i + 1); }, 80);
     }, Math.max(4000, (c.text.length / (4.2 * rate)) * 1000 + 5000));
-    try { synth.speak(u); } catch (e) { stop(); setStatus('朗读启动失败', true); }
+    try { synth.speak(u); } catch (e) {
+      stop(); setStatus('朗读启动失败', true);
+      if (resumePending) showResumeHint();
+    }
   }
   function start(from) {
     if (!supported || !chunks.length) return;
+    hideResumeHint();                 // 用户主动开读，旧提示立刻让位
     try { synth.cancel(); synth.resume(); } catch (e) { /* 忽略 */ }
     active = true; paused = false;
     syncUI(); keepAwake(true);
@@ -207,6 +224,7 @@
   }
   function stop() {
     active = false; paused = false;
+    hideResumeHint();
     clearTimeout(watchdog);
     try { synth.cancel(); } catch (e) { /* 忽略 */ }
     clearHighlight(); keepAwake(false);
@@ -375,17 +393,24 @@
   });
   window.addEventListener('beforeunload', () => { try { if (synth) synth.cancel(); } catch (e) { /* 忽略 */ } });
 
-  /* 连读跳转到下一篇后的自动续播 */
+  /* 连读跳转到下一篇后的自动续播。
+     旧版会无条件显示「再点一次朗读」提示且从不隐藏，导致手机上一直挂着一条浮层。
+     现在默认不提示：只有本次续播确实被浏览器拒绝时，才短暂显示 3.5 秒。 */
   try {
     if (sessionStorage.getItem('news-listen-continue') === '1') {
       sessionStorage.removeItem('news-listen-continue');
       document.body.classList.add('listen-on');
       syncUI();
-      if (resumeHint) resumeHint.classList.remove('hidden');
-      // 浏览器通常要求用户手势才能发声，这里尝试自动续播，失败则提示再点一次
-      setTimeout(() => { if (!active) start(0); }, 120);
+      hideResumeHint();
+      resumePending = true;
+      setTimeout(() => {
+        if (!active) start(0);
+        // 给 onerror / speak 抛错一个窗口，之后结束续播观察期
+        setTimeout(() => { resumePending = false; }, 1500);
+      }, 120);
     }
   } catch (e) { /* 忽略 */ }
+  if (resumeHint) resumeHint.addEventListener('click', hideResumeHint);
 
   /* —— 手机端：正文区域左右滑动翻篇（避开控件与文字选择） —— */
   (function swipePages() {

@@ -45,7 +45,7 @@
     <div class="mast-rule thin"></div>
   </header>
 
-  <main class="article-page" data-prev="{{PREV_URL}}" data-next="{{NEXT_URL}}" data-pos="{{POS}}" data-total="{{TOTAL}}">
+  <main class="article-page" data-prev="{{PREV_URL}}" data-next="{{NEXT_URL}}" data-next-story="{{NEXT_STORY_URL}}" data-pos="{{POS}}" data-total="{{TOTAL}}">
     <!-- 桌面工具条：窄屏隐藏，全部操作收进底栏 -->
     <div class="read-toolbar">
       <button class="read-btn" data-nav="prev">← 上一篇</button>
@@ -96,6 +96,7 @@
     <p class="original-link">原文出处：<a href="{{ORIGINAL_URL}}" target="_blank" rel="noopener noreferrer">{{ORIGINAL_URL}}</a> ↗</p>
     {{IMAGE_BLOCK}}
     {{BODY}}
+    {{STORY_BLOCK}}
     <!-- 翻篇放在文章末尾：读到这里才需要，不占手机拇指栏 -->
     <nav class="article-nav" aria-label="上一篇与下一篇">
       {{PREV_BLOCK}}

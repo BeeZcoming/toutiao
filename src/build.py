@@ -26,7 +26,7 @@ from xml.sax.saxutils import escape
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from fetcher import collect  # noqa: E402
+from fetcher import collect, cluster_stories  # noqa: E402
 
 SHANGHAI = timezone(timedelta(hours=8))
 DATA_DIR = ROOT / "content" / "data"
@@ -100,9 +100,27 @@ def nav_block(url: str, title: str, side: str) -> str:
             '<span class="anav-kicker">← 已是本期最后一篇</span><strong>读完本期，回看往期</strong></span>')
 
 
+def story_block(it: dict, peers: list[dict]) -> str:
+    """文章页「同题报道」：只列标题、来源与原文链接，不复制任何正文表达。"""
+    others = [p for p in peers if p["link"] != it["link"]]
+    if not others:
+        return ""
+    e = html.escape
+    rows = "".join(
+        f'<li><a href="{e("./" + Path(p["article"]).name)}">{e(p["title"])}</a>'
+        f'<span class="peer-source">{e(p["source"])}</span>'
+        f'<a class="peer-origin" href="{e(p["link"])}" rel="noopener">原文 ↗</a></li>'
+        for p in others)
+    return (f'<aside class="story-peers"><div class="story-peers-head">'
+            f'同题报道 · 另有 {len(others)} 家</div><ul>{rows}</ul>'
+            f'<p class="story-peers-note">仅列标题、来源与原文链接，各篇观点与表述请以原文为准。</p>'
+            f'</aside>')
+
+
 def render_article(it: dict, template: str, *, pos: int = 1, total: int = 1,
                    prev_url: str = "", next_url: str = "",
-                   prev_title: str = "", next_title: str = "") -> str:
+                   prev_title: str = "", next_title: str = "",
+                   next_story_url: str = "", peers: list[dict] | None = None) -> str:
     e = html.escape
     if it.get("paragraphs"):
         body = '<div class="article-body">' + "".join(
@@ -124,6 +142,8 @@ def render_article(it: dict, template: str, *, pos: int = 1, total: int = 1,
         "PREV_URL": e(prev_url), "NEXT_URL": e(next_url),
         "PREV_BLOCK": nav_block(prev_url, prev_title, "prev"),
         "NEXT_BLOCK": nav_block(next_url, next_title, "next"),
+        "NEXT_STORY_URL": e(next_story_url),
+        "STORY_BLOCK": story_block(it, peers or []),
         "BODY": body,
     }
     out = template
@@ -163,6 +183,8 @@ def demo_items(now: datetime) -> list[dict]:
     raw = [
         ("多国领导人就区域合作议题举行会谈并发布联合声明", "国际", "联合早报", "中文国际", "新加坡", 16.0),
         ("央行宣布下调基准利率，市场关注后续汇率走势", "财经", "FT中文网", "中文国际", "英国", 15.0),
+        # 与上一条同题、不同来源：用于预览「按事件折叠」与「另有 1 家报道」角标
+        ("央行降息落地，市场聚焦汇率后续走势", "财经", "路透中文网", "中文国际", "英国", 14.8),
         ("研究团队发布新一代开源大模型，推理成本显著下降", "科技", "量子位", "财经科技", "中国大陆", 14.0),
         ("联合国机构发布年度全球经济展望报告", "国际", "BBC News 中文", "中文国际", "英国", 13.0),
         ("多地迎来强降雨天气，气象部门发布预警通报", "社会", "澎湃新闻", "中国大陆", "中国大陆", 12.0),
@@ -261,6 +283,13 @@ def main() -> int:
             pass
     health["fallback"] = stale
 
+    # 同题聚类：不删稿、不改写，只打 story_id / is_primary / story_size 并选簇内代表
+    story_stats = cluster_stories(items)
+    health["stories"] = story_stats
+    by_story: dict[str, list[dict]] = {}
+    for it in items:
+        by_story.setdefault(it["story_id"], []).append(it)
+
     # 文章页路径写回条目；轻量归档剥离 paragraphs（正文只发到 dist，不进 Git）
     for it in items:
         it["article"] = f"article/{article_id(it['link'])}.html"
@@ -279,6 +308,7 @@ def main() -> int:
         "sources": sorted({i["source"] for i in lite}), "items": lite,
         "demo": bool(args.demo), "stale": stale, "with_content": want_content,
         "with_images": want_images, "image_mode": cstats["image_mode"],
+        "stories": story_stats["stories"], "dup_ratio": story_stats["dup_ratio"],
     })
     if not stale:
         write_json(DAILY_DIR / f"{today}.json", {
@@ -306,6 +336,8 @@ def main() -> int:
         "region": it.get("region", ""), "published": it["published"],
         "score": it["score"], "summary": it.get("summary", ""),
         "image": it.get("image", ""), "paragraphs": it.get("paragraphs", []),
+        "story_id": it["story_id"], "is_primary": it["is_primary"],
+        "story_size": it["story_size"],
     } for it in items]
     write_json(DIST / "data" / "reading.json", {
         "generated_at": iso_now(), "date": today, "count": len(reading),
@@ -317,6 +349,17 @@ def main() -> int:
     template = TEMPLATE.read_text(encoding="utf-8")
     made = 0
     total = len(items)
+    # 连读队列按事件去重：只跳到「下一个不同 story_id 的簇代表」，
+    # 手动上一篇/下一篇仍保持完整顺序，不改变阅读路径语义。
+    primary_order = [(i, Path(it["article"]).name) for i, it in enumerate(items)
+                     if it.get("is_primary", True)]
+    ptr = 0
+    next_story: dict[int, str] = {}
+    for idx in range(total):
+        while ptr < len(primary_order) and primary_order[ptr][0] <= idx:
+            ptr += 1
+        if ptr < len(primary_order):
+            next_story[idx] = "./" + primary_order[ptr][1]
     for idx, it in enumerate(items):
         prev_url = f"./{Path(items[idx - 1]['article']).name}" if idx > 0 else ""
         next_url = f"./{Path(items[idx + 1]['article']).name}" if idx + 1 < total else ""
@@ -325,12 +368,15 @@ def main() -> int:
         p = DIST / it["article"]
         p.write_text(render_article(it, template, pos=idx + 1, total=total,
                                    prev_url=prev_url, next_url=next_url,
-                                   prev_title=prev_title, next_title=next_title), encoding="utf-8")
+                                   prev_title=prev_title, next_title=next_title,
+                                   next_story_url=next_story.get(idx, ""),
+                                   peers=by_story.get(it["story_id"], [])), encoding="utf-8")
         made += 1
     (DIST / "rss.xml").write_text(
         build_rss(items, args.title, args.site_url or "./"), encoding="utf-8")
 
-    print(f"[build] {today} 条目 {len(items)} 条 | 源健康 "
+    print(f"[build] {today} 条目 {len(items)} 条 → 独立事件 {story_stats['stories']} 个 "
+          f"（重复率 {story_stats['dup_ratio']}, {story_stats['clusters']} 个同题簇，最大 {story_stats['largest']} 家） | 源健康 "
           f"ok={health['ok']} empty={health['empty']} failed={health['failed']} / {health['total_sources']}")
     if want_content:
         print(f"[content] 正文 {cstats['ok']}/{cstats['requested']} 篇成功，{cstats['failed']} 篇降级 | 生成文章页 {made} 个")

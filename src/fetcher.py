@@ -8,6 +8,7 @@
 from __future__ import annotations
 
 import asyncio
+import hashlib
 import re
 import time
 import unicodedata
@@ -262,6 +263,128 @@ async def enrich_content(session: aiohttp.ClientSession, items: list[dict], *,
 
     await asyncio.gather(*[one(it) for it in targets])
     return stats
+
+
+# —— 同题聚类 ——
+# 多源报道同一事件时，标题不同、URL 不同、来源不同，URL/标题归一化去重看不出来。
+# 这里只做「分组与排序」，一个字都不改、不删稿、不合并改写，避免滑向洗稿/衍生再造。
+STORY_WINDOW_HOURS = 12      # 同一事件的不同报道通常集中在数小时内
+STORY_THRESHOLD = 0.85       # IDF 加权共享分门槛，宁可少聚、不可误杀独立报道
+STORY_STOP = {
+    "报道", "消息", "最新", "相关", "表示", "指出", "认为", "举行", "进行", "发布",
+    "公布", "记者", "新闻", "今日", "今天", "目前", "已经", "将于", "一项", "一个",
+    "中国", "美国", "国际", "全球", "世界", "国家", "政府", "总统", "总理", "方面",
+}
+
+def _story_features(title: str):
+    """中文 2-gram + 英数整词；数值实体单独留存作强信号。"""
+    t = unicodedata.normalize("NFKC", title or "").lower()
+    chunks = re.findall(r"[\u4e00-\u9fff]+|[a-z0-9]+", t)
+    toks, nums = set(), set()
+    for c in chunks:
+        if re.fullmatch(r"[a-z0-9]+", c):
+            if re.search(r"\d", c) and len(c) <= 12:
+                nums.add(c)
+            if len(c) >= 2:
+                toks.add("w:" + c)
+        else:
+            for i in range(len(c) - 1):
+                g = c[i:i + 2]
+                if g not in STORY_STOP:
+                    toks.add("c:" + g)
+            if len(c) == 1:
+                toks.add("c:" + c)
+    return toks, nums
+
+
+def _story_time(it: dict) -> datetime:
+    try:
+        return datetime.fromisoformat(it["published"].replace("Z", "+00:00"))
+    except Exception:
+        return datetime.now(timezone.utc)
+
+
+def _story_sim(fa, fb, df: dict, n: int) -> float:
+    """IDF 加权共享分：稀有专有词（原油/会宁/稀土）给高分，套话与跨期主题词趋近 0。
+
+    不用比例型相似度——中文标题长、bigram 集合大，Jaccard/overlap 会被大量
+    无区分度字符稀释，同一事件的两条报道反而算不出相似。
+    """
+    ta, na = fa[0], fa[1]
+    tb, nb = fb[0], fb[1]
+    inter = ta & tb
+    if len(inter) < 2:       # 只共享一个词面特征（如「峰会」）不算同题
+        return 0.0
+    cutoff = max(2, 0.3 * n)          # 出现面超过三成的主题词（如 g20）不计分
+    score = sum(1 / (df[t] ** 1.5) for t in inter if df[t] <= cutoff)
+    # 纯数字实体（伤亡数、金额、届次）是强信号；g20 / ai 这类含字母的不算
+    pure = {x for x in (na & nb) if x.isdigit()}
+    return score + (0.10 if pure else 0.0)
+
+
+def cluster_stories(items: list[dict], *, window_hours: float = STORY_WINDOW_HOURS,
+                    threshold: float = STORY_THRESHOLD) -> dict:
+    """给每条写 story_id / is_primary / story_size，返回可观测指标。
+
+    只在簇内挑展示代表（优先有全文、再按重要度），不改全局 score 与排序。
+    """
+    n = len(items)
+    if not n:
+        return {"items": 0, "stories": 0, "dup_ratio": 0.0, "largest": 0,
+                "clustered_items": 0, "clusters": 0, "window_hours": window_hours}
+    feats = [_story_features(it.get("title", "")) for it in items]
+    times = [_story_time(it) for it in items]
+    df = {}
+    for toks, _ in feats:
+        for t in toks:
+            df[t] = df.get(t, 0) + 1
+    parent = list(range(n))
+
+    def find(x):
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    def union(a, b):
+        ra, rb = find(a), find(b)
+        if ra != rb:
+            parent[max(ra, rb)] = min(ra, rb)
+
+    for i in range(n):
+        for j in range(i + 1, n):
+            if abs((times[i] - times[j]).total_seconds()) > window_hours * 3600:
+                continue
+            if _story_sim(feats[i], feats[j], df, n) >= threshold:
+                union(i, j)
+
+    groups: dict[int, list[int]] = {}
+    for i in range(n):
+        groups.setdefault(find(i), []).append(i)
+
+    for idxs in groups.values():
+        # 代表：有正文 > 重要度 > 时间新；仅在簇内决定谁折叠谁
+        primary = max(idxs, key=lambda k: (
+            bool(items[k].get("paragraphs")),
+            items[k].get("score", 0),
+            items[k].get("published", ""),
+        ))
+        sid = hashlib.sha1(items[primary]["link"].encode("utf-8")).hexdigest()[:10]
+        for k in idxs:
+            items[k]["story_id"] = sid
+            items[k]["is_primary"] = (k == primary)
+            items[k]["story_size"] = len(idxs)
+
+    sizes = [len(v) for v in groups.values()]
+    clustered = sum(s for s in sizes if s > 1)
+    return {
+        "items": n, "stories": len(groups),
+        "dup_ratio": round(1 - len(groups) / n, 3),
+        "largest": max(sizes),
+        "clustered_items": clustered,
+        "clusters": sum(1 for s in sizes if s > 1),
+        "window_hours": window_hours,
+    }
 
 
 async def collect(now: datetime, *, concurrency: int = 8, timeout: int = 15,

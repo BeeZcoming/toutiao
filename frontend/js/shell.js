@@ -84,8 +84,22 @@
     chips.innerHTML = ['全部', ...cats].map(c =>
       `<button class="chip" data-cat="${c.replace(/[&<>"']/g, m =>
         ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}">${c}</button>`).join('');
-    setActive(curCat);
-    chips.addEventListener('click', e => {
+    // 本期零条目的类目不出现在分类条里；URL 若还带着这个 ?cat=，回落到「全部」
+    // 并通知头版重排，避免「高亮了一个不存在的版」或落到空结果页。
+    const wanted = curCat;
+    if (wanted !== '全部' && !cats.includes(wanted)) {
+      setActive('全部');
+      if (isFront()) {
+        const u = new URL(location.href);
+        u.searchParams.delete('cat');
+        try { history.replaceState(null, '', u); } catch (err) { /* file:// 下忽略 */ }
+        window.dispatchEvent(new CustomEvent('news:cat', { detail: '全部' }));
+      }
+    } else {
+      setActive(wanted);
+    }
+    // 用 onclick 而非 addEventListener：buildCats 可被重复调用（测试/热更新），不能重复绑定
+    chips.onclick = e => {
       const b = e.target.closest('.chip');
       if (!b) return;
       const cat = b.dataset.cat;
@@ -101,7 +115,7 @@
         const q = cat === '全部' ? '' : '?cat=' + encodeURIComponent(cat);
         location.href = base + 'index.html' + q;
       }
-    });
+    };
   }
 
   /* —— 手机端菜单面板：导航与偏好不再和搜索框抢宽度 —— */
@@ -172,16 +186,20 @@
 
   (async function loadCats() {
     // 固定展示全类目（导航稳定、可预期），再补上数据里出现的额外分类
-    const cats = [...FALLBACK_CATS];
+    // 只列本期实际有条目（或簇代表）的类目：零条目的版名不再占分类条位置。
+    // 顺序以固定 9 类为基准，news.json 里出现的新类目追加在后。
+    let cats = [...FALLBACK_CATS];
     try {
       const r = await fetch(base + 'data/news.json', { cache: 'no-store' });
       if (r.ok) {
         const d = await r.json();
-        for (const c of new Set((d.items || []).map(i => i.category).filter(Boolean))) {
-          if (!cats.includes(c)) cats.push(c);
+        const present = new Set((d.items || []).map(i => i.category).filter(Boolean));
+        if (present.size) {
+          cats = [...FALLBACK_CATS.filter(c => present.has(c)),
+                  ...[...present].filter(c => !FALLBACK_CATS.includes(c))];
         }
       }
-    } catch (e) { /* 用内置分类兜底 */ }
+    } catch (e) { /* 读不到 news.json 时用内置分类全显兜底 */ }
     buildCats(cats);
     if (catBar) catBar.classList.add('ready');
   })();

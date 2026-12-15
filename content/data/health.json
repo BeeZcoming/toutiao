@@ -1,44 +1,21 @@
 {
-  "total_sources": 25,
+  "total_sources": 16,
   "ok": 14,
-  "empty": 3,
-  "failed": 8,
+  "empty": 0,
+  "failed": 2,
+  "origins": {
+    "thirdparty": 10,
+    "official": 6
+  },
   "sources": [
-    {
-      "name": "FT中文网",
-      "group": "中文国际",
-      "url": "https://feedx.net/rss/ft.xml",
-      "status": "failed",
-      "count": 0,
-      "error": "ClientResponseError: 404, message='Not Found', url='https://feedx.net/rss/ft.xml'",
-      "ms": 383
-    },
-    {
-      "name": "朝日新闻",
-      "group": "中文国际",
-      "url": "https://feedx.net/rss/asahi.xml",
-      "status": "failed",
-      "count": 0,
-      "error": "ClientResponseError: 404, message='Not Found', url='https://feedx.net/rss/asahi.xml'",
-      "ms": 1044
-    },
-    {
-      "name": "果壳",
-      "group": "科学科普",
-      "url": "https://www.guokr.com/rss/",
-      "status": "failed",
-      "count": 0,
-      "error": "ClientResponseError: 404, message='NOT FOUND', url='https://www.guokr.com/rss/'",
-      "ms": 3387
-    },
     {
       "name": "美国之音中文",
       "group": "中文国际",
-      "url": "https://www.voachinese.com/api/zmgqpe$ezq",
+      "url": "https://www.voachinese.com/api/zmgqpe",
       "status": "failed",
       "count": 0,
-      "error": "ClientResponseError: 403, message='Forbidden', url='https://www.voachinese.com/api/zmgqpe$ezq'",
-      "ms": 1206
+      "error": "ClientResponseError: 403, message='Forbidden', url='https://www.voachinese.com/api/zmgqpe'",
+      "ms": 991
     },
     {
       "name": "联合国新闻中文",
@@ -47,43 +24,7 @@
       "status": "failed",
       "count": 0,
       "error": "ClientResponseError: 404, message='Not Found', url='https://news.un.org/feed/subscribe/zh/news/all/rss.xml'",
-      "ms": 6276
-    },
-    {
-      "name": "联合早报",
-      "group": "中文国际",
-      "url": "https://feedx.net/rss/zaobaotoday.xml",
-      "status": "failed",
-      "count": 0,
-      "error": "ClientResponseError: 404, message='Not Found', url='https://feedx.net/rss/zaobaotoday.xml'",
-      "ms": 1044
-    },
-    {
-      "name": "路透中文网",
-      "group": "中文国际",
-      "url": "https://feedx.net/rss/reuters.xml",
-      "status": "failed",
-      "count": 0,
-      "error": "ClientResponseError: 404, message='Not Found', url='https://feedx.net/rss/reuters.xml'",
-      "ms": 928
-    },
-    {
-      "name": "量子位",
-      "group": "财经科技",
-      "url": "https://www.qbitai.com/feed",
-      "status": "failed",
-      "count": 0,
-      "error": "ClientResponseError: 403, message='Forbidden', url='https://www.qbitai.com/feed'",
-      "ms": 3047
-    },
-    {
-      "name": "36氪",
-      "group": "财经科技",
-      "url": "https://36kr.com/feed",
-      "status": "empty",
-      "count": 0,
-      "error": "解析到 0 条有效条目",
-      "ms": 2389
+      "ms": 6458
     },
     {
       "name": "BBC News 中文",
@@ -92,7 +33,7 @@
       "status": "ok",
       "count": 20,
       "error": "",
-      "ms": 861
+      "ms": 728
     },
     {
       "name": "IT之家",
@@ -101,7 +42,7 @@
       "status": "ok",
       "count": 30,
       "error": "",
-      "ms": 1817
+      "ms": 1298
     },
     {
       "name": "中央社",
@@ -110,7 +51,7 @@
       "status": "ok",
       "count": 30,
       "error": "",
-      "ms": 1130
+      "ms": 840
     },
     {
       "name": "俄罗斯卫星通讯社",
@@ -119,7 +60,7 @@
       "status": "ok",
       "count": 19,
       "error": "",
-      "ms": 281
+      "ms": 429
     },
     {
       "name": "全球之声中文",
@@ -128,7 +69,7 @@
       "status": "ok",
       "count": 10,
       "error": "",
-      "ms": 2466
+      "ms": 2371
     },
     {
       "name": "共同网",
@@ -137,7 +78,7 @@
       "status": "ok",
       "count": 30,
       "error": "",
-      "ms": 1044
+      "ms": 353
     },
     {
       "name": "少数派",
@@ -146,7 +87,7 @@
       "status": "ok",
       "count": 10,
       "error": "",
-      "ms": 2982
+      "ms": 2114
     },
     {
       "name": "德国之声",
@@ -155,7 +96,7 @@
       "status": "ok",
       "count": 20,
       "error": "",
-      "ms": 383
+      "ms": 964
     },
     {
       "name": "日经中文网",
@@ -164,7 +105,7 @@
       "status": "ok",
       "count": 20,
       "error": "",
-      "ms": 1006
+      "ms": 212
     },
     {
       "name": "朝鲜日报网",
@@ -173,16 +114,7 @@
       "status": "ok",
       "count": 20,
       "error": "",
-      "ms": 925
-    },
-    {
-      "name": "机器之心",
-      "group": "财经科技",
-      "url": "https://www.jiqizhixin.com/rss",
-      "status": "empty",
-      "count": 0,
-      "error": "解析到 0 条有效条目",
-      "ms": 2496
+      "ms": 322
     },
     {
       "name": "法国国际广播电台",
@@ -191,7 +123,7 @@
       "status": "ok",
       "count": 20,
       "error": "",
-      "ms": 189
+      "ms": 265
     },
     {
       "name": "澎湃新闻",
@@ -200,7 +132,7 @@
       "status": "ok",
       "count": 20,
       "error": "",
-      "ms": 1182
+      "ms": 881
     },
     {
       "name": "爱范儿",
@@ -209,16 +141,7 @@
       "status": "ok",
       "count": 20,
       "error": "",
-      "ms": 2206
-    },
-    {
-      "name": "知乎每日精选",
-      "group": "科学科普",
-      "url": "https://www.zhihu.com/rss",
-      "status": "empty",
-      "count": 0,
-      "error": "解析到 0 条有效条目",
-      "ms": 3082
+      "ms": 2302
     },
     {
       "name": "纽约时报中文网",
@@ -227,25 +150,26 @@
       "status": "ok",
       "count": 10,
       "error": "",
-      "ms": 445
+      "ms": 773
     }
   ],
-  "generated_at": "2026-12-15T01:31:34Z",
+  "generated_at": "2026-12-15T01:46:26Z",
   "content": {
     "requested": 200,
-    "ok": 194,
-    "failed": 6,
+    "ok": 189,
+    "failed": 11,
+    "skipped": 0,
     "images": 213,
     "image_mode": "hotlink"
   },
   "fallback": false,
   "stories": {
     "items": 267,
-    "stories": 251,
-    "dup_ratio": 0.06,
+    "stories": 249,
+    "dup_ratio": 0.067,
     "largest": 3,
-    "clustered_items": 31,
-    "clusters": 15,
+    "clustered_items": 35,
+    "clusters": 17,
     "window_hours": 12
   }
 }

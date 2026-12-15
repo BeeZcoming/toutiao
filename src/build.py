@@ -125,6 +125,11 @@ def render_article(it: dict, template: str, *, pos: int = 1, total: int = 1,
     if it.get("paragraphs"):
         body = '<div class="article-body">' + "".join(
             f"<p>{e(p)}</p>" for p in it["paragraphs"]) + "</div>"
+    elif it.get("content_allowed") is False:
+        # 主动按源配置不抓正文，和「抓取失败」是两回事，提示语不能混用
+        body = ('<div class="no-content index-only">本源按配置只提供索引：'
+                '标题、来源署名与原文链接。请点击上方「原文出处」前往源站阅读全文，'
+                '本站不转载该源正文。</div>')
     else:
         body = ('<div class="no-content">本篇正文未能获取（源站反爬、改版或需登录），'
                 '请点击上方原文链接阅读。本站不缓存原文图片、不改写原文。</div>')

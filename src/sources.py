@@ -7,39 +7,50 @@
    属于第三方中转，可能随时下线；每次构建会生成 health.json 报告存活率。
 3. 标注「需自检」的公开 feed 请先看 health.json 的 ok 字段再决定是否保留。
 4. 没有官方 RSS 的站点，可换成自架 RSSHub 路由（示例见文件末尾）。
+
+字段说明（新增三项均为可选，不写时按括号里的默认值处理）：
+  enabled      (True)  是否参与本期抓取；collect() 会过滤掉 False 的源
+  content      (True)  是否允许对该源条目抓取原文正文；False 时该源只做
+                       标题 + 摘要 + 原文链接 + 署名，文章页显示「前往原文」
+  feed_origin         仅作技术标记：official / thirdparty / selfhost，
+                       便于在 health.json 里按来源类型统计，不参与评分
 """
 from __future__ import annotations
 
 # weight: 来源权威度 1~5，参与重要性评分；group 仅用于页面展示分组
 SOURCES: list[dict] = [
     # —— 中文国际媒体（FeedX 中转，来自 awesome-newsCN-feeds）——
-    {"name": "BBC News 中文", "url": "https://feedx.net/rss/bbc.xml", "group": "中文国际", "region": "英国", "weight": 5},
-    {"name": "纽约时报中文网", "url": "https://feedx.net/rss/nytimes.xml", "group": "中文国际", "region": "美国", "weight": 5},
-    {"name": "FT中文网", "url": "https://feedx.net/rss/ft.xml", "group": "中文国际", "region": "英国", "weight": 5},
-    {"name": "路透中文网", "url": "https://feedx.net/rss/reuters.xml", "group": "中文国际", "region": "英国", "weight": 5},
-    {"name": "法国国际广播电台", "url": "https://feedx.net/rss/rfi.xml", "group": "中文国际", "region": "法国", "weight": 4},
-    {"name": "德国之声", "url": "https://feedx.net/rss/dw.xml", "group": "中文国际", "region": "德国", "weight": 4},
-    {"name": "俄罗斯卫星通讯社", "url": "https://feedx.net/rss/sputnik.xml", "group": "中文国际", "region": "俄罗斯", "weight": 3},
-    {"name": "联合早报", "url": "https://feedx.net/rss/zaobaotoday.xml", "group": "中文国际", "region": "新加坡", "weight": 5},
-    {"name": "朝鲜日报网", "url": "https://feedx.net/rss/chosun.xml", "group": "中文国际", "region": "韩国", "weight": 3},
-    {"name": "共同网", "url": "https://feedx.net/rss/kyodo.xml", "group": "中文国际", "region": "日本", "weight": 4},
-    {"name": "朝日新闻", "url": "https://feedx.net/rss/asahi.xml", "group": "中文国际", "region": "日本", "weight": 4},
-    {"name": "日经中文网", "url": "https://feedx.net/rss/nikkei.xml", "group": "中文国际", "region": "日本", "weight": 4},
-    {"name": "中央社", "url": "https://feedx.net/rss/cna.xml", "group": "中文国际", "region": "中国台湾", "weight": 4},
-    {"name": "澎湃新闻", "url": "https://feedx.net/rss/thepaper.xml", "group": "中国大陆", "region": "中国大陆", "weight": 5},
-    {"name": "全球之声中文", "url": "https://zh.globalvoices.org/feed/", "group": "中文国际", "region": "国际", "weight": 4,},
-    {"name": "美国之音中文", "url": "https://www.voachinese.com/api/zmgqpe$ezq", "group": "中文国际", "region": "美国", "weight": 5,},
-    {"name": "联合国新闻中文", "url": "https://news.un.org/feed/subscribe/zh/news/all/rss.xml", "group": "国际组织", "region": "联合国", "weight": 5,},
-   
+    # 以下 13 项按 2026-12-14 health.json（13 ok / 3 empty / 6 failed）标注 enabled；
+    # 中转源恢复后把 enabled 改回 True 即可，无需改其它文件。
+    {"name": "BBC News 中文", "url": "https://feedx.net/rss/bbc.xml", "group": "中文国际", "region": "英国", "weight": 5, "enabled": True, "content": True, "feed_origin": "thirdparty"},
+    {"name": "纽约时报中文网", "url": "https://feedx.net/rss/nytimes.xml", "group": "中文国际", "region": "美国", "weight": 5, "enabled": True, "content": True, "feed_origin": "thirdparty"},
+    {"name": "FT中文网", "url": "https://feedx.net/rss/ft.xml", "group": "中文国际", "region": "英国", "weight": 5, "enabled": False, "content": True, "feed_origin": "thirdparty"},          # 12-14: 404
+    {"name": "路透中文网", "url": "https://feedx.net/rss/reuters.xml", "group": "中文国际", "region": "英国", "weight": 5, "enabled": False, "content": True, "feed_origin": "thirdparty"},   # 12-14: 404
+    {"name": "法国国际广播电台", "url": "https://feedx.net/rss/rfi.xml", "group": "中文国际", "region": "法国", "weight": 4, "enabled": True, "content": True, "feed_origin": "thirdparty"},
+    {"name": "德国之声", "url": "https://feedx.net/rss/dw.xml", "group": "中文国际", "region": "德国", "weight": 4, "enabled": True, "content": True, "feed_origin": "thirdparty"},
+    {"name": "俄罗斯卫星通讯社", "url": "https://feedx.net/rss/sputnik.xml", "group": "中文国际", "region": "俄罗斯", "weight": 3, "enabled": True, "content": True, "feed_origin": "thirdparty"},
+    {"name": "联合早报", "url": "https://feedx.net/rss/zaobaotoday.xml", "group": "中文国际", "region": "新加坡", "weight": 5, "enabled": False, "content": True, "feed_origin": "thirdparty"}, # 12-14: 404
+    {"name": "朝鲜日报网", "url": "https://feedx.net/rss/chosun.xml", "group": "中文国际", "region": "韩国", "weight": 3, "enabled": True, "content": True, "feed_origin": "thirdparty"},
+    {"name": "共同网", "url": "https://feedx.net/rss/kyodo.xml", "group": "中文国际", "region": "日本", "weight": 4, "enabled": True, "content": True, "feed_origin": "thirdparty"},
+    {"name": "朝日新闻", "url": "https://feedx.net/rss/asahi.xml", "group": "中文国际", "region": "日本", "weight": 4, "enabled": False, "content": True, "feed_origin": "thirdparty"},     # 12-14: 404
+    {"name": "日经中文网", "url": "https://feedx.net/rss/nikkei.xml", "group": "中文国际", "region": "日本", "weight": 4, "enabled": True, "content": True, "feed_origin": "thirdparty"},
+    {"name": "中央社", "url": "https://feedx.net/rss/cna.xml", "group": "中文国际", "region": "中国台湾", "weight": 4, "enabled": True, "content": True, "feed_origin": "thirdparty"},
+    {"name": "澎湃新闻", "url": "https://feedx.net/rss/thepaper.xml", "group": "中国大陆", "region": "中国大陆", "weight": 5, "enabled": True, "content": True, "feed_origin": "thirdparty"},
+
+    # —— 用户新增：第一方域名，尚未在真实环境验证，上线后看 health.json ——
+    {"name": "全球之声中文", "url": "https://zh.globalvoices.org/feed/", "group": "中文国际", "region": "国际", "weight": 4, "enabled": True, "content": True, "feed_origin": "official"},
+    {"name": "美国之音中文", "url": "https://www.voachinese.com/api/zmgqpe", "group": "中文国际", "region": "美国", "weight": 5, "enabled": True, "content": True, "feed_origin": "official"},
+    {"name": "联合国新闻中文", "url": "https://news.un.org/feed/subscribe/zh/news/all/rss.xml", "group": "国际组织", "region": "联合国", "weight": 5, "enabled": True, "content": True, "feed_origin": "official"},
+
     # —— 公开 feed（需自检，失效就关掉）——
-    {"name": "36氪", "url": "https://36kr.com/feed", "group": "财经科技", "region": "中国大陆", "weight": 3},
-    {"name": "IT之家", "url": "https://www.ithome.com/rss/", "group": "财经科技", "region": "中国大陆", "weight": 3},
-    {"name": "爱范儿", "url": "https://www.ifanr.com/feed", "group": "财经科技", "region": "中国大陆", "weight": 3},
-    {"name": "少数派", "url": "https://sspai.com/feed", "group": "财经科技", "region": "中国大陆", "weight": 2},
-    {"name": "量子位", "url": "https://www.qbitai.com/feed", "group": "财经科技", "region": "中国大陆", "weight": 3},
-    {"name": "机器之心", "url": "https://www.jiqizhixin.com/rss", "group": "财经科技", "region": "中国大陆", "weight": 3},
-    {"name": "果壳", "url": "https://www.guokr.com/rss/", "group": "科学科普", "region": "中国大陆", "weight": 3},
-    {"name": "知乎每日精选", "url": "https://www.zhihu.com/rss", "group": "科学科普", "region": "中国大陆", "weight": 2},
+    {"name": "36氪", "url": "https://36kr.com/feed", "group": "财经科技", "region": "中国大陆", "weight": 3, "enabled": False, "content": True, "feed_origin": "official"},          # 12-14: empty
+    {"name": "IT之家", "url": "https://www.ithome.com/rss/", "group": "财经科技", "region": "中国大陆", "weight": 3, "enabled": True, "content": True, "feed_origin": "official"},
+    {"name": "爱范儿", "url": "https://www.ifanr.com/feed", "group": "财经科技", "region": "中国大陆", "weight": 3, "enabled": True, "content": True, "feed_origin": "official"},
+    {"name": "少数派", "url": "https://sspai.com/feed", "group": "财经科技", "region": "中国大陆", "weight": 2, "enabled": True, "content": True, "feed_origin": "official"},
+    {"name": "量子位", "url": "https://www.qbitai.com/feed", "group": "财经科技", "region": "中国大陆", "weight": 3, "enabled": False, "content": True, "feed_origin": "official"},        # 12-14: 403
+    {"name": "机器之心", "url": "https://www.jiqizhixin.com/rss", "group": "财经科技", "region": "中国大陆", "weight": 3, "enabled": False, "content": True, "feed_origin": "official"},  # 12-14: empty
+    {"name": "果壳", "url": "https://www.guokr.com/rss/", "group": "科学科普", "region": "中国大陆", "weight": 3, "enabled": False, "content": True, "feed_origin": "official"},        # 12-14: 404
+    {"name": "知乎每日精选", "url": "https://www.zhihu.com/rss", "group": "科学科普", "region": "中国大陆", "weight": 2, "enabled": False, "content": True, "feed_origin": "official"},  # 12-14: empty
 ]
 
 # 分类 -> 关键词。命中数最多的类别胜出，平手按 CATEGORY_PRIORITY 顺序。
@@ -64,6 +75,6 @@ IMPORTANCE_KEYWORDS = [
     "警告", "辞职", "就任", "会谈", "禁令", "解禁", "涨价", "降价", "创历史", "破纪录",
 ]
 
-# 可选：自架 RSSHub 后，把下面这类地址按需补进 SOURCES
+# 可选：自架 RSSHub 后，把下面这类地址按需补进 SOURCES（feed_origin 标 selfhost）
 # {"name": "某平台日报", "url": "https://your-rsshub.example.com/weibo/user/123456",
-#  "group": "社交媒体", "region": "中国大陆", "weight": 2},
+#  "group": "社交媒体", "region": "中国大陆", "weight": 2, "feed_origin": "selfhost"},

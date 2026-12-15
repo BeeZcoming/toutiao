@@ -13,6 +13,7 @@ import re
 import time
 import unicodedata
 from datetime import datetime, timezone
+from collections import Counter
 from urllib.parse import urlsplit, urlunsplit, parse_qsl, urlencode
 
 import aiohttp
@@ -158,6 +159,8 @@ def parse_feed(body: bytes, src: dict, now: datetime, summary_limit: int, max_pe
             "time_estimated": estimated,
             "category": classify(title, summary),
             "score": score_item(title, src, ts, now),
+            "content_allowed": src.get("content", True),
+            "feed_origin": src.get("feed_origin", "unknown"),
             "_title_key": _norm_title(title),
             "_url_key": _norm_url(link),
         })
@@ -236,14 +239,23 @@ def parse_article_html(body: bytes, max_chars: int) -> list[str]:
 async def enrich_content(session: aiohttp.ClientSession, items: list[dict], *,
                          limit: int, concurrency: int, timeout: int,
                          max_chars: int, with_images: bool = True) -> dict:
-    """并发抓取正文，写回 item['paragraphs'] 与 item['content_ok']。单篇失败不影响其他条目。"""
-    targets = items[:limit] if limit > 0 else items
+    """并发抓取正文，写回 item['paragraphs'] 与 item['content_ok']。单篇失败不影响其他条目。
+
+    content_allowed=False 的条目（sources.py 里 content: False）跳过正文抓取，
+    只保留标题/摘要/链接/署名；它们仍参与归档与版面编排，不会被删掉。
+    """
+    # 全部条目先初始化，保证被跳过的条目也有完整字段，下游不用到处 .get 兜底
+    for it in items:
+        it.setdefault("paragraphs", [])
+        it.setdefault("content_ok", False)
+    allowed = [it for it in items if it.get("content_allowed", True)]
+    skipped = len(items) - len(allowed)
+    targets = allowed[:limit] if limit > 0 else allowed
     sem = asyncio.Semaphore(concurrency)
-    stats = {"requested": len(targets), "ok": 0, "failed": 0, "images": 0}
+    stats = {"requested": len(targets), "ok": 0, "failed": 0,
+             "skipped": skipped, "images": 0}
 
     async def one(it: dict):
-        it.setdefault("paragraphs", [])
-        it["content_ok"] = False
         try:
             async with sem:
                 async with session.get(it["link"], timeout=aiohttp.ClientTimeout(total=timeout)) as resp:
@@ -422,7 +434,8 @@ async def collect(now: datetime, *, concurrency: int = 8, timeout: int = 15,
         content_stats = (await enrich_content(
             session, items, limit=content_limit, concurrency=content_concurrency,
             timeout=content_timeout, max_chars=content_max_chars, with_images=with_images,
-        )) if fetch_content and items else {"requested": 0, "ok": 0, "failed": 0, "images": 0}
+        )) if fetch_content and items else {"requested": 0, "ok": 0, "failed": 0,
+                                            "skipped": len(items) if not fetch_content else 0, "images": 0}
         if not with_images:
             for it in items:
                 it["image"] = ""
@@ -435,6 +448,7 @@ async def collect(now: datetime, *, concurrency: int = 8, timeout: int = 15,
         "ok": sum(1 for h in health_list if h["status"] == "ok"),
         "empty": sum(1 for h in health_list if h["status"] == "empty"),
         "failed": sum(1 for h in health_list if h["status"] == "failed"),
+        "origins": dict(Counter(s.get("feed_origin", "unknown") for s in enabled)),
         "sources": sorted(health_list, key=lambda h: (h["status"] != "failed", h["name"])),
     }
     return items, health, content_stats

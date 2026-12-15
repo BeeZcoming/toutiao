@@ -7,6 +7,8 @@
    属于第三方中转，可能随时下线；每次构建会生成 health.json 报告存活率。
 3. 标注「需自检」的公开 feed 请先看 health.json 的 ok 字段再决定是否保留。
 4. 没有官方 RSS 的站点，可换成自架 RSSHub 路由（示例见文件末尾）。
+5. 体育/文化垂直源授权未确认，默认 content: False + enabled: False；
+   逐项开之前先看 health.json 的 status/count，别为了填版面跳过授权判断。
 
 字段说明（均为可选，不写时按括号里的默认值处理）：
   enabled      (True)  是否参与本期抓取；collect() 会过滤掉 False 的源
@@ -69,6 +71,22 @@ SOURCES: list[dict] = [
     {"name": "机器之心", "url": "https://www.jiqizhixin.com/rss", "group": "财经科技", "region": "中国大陆", "weight": 3, "enabled": False, "content": True, "feed_origin": "official"},  # 12-14: empty
     {"name": "果壳", "url": "https://www.guokr.com/rss/", "group": "科学科普", "region": "中国大陆", "weight": 3, "enabled": False, "content": True, "feed_origin": "official"},        # 12-14: 404
     {"name": "知乎每日精选", "url": "https://www.zhihu.com/rss", "group": "科学科普", "region": "中国大陆", "weight": 2, "enabled": False, "content": True, "feed_origin": "official"},  # 12-14: empty
+
+    # —— 体育 / 文化垂直源（官方第一方、繁体中文）——
+    # 补「体育」「文化」两个长期偏薄的版面。授权口径未确认，一律 content: False：
+    # 只做标题 + 摘要 + 原文链接 + 署名（B 档索引），不抓正文、不进 A 档长期存档。
+    # 地址来自明报官方「RSS連結」页与香港电台官方「訂閱RSS」页。
+    # 灰度项：先跑一期看 health.json 的 status/count，再逐项把 enabled 改 True。
+    {"name": "明报·体育", "url": "https://news.mingpao.com/rss/pns/s00015.xml", "group": "港台权威", "region": "中国香港", "weight": 3,
+     "enabled": False, "content": False, "feed_origin": "official"},
+    {"name": "明报·娱乐", "url": "https://news.mingpao.com/rss/pns/s00016.xml", "group": "港台权威", "region": "中国香港", "weight": 3,
+     "enabled": False, "content": False, "feed_origin": "official"},
+    {"name": "明报·副刊", "url": "https://news.mingpao.com/rss/pns/s00005.xml", "group": "港台权威", "region": "中国香港", "weight": 3,
+     "enabled": False, "content": False, "feed_origin": "official"},
+    {"name": "明报·作家专栏", "url": "https://news.mingpao.com/rss/pns/s00018.xml", "group": "港台权威", "region": "中国香港", "weight": 2,
+     "enabled": False, "content": False, "feed_origin": "official"},
+    {"name": "香港电台·体育", "url": "https://rthk.hk/rthk/news/rss/c_expressnews_csport.xml", "group": "港台权威", "region": "中国香港", "weight": 3,
+     "enabled": False, "content": False, "feed_origin": "official"},
 ]
 
 # 分类 -> 关键词。命中数最多的类别胜出，平手按 CATEGORY_PRIORITY 顺序。
@@ -80,8 +98,11 @@ CATEGORIES: dict[str, list[str]] = {
     "科学": ["研究", "科学家", "论文", "实验", "天文", "航天", "卫星", "NASA", "物理", "生物", "医学", "气候", "科普", "发现"],
     "军事": ["军事", "军方", "演习", "导弹", "战机", "航母", "国防", "部队", "武器", "冲突", "战事"],
     "社会": ["社会", "事故", "地震", "台风", "暴雨", "火灾", "通报", "警方", "调查", "案件", "交通", "教育", "医疗", "民生"],
-    "体育": ["体育", "足球", "篮球", "奥运", "世界杯", "联赛", "夺冠", "比赛", "球员", "赛季"],
-    "文化": ["文化", "电影", "音乐", "艺术", "书", "展览", "游戏", "影视", "文学", "遗产"],
+    # 垂直版面补词：让体育/文化稿不被「国际」里的国家名抢走，也不被 min-score 误杀
+    "体育": ["体育", "足球", "篮球", "奥运", "世界杯", "联赛", "夺冠", "比赛", "球员", "赛季",
+             "决赛", "晋级", "锦标赛", "国家队", "乒超", "中超", "CBA", "NBA", "金牌", "纪录", "教练", "球迷"],
+    "文化": ["文化", "电影", "音乐", "艺术", "书", "展览", "游戏", "影视", "文学", "遗产",
+             "非遗", "文物", "考古", "博物馆", "书展", "影展", "导演", "作家", "专辑", "演出", "剧集", "画廊"],
 }
 CATEGORY_PRIORITY = list(CATEGORIES.keys())
 
@@ -91,7 +112,12 @@ IMPORTANCE_KEYWORDS = [
     "突发", "声明", "协议", "选举", "峰会", "降息", "加息", "财报", "收购", "获批",
     "上线", "开源", "事故", "地震", "台风", "遇难", "停火", "突破", "批准", "通过",
     "警告", "辞职", "就任", "会谈", "禁令", "解禁", "涨价", "降价", "创历史", "破纪录",
+    # 体育/文化向：评分校准，避免垂直稿因缺高信号词被 --min-score 6.0 筛掉
+    "夺冠", "晋级", "首映", "获奖", "开幕", "闭幕", "揭晓", "入选", "卫冕", "夺冠热门",
 ]
+
+# 分类条只显示本期实际有内容的类目；固定顺序以此为基准，新类目追加在后。
+# 与 CATEGORIES 的键保持一致，前端 shell.js 另有一份兜底顺序。
 
 def validate_sources() -> list[str]:
     """返回配置错误列表；build.py 在启用长期存档前调用，避免把禁止转载源塞进 Git。"""
@@ -101,6 +127,8 @@ def validate_sources() -> list[str]:
             errs.append(f"{s['name']}: archive_full=True 必须同时提供 license")
         if s.get("license") and s.get("feed_origin") == "thirdparty":
             errs.append(f"{s['name']}: 第三方中转源不应直接标开放许可")
+        if s.get("archive_full") and s.get("content") is False:
+            errs.append(f"{s['name']}: content=False 的源不得 archive_full")
     return errs
 
 

@@ -15,7 +15,7 @@
       "status": "failed",
       "count": 0,
       "error": "ClientResponseError: 403, message='Forbidden', url='https://www.voachinese.com/api/zmgqpe'",
-      "ms": 956
+      "ms": 1468
     },
     {
       "name": "联合国新闻中文",
@@ -24,7 +24,7 @@
       "status": "failed",
       "count": 0,
       "error": "ClientResponseError: 404, message='Not Found', url='https://news.un.org/feed/subscribe/zh/news/all/rss.xml'",
-      "ms": 6094
+      "ms": 6814
     },
     {
       "name": "BBC News 中文",
@@ -33,7 +33,7 @@
       "status": "ok",
       "count": 20,
       "error": "",
-      "ms": 861
+      "ms": 1127
     },
     {
       "name": "IT之家",
@@ -42,7 +42,7 @@
       "status": "ok",
       "count": 30,
       "error": "",
-      "ms": 1489
+      "ms": 1467
     },
     {
       "name": "中央社",
@@ -51,7 +51,7 @@
       "status": "ok",
       "count": 30,
       "error": "",
-      "ms": 913
+      "ms": 766
     },
     {
       "name": "俄罗斯卫星通讯社",
@@ -60,7 +60,7 @@
       "status": "ok",
       "count": 18,
       "error": "",
-      "ms": 488
+      "ms": 378
     },
     {
       "name": "全球之声中文",
@@ -69,7 +69,7 @@
       "status": "ok",
       "count": 10,
       "error": "",
-      "ms": 2439
+      "ms": 2718
     },
     {
       "name": "共同网",
@@ -78,7 +78,7 @@
       "status": "ok",
       "count": 30,
       "error": "",
-      "ms": 556
+      "ms": 235
     },
     {
       "name": "少数派",
@@ -87,7 +87,7 @@
       "status": "ok",
       "count": 10,
       "error": "",
-      "ms": 1916
+      "ms": 2415
     },
     {
       "name": "德国之声",
@@ -96,7 +96,7 @@
       "status": "ok",
       "count": 20,
       "error": "",
-      "ms": 440
+      "ms": 489
     },
     {
       "name": "日经中文网",
@@ -105,7 +105,7 @@
       "status": "ok",
       "count": 20,
       "error": "",
-      "ms": 383
+      "ms": 580
     },
     {
       "name": "朝鲜日报网",
@@ -114,7 +114,7 @@
       "status": "ok",
       "count": 20,
       "error": "",
-      "ms": 629
+      "ms": 646
     },
     {
       "name": "法国国际广播电台",
@@ -123,7 +123,7 @@
       "status": "ok",
       "count": 20,
       "error": "",
-      "ms": 532
+      "ms": 1182
     },
     {
       "name": "澎湃新闻",
@@ -132,7 +132,7 @@
       "status": "ok",
       "count": 20,
       "error": "",
-      "ms": 659
+      "ms": 1229
     },
     {
       "name": "爱范儿",
@@ -141,7 +141,7 @@
       "status": "ok",
       "count": 20,
       "error": "",
-      "ms": 1910
+      "ms": 2660
     },
     {
       "name": "纽约时报中文网",
@@ -150,26 +150,26 @@
       "status": "ok",
       "count": 10,
       "error": "",
-      "ms": 591
+      "ms": 297
     }
   ],
-  "generated_at": "2026-12-16T01:02:29Z",
+  "generated_at": "2026-12-16T01:21:06Z",
   "content": {
-    "requested": 180,
-    "ok": 159,
+    "requested": 181,
+    "ok": 160,
     "failed": 21,
     "skipped": 86,
-    "images": 219,
+    "images": 220,
     "image_mode": "hotlink"
   },
   "fallback": false,
   "stories": {
-    "items": 266,
-    "stories": 250,
-    "dup_ratio": 0.06,
-    "largest": 3,
-    "clustered_items": 31,
-    "clusters": 15,
+    "items": 267,
+    "stories": 254,
+    "dup_ratio": 0.049,
+    "largest": 2,
+    "clustered_items": 26,
+    "clusters": 13,
     "window_hours": 12
   },
   "archive": {
@@ -177,7 +177,7 @@
     "fulltext_days": 180,
     "content_cache_days": 7,
     "fulltext_items": 10,
-    "cache_items": 332,
-    "archived_articles": 342
+    "cache_items": 340,
+    "archived_articles": 350
   }
 }

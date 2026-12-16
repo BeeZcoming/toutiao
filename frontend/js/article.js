@@ -47,10 +47,8 @@
 
   /* —— 朗读文本：只取标题 + 正文段落 —— */
   const titleText = ($('.article-title')?.textContent || '').trim();
-  // 版权/授权声明保留在页面上，但不进入朗读队列（不读摘要、不读权利信息）
-  const SPEAK_SEL = '.article-body p:not(.origin-credit)';
-  const paras = $$(SPEAK_SEL).map(p => p.textContent.trim()).filter(t => t.length >= 2);
-  const bodyParas = $$(SPEAK_SEL);
+  const paras = $$('.article-body p').map(p => p.textContent.trim()).filter(t => t.length >= 2);
+  const bodyParas = $$('.article-body p');
   const chunks = buildChunks(titleText, paras);
   let ci = 0, active = false, paused = false, watchdog = null;
   let rate = Number(localStorage.getItem('news-tts-rate') || 1) || 1;
@@ -321,7 +319,7 @@
 
   /* 点正文段落从该段开始朗读；选中文字时不触发 */
   document.addEventListener('click', e => {
-    const p = e.target.closest(SPEAK_SEL);
+    const p = e.target.closest('.article-body p');
     if (!p || !supported || String(window.getSelection() || '').trim()) return;
     const idx = chunks.findIndex(c => c.p === bodyParas.indexOf(p));
     if (idx >= 0) start(idx);

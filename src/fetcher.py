@@ -201,80 +201,9 @@ CONTENT_SELECTORS = [
 DROP_TAGS = ["script", "style", "nav", "header", "footer", "aside", "form", "iframe",
              "noscript", "svg", "button", "select", "figure", "figcaption"]
 
-# 段落级噪声：源站把 APP 推广、订阅引导、备案号直接写进 <article> 内的 <p>，
-# 外层 footer 被 DROP_TAGS 删掉也拦不住。
-#
-# 这里用 100% 精确文字匹配，不做任何关键词/正则模糊搜索：只有段落文本与
-# 已知外壳逐字相等（仅归一化空白与全半角）时才剔除。宁可漏掉一条尾巴，
-# 也绝不能删掉一句新闻正文。新增尾巴时把原文整条加进清单即可。
-NOISE_EXACT_TEXTS = [
-    "選擇與事實站在一起，您的每一份贊助，都是守護新聞自由的力量",
-    "下載中央社「一手新聞」APP，即時掌握最新消息",
-    "电邮新闻 头条新闻就在您的每日新闻信里",
-    "下载法广应用程序跟踪国际时事",
-    "Android版",
-    "沪ICP备14003370号",
-    "沪公网安备31010602008124号",
-    "互联网新闻信息服务许可证：31120170006",
-    "增值电信业务经营许可证：沪B2-2017116",
-]
 
-# 权利管理信息：版权声明、授权范围。必须保留且标注，绝不删除。
-# 依央视国际网络版权声明第十二条「应保护作品权利信息，不得修改、删除作品的权利信息」，
-# 也是 README「正文前后重复署名与版权声明」约束的落地点。
-# 同样用精确清单判定，避免新闻正文里「来源：」「版权归属问题」这类词
-# 把正文段降成小字、还从朗读队列里剔掉。未命中的一律按正文处理（仍会原样显示）。
-CREDIT_EXACT_TEXTS = [
-    "本網站之文字、圖片及影音，非經授權，不得轉載、公開播送或公開傳輸及利用。",
-    "© 2026年德国之声版权声明：本文所有内容受到著作权法保护，如无德国之声特别授权，不得擅自使用。任何不当行为都将导致追偿，并受到刑事追究。",
-    "© 2014- 2026 上海东方报业有限公司",
-]
-
-
-def _exact_key(text: str) -> str:
-    """归一化到可比形式：NFKC 统一全半角 + 去掉所有空白。不做任何其他改写。"""
-    return re.sub(r"\s+", "", unicodedata.normalize("NFKC", text or "")).strip()
-
-
-NOISE_EXACT = {_exact_key(t) for t in NOISE_EXACT_TEXTS}
-CREDIT_EXACT = {_exact_key(t) for t in CREDIT_EXACT_TEXTS}
-
-# 精确匹配已能保证不误伤，文末窗口只是额外一道保险（外壳本来就都在文末）。
-TAIL_WINDOW = 16
-
-
-def is_noise(text: str) -> bool:
-    """是否站点外壳：与已知尾巴 100% 逐字相等才为真。"""
-    return _exact_key(text) in NOISE_EXACT
-
-
-def is_credit(text: str) -> bool:
-    """是否权利管理信息：与已知声明 100% 逐字相等才为真。
-
-    保留原文，只在渲染时弱化样式、朗读时跳过；未命中者一律当正文。
-    """
-    return _exact_key(text) in CREDIT_EXACT
-
-
-def strip_tail_noise(paras: list[str], *, enabled: bool) -> list[str]:
-    """只剔除文末窗口内 100% 命中的站点外壳，其余段落一个字不动。
-
-    精确匹配本身已不会误伤新闻，窗口与「前半段永不参与」是两道额外保险：
-    即便将来有人往清单里加了过宽的文本，短文章也不会整篇被扫掉。
-    """
-    if not enabled or not paras:
-        return paras
-    start = max(len(paras) // 2, len(paras) - TAIL_WINDOW)
-    return [t for i, t in enumerate(paras)
-            if i < start or not is_noise(t) or is_credit(t)]
-
-
-def parse_article_html(body: bytes, max_chars: int, *, filter_noise: bool = True) -> list[str]:
-    """从文章页提取正文纯文本段落。源站改版时返回空列表，由文章页降级提示。
-
-    filter_noise=False 用于 A 档开放许可源：其许可多要求「整篇刊出、不作任何编辑」，
-    此时一个字符都不动。
-    """
+def parse_article_html(body: bytes, max_chars: int) -> list[str]:
+    """从文章页提取正文纯文本段落。源站改版时返回空列表，由文章页降级提示。"""
     soup = BeautifulSoup(body, "html.parser")
     for tag in soup(DROP_TAGS):
         tag.decompose()
@@ -299,7 +228,6 @@ def parse_article_html(body: bytes, max_chars: int, *, filter_noise: bool = True
         raw = root.get_text("\n", strip=True)
         paras = [re.sub(r"\s+", " ", x).strip() for x in raw.split("\n")
                  if len(x.strip()) >= 12][:60]
-    paras = strip_tail_noise(paras, enabled=filter_noise)
     out, total = [], 0
     for t in paras:
         if total + len(t) > max_chars:
@@ -337,9 +265,7 @@ async def enrich_content(session: aiohttp.ClientSession, items: list[dict], *,
                     body = await resp.read()
             if with_images and not it.get("image"):
                 it["image"] = article_image(body)
-            # A 档开放许可源原样保留（许可常要求整篇、不编辑）；其余源做展示层净化
-            paras = parse_article_html(body, max_chars,
-                                       filter_noise=not it.get("archive_full"))
+            paras = parse_article_html(body, max_chars)
             if paras:
                 it["paragraphs"] = paras
                 it["content_ok"] = True

@@ -29,7 +29,7 @@ from xml.sax.saxutils import escape
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from fetcher import collect, cluster_stories  # noqa: E402
+from fetcher import collect, cluster_stories, is_credit  # noqa: E402
 from sources import validate_sources  # noqa: E402
 
 SHANGHAI = timezone(timedelta(hours=8))
@@ -182,8 +182,10 @@ def render_article(it: dict, template: str, *, pos: int = 1, total: int = 1,
                    archive_note: str = "") -> str:
     e = html.escape
     if it.get("paragraphs"):
+        # 权利声明保留原文，只标 class 弱化展示（不删除、不改写），朗读队列会跳过它
         body = '<div class="article-body">' + "".join(
-            f"<p>{e(p)}</p>" for p in it["paragraphs"]) + "</div>"
+            f'<p class="origin-credit">{e(p)}</p>' if is_credit(p) else f"<p>{e(p)}</p>"
+            for p in it["paragraphs"]) + "</div>"
     elif it.get("content_allowed") is False:
         # 主动按源配置不抓正文，和「抓取失败」是两回事，提示语不能混用
         body = ('<div class="no-content index-only">本源按配置只提供索引：'

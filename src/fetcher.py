@@ -201,9 +201,55 @@ CONTENT_SELECTORS = [
 DROP_TAGS = ["script", "style", "nav", "header", "footer", "aside", "form", "iframe",
              "noscript", "svg", "button", "select", "figure", "figcaption"]
 
+# 段落级噪声：源站把 APP 推广、订阅引导、备案号直接写进 <article> 内的 <p>，
+# 外层 footer 被 DROP_TAGS 删掉也拦不住。这些不是新闻内容、也不是权利信息，
+# 属于站点外壳，只做展示层剔除，不回写归档与 A 档存档。
+NOISE_PATTERNS = [
+    r"(下载|下載).{0,16}(APP|应用|應用程式|一手新聞)",
+    r"(订阅|訂閱).{0,10}(新闻信|新聞信|电子报|電子報)",
+    r"(新闻信|新聞信|每日新聞信|电邮新闻|電郵新聞)",
+    r"(贊助|赞助).{0,20}(新聞自由|新闻自由|力量|守護|守护)",
+    r"選擇與事實站在一起|选择与事实站在一起",
+    r"(ICP备|ICP備|公网安备|公網安備)",
+    r"(增值电信业务经营许可证|互聯網新聞信息服務許可證|互联网新闻信息服务许可证)",
+    r"^Android版$|^iOS版$",
+]
+NOISE_RE = re.compile("|".join(NOISE_PATTERNS), re.I)
 
-def parse_article_html(body: bytes, max_chars: int) -> list[str]:
-    """从文章页提取正文纯文本段落。源站改版时返回空列表，由文章页降级提示。"""
+# 权利管理信息：版权声明、授权范围、来源电头等。必须保留且标注，绝不删除。
+# 依央视国际网络版权声明第十二条「应保护作品权利信息，不得修改、删除作品的权利信息」，
+# 也是 README「正文前后重复署名与版权声明」约束的落地点。
+CREDIT_PATTERNS = [
+    r"©|\(c\)\s*20\d{2}|copyright|版权所有|版權所有|版权声明|版權聲明",
+    r"著作权法保护|著作權法保護|不得转载|不得轉載|非經授權|未经授权|不得擅自使用",
+    r"不得公開播送|不得公开播送|公开传输|公開傳輸|保留所有权利|保留所有權利",
+    r"all rights reserved|版权归|版權歸|来源[:：]|來源[:：]",
+    r"受到刑事追究|导致追偿|導致追償|书面授权|書面授權",
+]
+CREDIT_RE = re.compile("|".join(CREDIT_PATTERNS), re.I)
+
+
+def is_noise(text: str) -> bool:
+    """是否站点外壳（推广/订阅/备案号），可安全从展示段落里剔除。
+
+    只判短段落：新闻正文里也可能出现「下载 App」「版权」等词，长段落一律放行，
+    宁可漏掉一条尾巴，也不能删掉一句新闻。
+    """
+    t = (text or "").strip()
+    return 0 < len(t) <= 80 and bool(NOISE_RE.search(t))
+
+
+def is_credit(text: str) -> bool:
+    """是否权利管理信息；保留原文，只在渲染时弱化样式、朗读时跳过。"""
+    return bool(CREDIT_RE.search(text or ""))
+
+
+def parse_article_html(body: bytes, max_chars: int, *, filter_noise: bool = True) -> list[str]:
+    """从文章页提取正文纯文本段落。源站改版时返回空列表，由文章页降级提示。
+
+    filter_noise=False 用于 A 档开放许可源：其许可多要求「整篇刊出、不作任何编辑」，
+    此时一个字符都不动。
+    """
     soup = BeautifulSoup(body, "html.parser")
     for tag in soup(DROP_TAGS):
         tag.decompose()
@@ -216,10 +262,13 @@ def parse_article_html(body: bytes, max_chars: int) -> list[str]:
     if root is None:
         root = soup.body or soup
 
+    def keep(text: str) -> bool:
+        return not (filter_noise and is_noise(text))
+
     paras: list[str] = []
     for p in root.find_all(["p", "h2", "h3"]):
         t = re.sub(r"\s+", " ", p.get_text(" ", strip=True)).strip()
-        if len(t) < 8 or t in paras:
+        if len(t) < 8 or t in paras or not keep(t):
             continue
         paras.append(t)
         if sum(len(x) for x in paras) >= max_chars:
@@ -227,7 +276,7 @@ def parse_article_html(body: bytes, max_chars: int) -> list[str]:
     if len(paras) < 2:
         raw = root.get_text("\n", strip=True)
         paras = [re.sub(r"\s+", " ", x).strip() for x in raw.split("\n")
-                 if len(x.strip()) >= 12][:60]
+                 if len(x.strip()) >= 12 and keep(x.strip())][:60]
     out, total = [], 0
     for t in paras:
         if total + len(t) > max_chars:
@@ -265,7 +314,9 @@ async def enrich_content(session: aiohttp.ClientSession, items: list[dict], *,
                     body = await resp.read()
             if with_images and not it.get("image"):
                 it["image"] = article_image(body)
-            paras = parse_article_html(body, max_chars)
+            # A 档开放许可源原样保留（许可常要求整篇、不编辑）；其余源做展示层净化
+            paras = parse_article_html(body, max_chars,
+                                       filter_noise=not it.get("archive_full"))
             if paras:
                 it["paragraphs"] = paras
                 it["content_ok"] = True

@@ -9,6 +9,11 @@
 4. 没有官方 RSS 的站点，可换成自架 RSSHub 路由（示例见文件末尾）。
 5. 体育/文化垂直源授权未确认，默认 content: False + enabled: False；
    逐项开之前先看 health.json 的 status/count，别为了填版面跳过授权判断。
+6. content: False 的依据来自各源正文页尾部版权声明（中央社「非經授權，不得轉載、
+   公開播送或公開傳輸及利用」、德国之声「如无特别授权不得擅自使用」、
+   澎湃/上海东方报业「© 2014-2026」、法广订阅与授权声明）。这类源只做索引，
+   其 APP 推广、备案号等站点外壳自然不会出现在文章页。
+7. 段落级噪声过滤只作用于展示层：A 档开放许可源原样不动，权利声明一律保留。
 
 字段说明（均为可选，不写时按括号里的默认值处理）：
   enabled      (True)  是否参与本期抓取；collect() 会过滤掉 False 的源
@@ -37,16 +42,18 @@ SOURCES: list[dict] = [
     {"name": "纽约时报中文网", "url": "https://feedx.net/rss/nytimes.xml", "group": "中文国际", "region": "美国", "weight": 5, "enabled": True, "content": True, "feed_origin": "thirdparty"},
     {"name": "FT中文网", "url": "https://feedx.net/rss/ft.xml", "group": "中文国际", "region": "英国", "weight": 5, "enabled": False, "content": True, "feed_origin": "thirdparty"},          # 12-14: 404
     {"name": "路透中文网", "url": "https://feedx.net/rss/reuters.xml", "group": "中文国际", "region": "英国", "weight": 5, "enabled": False, "content": True, "feed_origin": "thirdparty"},   # 12-14: 404
-    {"name": "法国国际广播电台", "url": "https://feedx.net/rss/rfi.xml", "group": "中文国际", "region": "法国", "weight": 4, "enabled": True, "content": True, "feed_origin": "thirdparty"},
-    {"name": "德国之声", "url": "https://feedx.net/rss/dw.xml", "group": "中文国际", "region": "德国", "weight": 4, "enabled": True, "content": True, "feed_origin": "thirdparty"},
+    # 以下 4 家从正文页尾部声明核到明确禁止转载/公开传输/擅自使用，
+    # 只做 B 档索引（标题 + 摘要 + 原文链接 + 署名），文章页引导前往原文。
+    {"name": "法国国际广播电台", "url": "https://feedx.net/rss/rfi.xml", "group": "中文国际", "region": "法国", "weight": 4, "enabled": True, "content": False, "feed_origin": "thirdparty"},
+    {"name": "德国之声", "url": "https://feedx.net/rss/dw.xml", "group": "中文国际", "region": "德国", "weight": 4, "enabled": True, "content": False, "feed_origin": "thirdparty"},
     {"name": "俄罗斯卫星通讯社", "url": "https://feedx.net/rss/sputnik.xml", "group": "中文国际", "region": "俄罗斯", "weight": 3, "enabled": True, "content": True, "feed_origin": "thirdparty"},
     {"name": "联合早报", "url": "https://feedx.net/rss/zaobaotoday.xml", "group": "中文国际", "region": "新加坡", "weight": 5, "enabled": False, "content": True, "feed_origin": "thirdparty"}, # 12-14: 404
     {"name": "朝鲜日报网", "url": "https://feedx.net/rss/chosun.xml", "group": "中文国际", "region": "韩国", "weight": 3, "enabled": True, "content": True, "feed_origin": "thirdparty"},
     {"name": "共同网", "url": "https://feedx.net/rss/kyodo.xml", "group": "中文国际", "region": "日本", "weight": 4, "enabled": True, "content": True, "feed_origin": "thirdparty"},
     {"name": "朝日新闻", "url": "https://feedx.net/rss/asahi.xml", "group": "中文国际", "region": "日本", "weight": 4, "enabled": False, "content": True, "feed_origin": "thirdparty"},     # 12-14: 404
     {"name": "日经中文网", "url": "https://feedx.net/rss/nikkei.xml", "group": "中文国际", "region": "日本", "weight": 4, "enabled": True, "content": True, "feed_origin": "thirdparty"},
-    {"name": "中央社", "url": "https://feedx.net/rss/cna.xml", "group": "中文国际", "region": "中国台湾", "weight": 4, "enabled": True, "content": True, "feed_origin": "thirdparty"},
-    {"name": "澎湃新闻", "url": "https://feedx.net/rss/thepaper.xml", "group": "中国大陆", "region": "中国大陆", "weight": 5, "enabled": True, "content": True, "feed_origin": "thirdparty"},
+    {"name": "中央社", "url": "https://feedx.net/rss/cna.xml", "group": "中文国际", "region": "中国台湾", "weight": 4, "enabled": True, "content": False, "feed_origin": "thirdparty"},
+    {"name": "澎湃新闻", "url": "https://feedx.net/rss/thepaper.xml", "group": "中国大陆", "region": "中国大陆", "weight": 5, "enabled": True, "content": False, "feed_origin": "thirdparty"},
 
     # —— 用户新增：第一方域名，尚未在真实环境验证，上线后看 health.json ——
     # A 档：许可明确允许全文转载/再分发，正文才允许长期进 Git 存档。

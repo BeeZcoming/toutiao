@@ -126,6 +126,17 @@ IMPORTANCE_KEYWORDS = [
 # 分类条只显示本期实际有内容的类目；固定顺序以此为基准，新类目追加在后。
 # 与 CATEGORIES 的键保持一致，前端 shell.js 另有一份兜底顺序。
 
+# —— 一键开关：正文页已核到明确禁止转载声明的 4 家 ——
+# True（默认，合规取向）：这 4 家只做索引，不抓正文。
+# False：全部恢复抓正文，用于本地验证「正文变少是否由这 4 家造成」或临时排障；
+#        注意这会把已核实的授权风险带回来，验证完请改回 True。
+RESTRICTED_INDEX = True
+RESTRICTED_INDEX_SOURCES = ("法国国际广播电台", "德国之声", "中央社", "澎湃新闻")
+for _s in SOURCES:
+    if _s["name"] in RESTRICTED_INDEX_SOURCES:
+        _s["content"] = False if RESTRICTED_INDEX else True
+
+
 def validate_sources() -> list[str]:
     """返回配置错误列表；build.py 在启用长期存档前调用，避免把禁止转载源塞进 Git。"""
     errs = []

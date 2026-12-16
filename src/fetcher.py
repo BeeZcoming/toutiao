@@ -216,32 +216,54 @@ NOISE_PATTERNS = [
 ]
 NOISE_RE = re.compile("|".join(NOISE_PATTERNS), re.I)
 
-# 权利管理信息：版权声明、授权范围、来源电头等。必须保留且标注，绝不删除。
+# 权利管理信息：版权声明、授权范围。必须保留且标注，绝不删除。
 # 依央视国际网络版权声明第十二条「应保护作品权利信息，不得修改、删除作品的权利信息」，
 # 也是 README「正文前后重复署名与版权声明」约束的落地点。
+# 判定要严：新闻正文里「来源：」「版权归属问题」很常见，不能因为出现一个词
+# 就把正文段降成小字、还从朗读队列里剔掉。只认明确的授权/版权措辞。
 CREDIT_PATTERNS = [
-    r"©|\(c\)\s*20\d{2}|copyright|版权所有|版權所有|版权声明|版權聲明",
-    r"著作权法保护|著作權法保護|不得转载|不得轉載|非經授權|未经授权|不得擅自使用",
-    r"不得公開播送|不得公开播送|公开传输|公開傳輸|保留所有权利|保留所有權利",
-    r"all rights reserved|版权归|版權歸|来源[:：]|來源[:：]",
-    r"受到刑事追究|导致追偿|導致追償|书面授权|書面授權",
+    r"^\s*[©Ⓒ]|\(c\)\s*20\d{2}|copyright|版权声明|版權聲明|著作权法保护|著作權法保護",
+    r"不得转载|不得轉載|非經授權|未经授权|不得擅自使用|不得公開播送|不得公开播送",
+    r"不得公開傳輸|不得公开传输|保留所有权利|保留所有權利|all rights reserved",
+    r"受到刑事追究|导致追偿|導致追償|书面授权|書面授權|版权所有|版權所有",
 ]
 CREDIT_RE = re.compile("|".join(CREDIT_PATTERNS), re.I)
 
+# 只在正文末尾这个窗口里剔除站点外壳。用户贴的推广/备案号全在文末，
+# 新闻正文中间的「下载 App」「取得许可证」是内容，不是外壳。
+TAIL_WINDOW = 16
+
 
 def is_noise(text: str) -> bool:
-    """是否站点外壳（推广/订阅/备案号），可安全从展示段落里剔除。
+    """是否站点外壳（推广/订阅/备案号），只在文末窗口调用。
 
-    只判短段落：新闻正文里也可能出现「下载 App」「版权」等词，长段落一律放行，
-    宁可漏掉一条尾巴，也不能删掉一句新闻。
+    只判短段落；长段落一律放行，宁可漏掉一条尾巴，也不能删掉一句新闻。
     """
     t = (text or "").strip()
     return 0 < len(t) <= 80 and bool(NOISE_RE.search(t))
 
 
 def is_credit(text: str) -> bool:
-    """是否权利管理信息；保留原文，只在渲染时弱化样式、朗读时跳过。"""
-    return bool(CREDIT_RE.search(text or ""))
+    """是否权利管理信息；保留原文，只在渲染时弱化样式、朗读时跳过。
+
+    限定短段（≤150 字），避免长新闻段里带一句「未经授权」就被整体降级。
+    """
+    t = (text or "").strip()
+    return 0 < len(t) <= 150 and bool(CREDIT_RE.search(t))
+
+
+def strip_tail_noise(paras: list[str], *, enabled: bool) -> list[str]:
+    """只剔除文末窗口内的站点外壳，正文主体一个字不动。
+
+    短文章尤其要小心：若只按「末尾 10 段」算，一篇 9 段的文章会整篇落入窗口，
+    正文里的「下载 App」「取得许可证」等新闻段会被当成外壳删掉——那才是
+    「正文没有了」的真正来源。所以再叠一道保护：前半段永不参与判定。
+    """
+    if not enabled or not paras:
+        return paras
+    start = max(len(paras) // 2, len(paras) - TAIL_WINDOW)
+    return [t for i, t in enumerate(paras)
+            if i < start or not is_noise(t) or is_credit(t)]
 
 
 def parse_article_html(body: bytes, max_chars: int, *, filter_noise: bool = True) -> list[str]:
@@ -262,13 +284,10 @@ def parse_article_html(body: bytes, max_chars: int, *, filter_noise: bool = True
     if root is None:
         root = soup.body or soup
 
-    def keep(text: str) -> bool:
-        return not (filter_noise and is_noise(text))
-
     paras: list[str] = []
     for p in root.find_all(["p", "h2", "h3"]):
         t = re.sub(r"\s+", " ", p.get_text(" ", strip=True)).strip()
-        if len(t) < 8 or t in paras or not keep(t):
+        if len(t) < 8 or t in paras:
             continue
         paras.append(t)
         if sum(len(x) for x in paras) >= max_chars:
@@ -276,7 +295,8 @@ def parse_article_html(body: bytes, max_chars: int, *, filter_noise: bool = True
     if len(paras) < 2:
         raw = root.get_text("\n", strip=True)
         paras = [re.sub(r"\s+", " ", x).strip() for x in raw.split("\n")
-                 if len(x.strip()) >= 12 and keep(x.strip())][:60]
+                 if len(x.strip()) >= 12][:60]
+    paras = strip_tail_noise(paras, enabled=filter_noise)
     out, total = [], 0
     for t in paras:
         if total + len(t) > max_chars:

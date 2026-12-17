@@ -10,6 +10,12 @@
   const page = $('.article-page');
   if (!page) return;
 
+  /* 从某个分类进入文章时（链接带 ?cat=），读报/听报连读、翻篇、目录
+     一律限定在该分类内，不串到全站其它版面。catMode 由 news.json 校验后确认：
+     分类参数与本篇实际版别不符（旧会话、随手分享）时静默回退全站行为。 */
+  const CAT_PARAM = new URLSearchParams(location.search).get('cat') || '';
+  let catMode = '';
+
   /* —— 偏好：夜读 / 字体 / 字号 —— */
   const themeBtn = $('#theme-toggle');
   const KEY_THEME = 'news-theme', KEY_FONT = 'news-font-family', KEY_SIZE = 'news-read-size';
@@ -256,8 +262,9 @@
       return;
     }
     stop();
-    setStatus(autoNext ? '本期已读完' : '本篇朗读完毕');
-    toast(autoNext ? '本期已读完' : '本篇朗读完毕');
+    const doneMsg = catMode ? `「${catMode}」版已读完` : '本期已读完';
+    setStatus(autoNext ? doneMsg : '本篇朗读完毕');
+    toast(autoNext ? doneMsg : '本篇朗读完毕');
   }
   function enterListen() {
     document.body.classList.add('listen-on');
@@ -325,7 +332,8 @@
     if (idx >= 0) start(idx);
   });
 
-  /* 本期目录：从轻量归档读取，桌面/手机两个下拉同步 */
+  /* 本期目录：从轻量归档读取，桌面/手机两个下拉同步。
+     同时据此确认分类模式，把连读队列、翻篇、目录、进度都收敛到该分类。 */
   (async function loadTOC() {
     try {
       const r = await fetch('../data/news.json', { cache: 'no-store' });
@@ -333,19 +341,81 @@
       const data = await r.json();
       const items = data.items || [];
       const cur = location.pathname.split('/').pop();
+      const fname = it => (it.article || '').split('/').pop();
+
+      let wanted = CAT_PARAM;
+      if (!wanted) {
+        try {
+          const s = JSON.parse(sessionStorage.getItem('news-front-state') || 'null');
+          wanted = (s && s.cat) || '';
+        } catch (e) { /* 隐私模式下不可用 */ }
+      }
+      let pool = items, q = '', idx = items.findIndex(it => fname(it) === cur);
+      const curItem = idx >= 0 ? items[idx] : null;
+      if (wanted && wanted !== '全部' && curItem && curItem.category === wanted) {
+        catMode = wanted;
+        q = '?cat=' + encodeURIComponent(wanted);
+        pool = items.filter(it => it.category === wanted);
+        idx = pool.findIndex(it => fname(it) === cur);
+        page.dataset.cat = wanted;
+        // 手动翻篇 / 键盘 / 滑动：分类内完整顺序（含同题副条），与原语义一致
+        page.dataset.prev = idx > 0 ? './' + fname(pool[idx - 1]) + q : '';
+        page.dataset.next = idx + 1 < pool.length ? './' + fname(pool[idx + 1]) + q : '';
+        // 连读：分类内按事件去重，只跳下一个不同事件的簇代表
+        const nextPrimary = pool.slice(idx + 1).find(it => it.is_primary !== false);
+        page.dataset.nextStory = nextPrimary ? './' + fname(nextPrimary) + q : '';
+        // 文末翻篇块是静态 HTML，同步改掉，避免点它跳出本版
+        syncArticleNav(pool, idx, q);
+        // 进度文本也以本版为口径
+        const prog = `「${wanted}」版 第 ${idx + 1} / ${pool.length} 篇`;
+        ['#read-progress', '#read-progress-m'].forEach(s => {
+          const el = $(s); if (el) el.textContent = prog;
+        });
+        if (statusEl && !active) setStatus(`「${wanted}」版 · 待朗读`);
+      }
       jumpSels.forEach(sel => {
-        sel.innerHTML = '<option value="">本期目录…</option>' + items.map((it, i) => {
-          const f = (it.article || '').split('/').pop();
-          const label = `${i + 1}. ${it.title.slice(0, 20)}${it.title.length > 20 ? '…' : ''}`;
-          return `<option value="${f}">${label}</option>`;
-        }).join('');
+        sel.innerHTML = '<option value="">' + (catMode ? `${catMode}版目录…` : '本期目录…') + '</option>' +
+          pool.map((it, i) => {
+            const label = `${i + 1}. ${it.title.slice(0, 20)}${it.title.length > 20 ? '…' : ''}`;
+            return `<option value="${fname(it)}">${label}</option>`;
+          }).join('');
         sel.value = cur;
       });
       jumpSels.forEach(sel => sel.addEventListener('change', () => {
-        if (sel.value) location.href = './' + sel.value;
+        if (sel.value) location.href = './' + sel.value + q;
       }));
-    } catch (e) { /* 目录不可用不影响阅读 */ }
+    } catch (e) { /* 目录不可用不影响阅读，回退全站连读 */ }
   })();
+
+  /* 文末翻篇块与 dataset 保持同一套分类内顺序；边界回落到该分类页而非全站头版 */
+  function syncArticleNav(pool, idx, q) {
+    const nav = $('.article-nav');
+    if (!nav) return;
+    const short = t => (t || '').slice(0, 42) + ((t || '').length > 42 ? '…' : '');
+    const prev = nav.querySelector('.anav.prev'), next = nav.querySelector('.anav.next');
+    if (prev) {
+      if (idx > 0) {
+        prev.setAttribute('href', './' + (pool[idx - 1].article || '').split('/').pop() + q);
+        const st = prev.querySelector('strong'); if (st) st.textContent = short(pool[idx - 1].title);
+      } else {
+        prev.setAttribute('href', '../index.html' + q);
+        const k = prev.querySelector('.anav-kicker'); if (k) k.textContent = `← 已是「${catMode}」版第一篇`;
+        const st = prev.querySelector('strong'); if (st) st.textContent = `返回「${catMode}」版`;
+      }
+    }
+    if (next) {
+      if (idx + 1 < pool.length) {
+        if (next.tagName === 'A') {
+          next.setAttribute('href', './' + (pool[idx + 1].article || '').split('/').pop() + q);
+          const st = next.querySelector('strong'); if (st) st.textContent = short(pool[idx + 1].title);
+        }
+      } else {
+        const k = next.querySelector('.anav-kicker');
+        if (k) k.textContent = `← 已读完「${catMode}」版`;
+        const st = next.querySelector('strong'); if (st) st.textContent = `回到「${catMode}」版目录`;
+      }
+    }
+  }
 
   /* 手机底栏显隐（窄屏且是详情页才出现）；内部控件全部常显，无抽屉 */
   const dock = $('#tts-dock');
@@ -445,5 +515,6 @@
   /* 暴露给测试与调试 */
   window.__article = { buildChunks, start, stop, enterListen, exitListen, togglePause,
     get chunks() { return chunks; }, get active() { return active; }, get autoNext() { return autoNext; },
+    get catMode() { return catMode; },
     get nextStory() { return page.dataset.nextStory || ''; } };
 })();

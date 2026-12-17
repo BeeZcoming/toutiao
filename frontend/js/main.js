@@ -102,8 +102,17 @@ function foldStories(arr) {
 /* 头版条目：整块都可点进详情页，详情页内可选听报。
    external=true 时直达原文（往期归档用，往期不保留本地正文页）。
    注意：本函数会被 Array.map 直接调用，必须防住 index/array 被当成 kw/parMap。 */
+// 分类导航态下给站内文章链接带上 ?cat=，让详情页知道「是从哪个版进来的」，
+// 从而把听报连读、翻篇、目录都限定在该版内。全站检索/板块视图下为空。
+let ENTRY_CAT = '';
+function catQuery(cat) {
+  return cat ? (cat.includes('?') ? '&' : '?') + 'cat=' + encodeURIComponent(cat) : '';
+}
+
 function entryHTML(it, kw, parMap, external) {
   const local = external ? it.link : (it.article ? `./${it.article}` : it.link);
+  const href = ENTRY_CAT && !external && /^\.\/article\//.test(local)
+    ? local + catQuery(ENTRY_CAT) : local;
   let snippet = '';
   if (typeof kw === 'string' && kw && parMap && typeof parMap.get === 'function') {
     const paras = parMap.get(it.article || '') || [];
@@ -115,9 +124,9 @@ function entryHTML(it, kw, parMap, external) {
     }
   }
   return `<article class="entry">
-    <a class="entry-hit" href="${esc(local)}"${external ? ' target="_blank" rel="noopener"' : ''} aria-label="${external ? '前往原文' : '阅读全文'}：${esc(it.title)}"></a>
+    <a class="entry-hit" href="${esc(href)}"${external ? ' target="_blank" rel="noopener"' : ''} aria-label="${external ? '前往原文' : '阅读全文'}：${esc(it.title)}"></a>
     ${thumbHTML(it.image, it.source)}
-    <h3><a href="${esc(local)}"${external ? ' target="_blank" rel="noopener"' : ''}>${hl(it.title, kw)}</a></h3>
+    <h3><a href="${esc(href)}"${external ? ' target="_blank" rel="noopener"' : ''}>${hl(it.title, kw)}</a></h3>
     ${it.summary ? `<p class="summary">${hl(it.summary, kw)}</p>` : ''}
     ${snippet}
     <div class="entry-foot">
@@ -128,7 +137,7 @@ function entryHTML(it, kw, parMap, external) {
       <span class="score">★ ${esc(it.score)}</span>
       ${storyBadgeHTML(it)}
     </div>
-    <a class="read-link" href="${esc(local)}"${external ? ' target="_blank" rel="noopener"' : ''}>${external ? '前往原文 →' : '阅读全文 →'}</a>
+    <a class="read-link" href="${esc(href)}"${external ? ' target="_blank" rel="noopener"' : ''}>${external ? '前往原文 →' : '阅读全文 →'}</a>
   </article>`;
 }
 
@@ -391,6 +400,7 @@ async function initIndex() {
     const mode = sort.value;
     // 顶栏选了具体分类 = 进入该分类结果页；「全部」且无其它条件 = 各版要目
     const catNav = cat !== '全部';
+    ENTRY_CAT = catNav ? cat : '';
     const isResult = catNav || forceResult || hasQuery();
     sections.classList.toggle('hidden', isResult);
     list.classList.toggle('hidden', !isResult);

@@ -14,7 +14,8 @@
   --line: #b9ae95;
   --line-heavy: #2a2722;
   --red: #8e2318;
-  --serif: "Songti SC", "STSong", "SimSun", "Noto Serif CJK SC", "Source Han Serif SC", "WenQuanYi Micro Hei", serif;
+  /* 根默认与 data-font="hei" 一致：JS 执行前不闪宋体；手动选宋体仍由下方 data-font 规则覆盖 */
+  --serif: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", "WenQuanYi Micro Hei", sans-serif;
   --sans: "PingFang SC", "Microsoft YaHei", "WenQuanYi Micro Hei", sans-serif;
 }
 html[data-theme="dark"] {
@@ -160,6 +161,13 @@ body.listen-on .masthead { padding-top: 6px; }
 main { padding-bottom: 26px; }
 .notice { padding: 8px 14px; border: 1px solid var(--red); color: var(--red);
   font-family: var(--sans); font-size: 12px; margin-bottom: 14px; background: transparent; }
+/* 纯时效信息（无抓取为空/源失败）用中性色，不误报故障 */
+.notice.soft { border-color: var(--line); color: var(--muted); }
+/* 昨日/往日要闻角标：弱化、不抢版面，与「另有 N 家报道」按钮区分 */
+.badge-fresh { font-family: var(--sans); font-size: 10px; line-height: 1.5;
+  color: var(--muted); border: 1px solid var(--line); padding: 0 4px; white-space: nowrap; }
+.badge-fresh.older { opacity: .62; }
+.bitem-foot .badge-fresh, .lead-meta .badge-fresh, .side-foot .badge-fresh { font-size: 9.5px; }
 .hidden { display: none !important; }
 .muted { color: var(--muted); font-size: 13px; }
 code { font-family: ui-monospace, monospace; font-size: 12px; background: var(--paper-2);

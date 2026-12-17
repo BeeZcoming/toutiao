@@ -1,13 +1,112 @@
 {
   "total_sources": 16,
-  "ok": 14,
+  "ok": 3,
   "empty": 0,
-  "failed": 2,
+  "failed": 13,
   "origins": {
     "thirdparty": 10,
     "official": 6
   },
   "sources": [
+    {
+      "name": "BBC News 中文",
+      "group": "中文国际",
+      "url": "https://feedx.net/rss/bbc.xml",
+      "status": "failed",
+      "count": 0,
+      "error": "TimeoutError: ",
+      "ms": 15859
+    },
+    {
+      "name": "中央社",
+      "group": "中文国际",
+      "url": "https://feedx.net/rss/cna.xml",
+      "status": "failed",
+      "count": 0,
+      "error": "TimeoutError: ",
+      "ms": 31840
+    },
+    {
+      "name": "俄罗斯卫星通讯社",
+      "group": "中文国际",
+      "url": "https://feedx.net/rss/sputnik.xml",
+      "status": "failed",
+      "count": 0,
+      "error": "TimeoutError: ",
+      "ms": 15850
+    },
+    {
+      "name": "全球之声中文",
+      "group": "中文国际",
+      "url": "https://zh.globalvoices.org/feed/",
+      "status": "failed",
+      "count": 0,
+      "error": "TimeoutError: ",
+      "ms": 31840
+    },
+    {
+      "name": "共同网",
+      "group": "中文国际",
+      "url": "https://feedx.net/rss/kyodo.xml",
+      "status": "failed",
+      "count": 0,
+      "error": "TimeoutError: ",
+      "ms": 15849
+    },
+    {
+      "name": "德国之声",
+      "group": "中文国际",
+      "url": "https://feedx.net/rss/dw.xml",
+      "status": "failed",
+      "count": 0,
+      "error": "TimeoutError: ",
+      "ms": 15850
+    },
+    {
+      "name": "日经中文网",
+      "group": "中文国际",
+      "url": "https://feedx.net/rss/nikkei.xml",
+      "status": "failed",
+      "count": 0,
+      "error": "TimeoutError: ",
+      "ms": 15849
+    },
+    {
+      "name": "朝鲜日报网",
+      "group": "中文国际",
+      "url": "https://feedx.net/rss/chosun.xml",
+      "status": "failed",
+      "count": 0,
+      "error": "TimeoutError: ",
+      "ms": 15849
+    },
+    {
+      "name": "法国国际广播电台",
+      "group": "中文国际",
+      "url": "https://feedx.net/rss/rfi.xml",
+      "status": "failed",
+      "count": 0,
+      "error": "TimeoutError: ",
+      "ms": 15849
+    },
+    {
+      "name": "澎湃新闻",
+      "group": "中国大陆",
+      "url": "https://feedx.net/rss/thepaper.xml",
+      "status": "failed",
+      "count": 0,
+      "error": "TimeoutError: ",
+      "ms": 31840
+    },
+    {
+      "name": "纽约时报中文网",
+      "group": "中文国际",
+      "url": "https://feedx.net/rss/nytimes.xml",
+      "status": "failed",
+      "count": 0,
+      "error": "TimeoutError: ",
+      "ms": 15850
+    },
     {
       "name": "美国之音中文",
       "group": "中文国际",
@@ -15,7 +114,7 @@
       "status": "failed",
       "count": 0,
       "error": "ClientResponseError: 403, message='Forbidden', url='https://www.voachinese.com/api/zmgqpe'",
-      "ms": 632
+      "ms": 15933
     },
     {
       "name": "联合国新闻中文",
@@ -24,16 +123,7 @@
       "status": "failed",
       "count": 0,
       "error": "ClientResponseError: 404, message='Not Found', url='https://news.un.org/feed/subscribe/zh/news/all/rss.xml'",
-      "ms": 6418
-    },
-    {
-      "name": "BBC News 中文",
-      "group": "中文国际",
-      "url": "https://feedx.net/rss/bbc.xml",
-      "status": "ok",
-      "count": 20,
-      "error": "",
-      "ms": 506
+      "ms": 21089
     },
     {
       "name": "IT之家",
@@ -42,43 +132,7 @@
       "status": "ok",
       "count": 30,
       "error": "",
-      "ms": 1133
-    },
-    {
-      "name": "中央社",
-      "group": "中文国际",
-      "url": "https://feedx.net/rss/cna.xml",
-      "status": "ok",
-      "count": 30,
-      "error": "",
-      "ms": 567
-    },
-    {
-      "name": "俄罗斯卫星通讯社",
-      "group": "中文国际",
-      "url": "https://feedx.net/rss/sputnik.xml",
-      "status": "ok",
-      "count": 18,
-      "error": "",
-      "ms": 352
-    },
-    {
-      "name": "全球之声中文",
-      "group": "中文国际",
-      "url": "https://zh.globalvoices.org/feed/",
-      "status": "ok",
-      "count": 10,
-      "error": "",
-      "ms": 9006
-    },
-    {
-      "name": "共同网",
-      "group": "中文国际",
-      "url": "https://feedx.net/rss/kyodo.xml",
-      "status": "ok",
-      "count": 30,
-      "error": "",
-      "ms": 521
+      "ms": 16411
     },
     {
       "name": "少数派",
@@ -87,52 +141,7 @@
       "status": "ok",
       "count": 10,
       "error": "",
-      "ms": 2064
-    },
-    {
-      "name": "德国之声",
-      "group": "中文国际",
-      "url": "https://feedx.net/rss/dw.xml",
-      "status": "ok",
-      "count": 20,
-      "error": "",
-      "ms": 206
-    },
-    {
-      "name": "日经中文网",
-      "group": "中文国际",
-      "url": "https://feedx.net/rss/nikkei.xml",
-      "status": "ok",
-      "count": 20,
-      "error": "",
-      "ms": 154
-    },
-    {
-      "name": "朝鲜日报网",
-      "group": "中文国际",
-      "url": "https://feedx.net/rss/chosun.xml",
-      "status": "ok",
-      "count": 20,
-      "error": "",
-      "ms": 311
-    },
-    {
-      "name": "法国国际广播电台",
-      "group": "中文国际",
-      "url": "https://feedx.net/rss/rfi.xml",
-      "status": "ok",
-      "count": 20,
-      "error": "",
-      "ms": 240
-    },
-    {
-      "name": "澎湃新闻",
-      "group": "中国大陆",
-      "url": "https://feedx.net/rss/thepaper.xml",
-      "status": "ok",
-      "count": 20,
-      "error": "",
-      "ms": 592
+      "ms": 18594
     },
     {
       "name": "爱范儿",
@@ -141,16 +150,7 @@
       "status": "ok",
       "count": 20,
       "error": "",
-      "ms": 3265
-    },
-    {
-      "name": "纽约时报中文网",
-      "group": "中文国际",
-      "url": "https://feedx.net/rss/nytimes.xml",
-      "status": "ok",
-      "count": 10,
-      "error": "",
-      "ms": 278
+      "ms": 18585
     }
   ],
   "freshness": {
@@ -158,28 +158,28 @@
     "aged_out": 0,
     "estimated_items": 0,
     "headline_window_hours": 36,
-    "headline_eligible": 112,
-    "today_count": 86,
-    "today_primaries": 83,
-    "backfilled": 0
+    "headline_eligible": 44,
+    "today_count": 1,
+    "today_primaries": 1,
+    "backfilled": 37
   },
-  "generated_at": "2026-12-17T05:56:37Z",
+  "generated_at": "2026-12-17T16:39:19Z",
   "content": {
-    "requested": 200,
-    "ok": 180,
-    "failed": 20,
+    "requested": 56,
+    "ok": 56,
+    "failed": 0,
     "skipped": 0,
-    "images": 195,
+    "images": 53,
     "image_mode": "hotlink"
   },
   "fallback": false,
   "stories": {
-    "items": 263,
-    "stories": 252,
-    "dup_ratio": 0.042,
+    "items": 56,
+    "stories": 53,
+    "dup_ratio": 0.054,
     "largest": 2,
-    "clustered_items": 22,
-    "clusters": 11,
+    "clustered_items": 6,
+    "clusters": 3,
     "window_hours": 12
   },
   "archive": {
@@ -187,7 +187,7 @@
     "fulltext_days": 180,
     "content_cache_days": 7,
     "fulltext_items": 10,
-    "cache_items": 563,
-    "archived_articles": 573
+    "cache_items": 600,
+    "archived_articles": 610
   }
 }

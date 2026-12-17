@@ -269,16 +269,10 @@ async function initIndex() {
   if (resultCats) resultCats.addEventListener('click', e => {
     const b = e.target.closest('[data-result-cat]');
     if (!b) return;
+    // 结果页细分是「当前结果内按版面过滤」的局部工具，不动顶栏 chip 与 URL：
+    // 顶栏分类才是主导航（进入分类页），两套分类各司其职，不互相劫持。
     resultCat = b.dataset.resultCat || '';
     resultLimit = RESULT_PAGE;
-    // 结果与顶栏是同一个分类维度：细分变了，顶栏高亮与分享 URL 必须跟着变，
-    // 否则会出现「顶栏国际、结果却是财经版」的错位。
-    const topCat = resultCat || '全部';
-    if (window.__shell?.setActive) window.__shell.setActive(topCat);
-    else chips.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c.dataset.cat === topCat));
-    const u = new URL(location.href);
-    if (topCat === '全部') u.searchParams.delete('cat'); else u.searchParams.set('cat', topCat);
-    try { history.replaceState(null, '', u); } catch (err) { /* file:// 下忽略 */ }
     render();
   });
 
@@ -331,42 +325,28 @@ async function initIndex() {
     el.scrollIntoView({ block: 'start', behavior: 'smooth' });
   }
 
-  /* 顶栏分类：无检索条件时定位到对应版面；有检索条件时按分类过滤结果 */
-  function onCat(cat, doScroll = true) {
-    if (hasQuery() || forceResult) { render(); return; }
-    const n = renderBoards();
-    document.getElementById('list-meta').textContent =
-      cat === '全部' ? `本期 ${storyCount} 个事件 / ${items.length} 条 · ${n} 个版面`
-        : `本期 ${storyCount} 个事件 / ${items.length} 条 · 定位「${cat}」版`;
-    if (doScroll && cat !== '全部' && document.getElementById('sec-' + cat)) scrollToBoard(cat);
-    else if (doScroll && cat === '全部') scrollToBoard(cat);
+  /* 进入分类：顶栏 chip、URL、结果渲染、滚动位置四处必须一次同步。
+     「全部」退出分类回到各版要目。activeCat() 是唯一分类维度，
+     结果页的「按版面细分」在分类导航态隐藏，避免两套分类互相打架。 */
+  function enterCat(cat) {
+    const topCat = cat || '全部';
+    if (window.__shell?.setActive) window.__shell.setActive(topCat, true);
+    else chips.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c.dataset.cat === topCat));
+    const u = new URL(location.href);
+    if (topCat === '全部') u.searchParams.delete('cat'); else u.searchParams.set('cat', topCat);
+    try { history.replaceState(null, '', u); } catch (err) { /* file:// 下忽略 */ }
+    resultCat = ''; resultLimit = RESULT_PAGE; forceResult = false;
+    render();
+    if (topCat === '全部') window.scrollTo({ top: 0, behavior: 'smooth' });
+    else list.scrollIntoView({ block: 'start', behavior: 'smooth' });
   }
-  window.addEventListener('news:cat', e => {
-    const cat = e.detail || '全部';
-    resultLimit = RESULT_PAGE;
-    if (hasQuery() || forceResult) {
-      // 结果视图下顶栏分类 = 结果页的「按版面细分」，两者共用同一状态。
-      // 之前 resultCat 恒被清空、filterCat 又只在 forceResult 时生效，
-      // 导致「chip 高亮和 URL 都变了、结果却纹丝不动」的假切换。
-      resultCat = cat === '全部' ? '' : cat;
-      forceResult = false;
-      render();
-      list.scrollIntoView({ block: 'start', behavior: 'smooth' });
-      return;
-    }
-    resultCat = '';
-    onCat(cat);
-  });
+  window.addEventListener('news:cat', e => enterCat(e.detail || '全部'));
 
-  // 板块「查看该版全部」→ 切到该分类的检索结果
+  // 板块「查看该版全部」→ 与点顶栏分类完全同一条路径（含 URL 与滚动）
   sections.addEventListener('click', e => {
     const b = e.target.closest('[data-board-cat]');
     if (!b) return;
-    const cat = b.dataset.boardCat;
-    chips.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c.dataset.cat === cat));
-    forceResult = true; resultCat = ''; resultLimit = RESULT_PAGE;
-    render();
-    list.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    enterCat(b.dataset.boardCat);
   });
 
   /* —— 同题角标：就地展开各家报道（标题 + 来源 + 原文链接），不复制正文 —— */
@@ -409,13 +389,15 @@ async function initIndex() {
     const cat = activeCat();
     const kw = q.value.trim().toLowerCase();
     const mode = sort.value;
-    const isResult = forceResult || hasQuery();
+    // 顶栏选了具体分类 = 进入该分类结果页；「全部」且无其它条件 = 各版要目
+    const catNav = cat !== '全部';
+    const isResult = catNav || forceResult || hasQuery();
     sections.classList.toggle('hidden', isResult);
     list.classList.toggle('hidden', !isResult);
     // 检索/筛选结果视图里，头版头条与次条和当前条件无关，不该一直挂在结果上方占首屏
     const leadSection = document.getElementById('lead-section');
     if (leadSection) leadSection.classList.toggle('hidden', isResult);
-    titleEl.textContent = isResult ? '检索结果' : '各版要目';
+    titleEl.textContent = catNav ? `「${cat}」版` : isResult ? '检索结果' : '各版要目';
     clear.classList.toggle('hidden', !q.value);
     if (storyFoldEl) storyFoldEl.classList.toggle('hidden', !isResult);
     if (resultBar) resultBar.classList.toggle('hidden', !isResult);
@@ -427,11 +409,15 @@ async function initIndex() {
         cat === '全部' ? `本期 ${storyCount} 个事件 / ${items.length} 条 · ${n} 个版面`
           : `本期 ${storyCount} 个事件 / ${items.length} 条 · 定位「${cat}」版`;
       document.getElementById('empty').classList.add('hidden');
+      // 回到各版要目时清掉结果条残留，避免下次进结果视图前读到上一版摘要
+      if (resultSummary) resultSummary.textContent = '';
+      if (resultCats) { resultCats.innerHTML = ''; resultCats.classList.add('hidden'); }
       return;
     }
 
-    // 「查看该版全部」时限该分类；一旦输入检索词则跨全站检索，避免分类锁定造成误 0 命中
-    const filterCat = (forceResult && !kw && !sf.value && !rf.value) ? cat : '全部';
+    // 顶栏分类是主过滤维度：在分类结果页里检索/筛选就限定在该版内，
+    // 不再因输入检索词就偷偷跳回全站，避免「明明在国际版却搜出别版内容」。
+    const filterCat = catNav ? cat : '全部';
     const out = items.filter(i => {
       if (filterCat !== '全部' && i.category !== filterCat) return false;
       if (sf.value && i.source !== sf.value) return false;
@@ -458,13 +444,16 @@ async function initIndex() {
     const catList = [...CAT_ORDER.filter(c => catTicks.has(c)),
       ...[...catTicks.keys()].filter(c => !CAT_ORDER.includes(c))];
     if (resultSummary) {
-      const parts = [kw ? `「${q.value.trim()}」命中 ${out.length} 条` : `筛选命中 ${out.length} 条`];
-      if (catTicks.size) parts.push(`${catTicks.size} 个版面`);
+      const parts = [catNav ? `「${cat}」版 · ${out.length} 条`
+        : kw ? `「${q.value.trim()}」命中 ${out.length} 条` : `筛选命中 ${out.length} 条`];
+      if (!catNav && catTicks.size > 1) parts.push(`${catTicks.size} 个版面`);
       if (fold && hiddenPeers) parts.push(`${hiddenPeers} 条同题已折叠`);
       parts.push(`按${mode === 'time' ? '时间' : mode === 'source' ? '来源' : '重要度'}编排`);
       resultSummary.textContent = parts.join(' · ');
     }
     if (resultCats) {
+      // 分类导航态下整页已是该版，再给「按版面细分」是重复控件，隐藏它
+      resultCats.classList.toggle('hidden', catNav || catList.length < 2);
       resultCats.innerHTML = `<button type="button" data-result-cat="" class="result-cat${resultCat ? '' : ' on'}">全部 ${folded.length}</button>` +
         catList.map(c => `<button type="button" data-result-cat="${esc(c)}" class="result-cat${resultCat === c ? ' on' : ''}">${esc(c)} ${catTicks.get(c)}</button>`).join('');
     }
@@ -557,18 +546,15 @@ async function initIndex() {
   if (!hasDirect && sessionStorage.getItem(STATE_KEY)) {
     restoreState();
   } else {
-    render();
     const directCat = params.get('cat');
     if (directCat && directCat !== '全部') {
-      if (window.__shell?.setActive) window.__shell.setActive(directCat);
+      if (window.__shell?.setActive) window.__shell.setActive(directCat, true);
       else chips.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c.dataset.cat === directCat));
-      if (hasQuery()) {
-        resultCat = directCat;   // 带检索词的直达：直接落到该版面的结果细分
-        render();
-      } else {
-        onCat(directCat, true);
-      }
     }
+    resultCat = '';
+    render();   // activeCat() 已是该分类，自然进入分类结果页
+    if (directCat && directCat !== '全部')
+      list.scrollIntoView({ block: 'start', behavior: 'smooth' });
   }
 }
 

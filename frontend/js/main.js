@@ -271,6 +271,14 @@ async function initIndex() {
     if (!b) return;
     resultCat = b.dataset.resultCat || '';
     resultLimit = RESULT_PAGE;
+    // 结果与顶栏是同一个分类维度：细分变了，顶栏高亮与分享 URL 必须跟着变，
+    // 否则会出现「顶栏国际、结果却是财经版」的错位。
+    const topCat = resultCat || '全部';
+    if (window.__shell?.setActive) window.__shell.setActive(topCat);
+    else chips.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c.dataset.cat === topCat));
+    const u = new URL(location.href);
+    if (topCat === '全部') u.searchParams.delete('cat'); else u.searchParams.set('cat', topCat);
+    try { history.replaceState(null, '', u); } catch (err) { /* file:// 下忽略 */ }
     render();
   });
 
@@ -334,8 +342,20 @@ async function initIndex() {
     else if (doScroll && cat === '全部') scrollToBoard(cat);
   }
   window.addEventListener('news:cat', e => {
-    resultCat = ''; resultLimit = RESULT_PAGE;
-    onCat(e.detail || '全部');
+    const cat = e.detail || '全部';
+    resultLimit = RESULT_PAGE;
+    if (hasQuery() || forceResult) {
+      // 结果视图下顶栏分类 = 结果页的「按版面细分」，两者共用同一状态。
+      // 之前 resultCat 恒被清空、filterCat 又只在 forceResult 时生效，
+      // 导致「chip 高亮和 URL 都变了、结果却纹丝不动」的假切换。
+      resultCat = cat === '全部' ? '' : cat;
+      forceResult = false;
+      render();
+      list.scrollIntoView({ block: 'start', behavior: 'smooth' });
+      return;
+    }
+    resultCat = '';
+    onCat(cat);
   });
 
   // 板块「查看该版全部」→ 切到该分类的检索结果
@@ -530,11 +550,26 @@ async function initIndex() {
     }
   }
 
-  render();
-  if (!sessionStorage.getItem(STATE_KEY)) {
-    const direct = new URLSearchParams(location.search).get('cat');
-    if (direct && direct !== '全部') onCat(direct, true);
-  } else restoreState();
+  // 直达参数（顶栏分类跳转、分享链接、其它页搜索带 ?q=）必须优先于会话状态：
+  // 否则点进详情页再打开 ?cat=国际，会被上次存的旧分类覆盖，看起来像「切换没生效」。
+  const params = new URLSearchParams(location.search);
+  const hasDirect = params.has('cat') || params.has('q');
+  if (!hasDirect && sessionStorage.getItem(STATE_KEY)) {
+    restoreState();
+  } else {
+    render();
+    const directCat = params.get('cat');
+    if (directCat && directCat !== '全部') {
+      if (window.__shell?.setActive) window.__shell.setActive(directCat);
+      else chips.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c.dataset.cat === directCat));
+      if (hasQuery()) {
+        resultCat = directCat;   // 带检索词的直达：直接落到该版面的结果细分
+        render();
+      } else {
+        onCat(directCat, true);
+      }
+    }
+  }
 }
 
 initIndex();

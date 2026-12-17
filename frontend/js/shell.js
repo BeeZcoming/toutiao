@@ -71,11 +71,18 @@
   const FALLBACK_CATS = ['时政', '国际', '财经', '科技', '科学', '军事', '社会', '体育', '文化'];
   const curCat = new URLSearchParams(location.search).get('cat') || '全部';
 
-  function setActive(cat) {
+  function setActive(cat, scrollChip = false) {
     if (!chips) return;
     chips.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c.dataset.cat === cat));
     const el = chips.querySelector('.chip.active');
-    if (el && el.scrollIntoView) el.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    // 不用 el.scrollIntoView：它会连带滚动 document，与「定位到版面 / 结果列表」
+    // 的 smooth 滚动互相打架，表现为点了分类却停在顶栏附近。只在分类条容器内横向滚。
+    if (el && scrollChip && chips.scrollWidth > chips.clientWidth) {
+      const l = el.offsetLeft, r = l + el.offsetWidth;
+      if (l < chips.scrollLeft) chips.scrollLeft = Math.max(0, l - 8);
+      else if (r > chips.scrollLeft + chips.clientWidth)
+        chips.scrollLeft = r - chips.clientWidth + 8;
+    }
   }
   function isFront() { return !!document.getElementById('list'); }
 
@@ -96,14 +103,14 @@
         window.dispatchEvent(new CustomEvent('news:cat', { detail: '全部' }));
       }
     } else {
-      setActive(wanted);
+      setActive(wanted, true);
     }
     // 用 onclick 而非 addEventListener：buildCats 可被重复调用（测试/热更新），不能重复绑定
     chips.onclick = e => {
       const b = e.target.closest('.chip');
       if (!b) return;
       const cat = b.dataset.cat;
-      setActive(cat);
+      setActive(cat, true);
       if (isFront()) {
         // 头版原地筛选，写进 URL 便于分享/刷新保持，不触发页面重载
         const u = new URL(location.href);

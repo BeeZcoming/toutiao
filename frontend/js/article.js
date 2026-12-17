@@ -28,8 +28,8 @@
 
   const FONTS = ['song', 'hei', 'kai', 'system'];
   const fontSels = $$('[data-font-family]');
-  let fontFamily = localStorage.getItem(KEY_FONT) || 'song';
-  if (!FONTS.includes(fontFamily)) fontFamily = 'song';
+  let fontFamily = localStorage.getItem(KEY_FONT) || 'hei';
+  if (!FONTS.includes(fontFamily)) fontFamily = 'hei';
   function applyFontFamily() {
     document.body.dataset.font = fontFamily;
     fontSels.forEach(s => { s.value = fontFamily; });

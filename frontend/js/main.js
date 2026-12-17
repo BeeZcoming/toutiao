@@ -12,8 +12,8 @@
   // 字体偏好全站共用（详情页由 article.js 读取同一个 key）
   const FKEY = 'news-font-family', FONTS = ['song', 'hei', 'kai', 'system'];
   const sels = [...document.querySelectorAll('[data-font-family]')];
-  let f = localStorage.getItem(FKEY) || 'song';
-  if (!FONTS.includes(f)) f = 'song';
+  let f = localStorage.getItem(FKEY) || 'hei';
+  if (!FONTS.includes(f)) f = 'hei';
   function apply() {
     document.body.dataset.font = f;
     sels.forEach(s => { s.value = f; });

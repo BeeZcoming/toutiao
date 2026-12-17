@@ -36,6 +36,15 @@
   parts.push(row('条目 / 事件', `${items.length} 条 · ${stories} 个事件`));
   if (news.demo) parts.push(row('数据形态', '演示样张（非真实抓取）'));
   if (news.stale) parts.push(row('提示', '本次抓取为空，沿用上次归档'));
+  // 与头版同一口径：6h 以上给中性时效，12h 以上才提示可能未更新
+  const since = Math.max(0, (Date.now() - dt.getTime()) / 3600000);
+  if (since > 6) parts.push(row('编印时效',
+    `距今 ${Math.floor(since)} 小时${since > 12 ? ' · 本期可能尚未更新' : ''}`));
+  const fresh = (health && health.freshness) || {};
+  if (fresh.today_count != null)
+    parts.push(row('当日收录', `${fresh.today_count} 条 · 头版回补约 ${fresh.backfilled ?? '—'} 位`));
+  if (fresh.headline_window_hours)
+    parts.push(row('头版新鲜度', `${fresh.headline_window_hours} 小时窗口 · ${fresh.headline_eligible ?? '—'} 篇候选`));
   if (health) {
     parts.push(row('源存活', `ok ${health.ok || 0} / ${health.total_sources || 0}` +
       (health.failed ? ` · failed ${health.failed}` : '')));

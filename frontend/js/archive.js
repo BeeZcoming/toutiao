@@ -19,7 +19,14 @@
 
   function renderDay(day, d) {
     const arr = day.items || [];
+    // 往期页把「当日」基准换成合订日，与头版角标语义一致：
+    // 合订日当天发布的不标，前一日标「昨日」，更早标「往日」。
+    if (typeof setFreshnessBase === 'function') setFreshnessBase(d);
     if (!arr.length) { box.innerHTML = '<p class="muted">当日无条目。</p>'; return; }
+    const preDay = arr.filter(i => {
+      const t = typeof freshTag === 'function' ? freshTag(i) : '';
+      return t === 'yesterday' || t === 'older';
+    }).length;
     const byCat = new Map();
     arr.forEach(i => {
       const c = i.category || '其他';
@@ -31,6 +38,7 @@
     const readable = arr.filter(localArticle).length;
     box.innerHTML =
       `<div class="archive-day-head">${esc(d)} 合订 · 共 ${arr.length} 条 / ${cats.length} 个版面 · 每版先列 ${PER_BOARD} 条`
+      + (preDay ? ` · 含 ${preDay} 条前日稿件` : '')
       + (readable ? ` · ${readable} 篇可回读存档正文` : ' · 当期正文已过留存窗口，全部前往原文')
       + `</div>` +
       cats.map(c => {

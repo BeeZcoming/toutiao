@@ -81,6 +81,65 @@ async function getJSON(path) {
   return r.json();
 }
 
+/* —— 分层新鲜度 ——
+   以「本期编印日」(news.json 的 date，北京时间) 为当日基准，而不是浏览器当天：
+   静态页在 0:00–8:17 展示的是昨夜那期，用浏览器时钟会把整版误标成昨日。
+   往期页由 archive.js 调 setFreshnessBase() 把基准换成合订日，角标语义对齐。
+   只做排序与角标，不删任何条目；分类页/检索/往期不做时间限制。 */
+let EDITION_DATE = '', EDITION_TS = 0, HEADLINE_HOURS = 36;
+function setFreshnessBase(dateKey, generatedAt) {
+  EDITION_DATE = dateKey || '';
+  if (generatedAt) EDITION_TS = Date.parse(generatedAt) || Date.now();
+}
+function initFreshness(data, health) {
+  setFreshnessBase(data.date, data.generated_at);
+  const h = health && health.freshness;
+  if (h && Number(h.headline_window_hours) > 0)
+    HEADLINE_HOURS = Number(h.headline_window_hours);
+}
+function bjDayKey(iso) {
+  const d = new Date(iso);
+  if (isNaN(d)) return '';
+  const p = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit'
+  }).formatToParts(d).reduce((a, x) => (a[x.type] = x.value, a), {});
+  return p.year && p.month && p.day ? `${p.year}-${p.month}-${p.day}` : '';
+}
+function shiftDay(key, delta) {
+  const d = new Date(`${key}T00:00:00Z`);
+  if (isNaN(d)) return '';
+  d.setUTCDate(d.getUTCDate() + delta);
+  return d.toISOString().slice(0, 10);
+}
+function freshTag(it) {
+  if (it.time_estimated) return 'unknown';   // feed 没给时间，既不冒充当日也不冒充昨日
+  const k = bjDayKey(it.published);
+  if (!k || !EDITION_DATE) return 'unknown';
+  if (k === EDITION_DATE) return 'today';
+  if (k === shiftDay(EDITION_DATE, -1)) return 'yesterday';
+  return 'older';
+}
+function freshRank(it) {
+  return { today: 2, yesterday: 1, older: 0, unknown: 0 }[freshTag(it)] ?? 0;
+}
+function freshBadgeHTML(it) {
+  const t = freshTag(it);
+  if (t === 'yesterday') return '<span class="badge-fresh">昨日</span>';
+  if (t === 'older') return '<span class="badge-fresh older">往日</span>';
+  return '';
+}
+/* 以编印时刻为基准，保证静态页刷新多少次，头条候选池都不随时间漂移 */
+function ageHours(iso) {
+  const t = Date.parse(iso);
+  if (isNaN(t)) return Infinity;
+  return (EDITION_TS - t) / 3600000;
+}
+/* 距上次编印小时数：用于「本期尚未更新」可见性提示 */
+function hoursSinceEdition(data) {
+  const t = Date.parse(data.generated_at || '');
+  return isNaN(t) ? 0 : Math.max(0, (Date.now() - t) / 3600000);
+}
+
 /* 同题角标：只在簇代表上显示，点开列各家标题 + 来源 + 原文链接，不复制正文表达 */
 function storyBadgeHTML(it) {
   if (it.is_primary === false || !(it.story_size > 1) || !it.story_id) return '';
@@ -132,6 +191,7 @@ function entryHTML(it, kw, parMap, external) {
     <div class="entry-foot">
       <span class="source">${hl(it.source, kw)}</span>
       <span class="badge">${esc(it.category)}</span>
+      ${freshBadgeHTML(it)}
       <span>${esc(it.region || '')}</span>
       <span>${esc(bjTime(it.published))}</span>
       <span class="score">★ ${esc(it.score)}</span>
@@ -151,7 +211,7 @@ function boardItemHTML(it) {
     <div class="bitem-text">
       <h4><a href="${esc(local)}">${esc(it.title)}</a></h4>
       ${sum ? `<p class="bitem-sum">${esc(sum)}${(it.summary || '').length > 52 ? '…' : ''}</p>` : ''}
-      <div class="bitem-foot"><span class="source">${esc(it.source)}</span>${it.read_minutes ? `<span>${esc(it.read_minutes)} 分钟阅读</span>` : ''}${storyBadgeHTML(it)}</div>
+      <div class="bitem-foot"><span class="source">${esc(it.source)}</span>${it.read_minutes ? `<span>${esc(it.read_minutes)} 分钟阅读</span>` : ''}${freshBadgeHTML(it)}${storyBadgeHTML(it)}</div>
     </div>
   </article>`;
 }
@@ -171,6 +231,7 @@ async function initIndex() {
     return;
   }
   const items = data.items || [];
+  initFreshness(data, health);
   const sources = [...new Set(items.map(i => i.source))].sort();
   const regions = [...new Set(items.map(i => i.region).filter(Boolean))].sort();
   const parMap = new Map((reading?.items || []).map(r => [r.article, r.paragraphs || []]));
@@ -193,17 +254,29 @@ async function initIndex() {
 
   if (data.demo) document.getElementById('demo-banner').classList.remove('hidden');
   const notices = [];
-  if (data.stale) notices.push('本次抓取未取得新条目，当前展示上次归档数据');
-  if (health && health.failed) notices.push(`有 ${health.failed}/${health.total_sources} 个源失败`);
+  const alerts = [];
+  if (data.stale) { const s = '本次抓取未取得新条目，当前展示上次归档数据'; notices.push(s); alerts.push(s); }
+  if (health && health.failed) {
+    const s = `有 ${health.failed}/${health.total_sources} 个源失败`; notices.push(s); alerts.push(s);
+  }
+  // 静默失效可见性：6h = 一个期次间隔，12h > 最长夜间空窗(22:17→08:17)。
+  // 凌晨正常空窗只给中性的「距今 X 小时」，不误报故障；超 12h 才提示可能未更新。
+  const since = hoursSinceEdition(data);
+  if (since > 6) notices.push(`距上次编印已 ${Math.floor(since)} 小时${since > 12 ? '，本期可能尚未更新' : ''}`);
   if (notices.length) {
     const n = document.getElementById('health-notice');
-    n.textContent = notices.join('；') + '，详见 data/health.json。';
+    n.textContent = notices.join('；') + (alerts.length ? '，详见 data/health.json。' : '。');
+    n.classList.toggle('soft', alerts.length === 0);
     n.classList.remove('hidden');
   }
 
   // 头版主区：主条「左图 + 右文」+ 次条窄栏，全部取自真实条目，不造编辑栏目。
   // 头条与次条按事件去重，避免同一事件的多个版本同时占满头版。
-  const primaries = foldStories(items);
+  // 头条/次条只在新鲜度窗口内的簇代表里挑；窗口内不足 2 篇时回退全量，
+  // 宁可让旧稿带着「昨日」角标占版，也不留空头版。
+  const primariesAll = foldStories(items);
+  const freshPrimaries = primariesAll.filter(i => ageHours(i.published) <= HEADLINE_HOURS);
+  const primaries = freshPrimaries.length >= 2 ? freshPrimaries : primariesAll;
   if (primaries.length) {
     const lead = primaries[0];
     const local = lead.article ? `./${lead.article}` : lead.link;
@@ -221,7 +294,7 @@ async function initIndex() {
               <span class="source">${esc(lead.source)}</span>
               <span>发布时间 ${esc(bjTime(lead.published))}</span>
               ${lead.read_minutes ? `<span>${esc(lead.read_minutes)} 分钟阅读</span>` : ''}
-              ${storyBadgeHTML(lead)}
+              ${storyBadgeHTML(lead)}${freshBadgeHTML(lead)}
               <a class="lead-enter" href="${esc(local)}">阅读全文 →</a>
             </div>
           </div>
@@ -232,7 +305,7 @@ async function initIndex() {
           <h3><a href="${esc(slocal)}">${esc(second.title)}</a></h3>
           ${second.summary ? `<p class="side-summary">${esc(second.summary.slice(0, 58))}${second.summary.length > 58 ? '…' : ''}</p>` : ''}
           <div class="side-foot"><span class="source">${esc(second.source)}</span>
-            ${storyBadgeHTML(second)}
+            ${storyBadgeHTML(second)}${freshBadgeHTML(second)}
             <a href="${esc(slocal)}">阅读全文 →</a></div>
         </aside>` : ''}
       </div>`;
@@ -306,17 +379,23 @@ async function initIndex() {
       if (!byCat.has(i.category)) byCat.set(i.category, []);
       byCat.get(i.category).push(i);
     });
+    // 板块内当日优先，再按重要度；只调整分组内顺序，不动全局 items 顺序
+    // （分类页、检索结果、连读队列都依赖全局顺序，不能被版面编排带偏）。
+    byCat.forEach(g => g.sort((a, b) => freshRank(b) - freshRank(a)
+      || b.score - a.score || b.published.localeCompare(a.published)));
     const cats = [...CAT_ORDER.filter(c => byCat.has(c)),
       ...[...byCat.keys()].filter(c => !CAT_ORDER.includes(c))];
     sections.innerHTML = cats.map(c => {
       const group = byCat.get(c);
+      const shown = group.slice(0, PER_BOARD);
+      const yday = shown.filter(i => freshTag(i) === 'yesterday').length;
       return `<section class="board" id="sec-${esc(c)}">
         <div class="board-head">
           <span class="board-label">${esc(c)}</span>
-          <span class="board-count">${group.length} 个事件 · ${catTotal.get(c) || group.length} 条</span>
+          <span class="board-count">${group.length} 个事件 · ${catTotal.get(c) || group.length} 条${yday ? ` · 含 ${yday} 条昨日要闻` : ''}</span>
           <button class="board-more" data-board-cat="${esc(c)}">查看该版全部 →</button>
         </div>
-        <div class="board-body">${group.slice(0, PER_BOARD).map(boardItemHTML).join('')}</div>
+        <div class="board-body">${shown.map(boardItemHTML).join('')}</div>
       </section>`;
     }).join('');
     return cats.length;

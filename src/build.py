@@ -291,6 +291,10 @@ def main() -> int:
     ap.add_argument("--demo", action="store_true", help="使用演示数据，不联网")
     ap.add_argument("--days", type=int, default=180, help="归档保留天数")
     ap.add_argument("--min-score", type=float, default=6.0)
+    ap.add_argument("--max-age-hours", type=float, default=0,
+                    help="可选硬窗口：只保留 N 小时内发布的条目，0=关闭（默认）")
+    ap.add_argument("--headline-hours", type=float, default=36,
+                    help="头条/次条候选的新鲜度窗口（小时），只影响头版选稿")
     ap.add_argument("--summary-limit", type=int, default=120, help="摘要最大字符数，0 表示不生成摘要")
     ap.add_argument("--concurrency", type=int, default=8)
     ap.add_argument("--timeout", type=int, default=15)
@@ -329,7 +333,7 @@ def main() -> int:
             min_score=args.min_score, fetch_content=want_content,
             content_limit=args.content_limit, content_concurrency=args.content_concurrency,
             content_timeout=args.content_timeout, content_max_chars=args.content_max_chars,
-            with_images=want_images,
+            with_images=want_images, max_age_hours=args.max_age_hours,
         ))
     if not want_content:
         for it in items:
@@ -361,6 +365,36 @@ def main() -> int:
     by_story: dict[str, list[dict]] = {}
     for it in items:
         by_story.setdefault(it["story_id"], []).append(it)
+
+    # 时效分层统计：以本期编印时刻与北京时间当日零点为口径，只做可观测，不删条目。
+    # 前端据此把头条限制在新鲜窗口内、板块内当日优先、回补稿标「昨日」。
+    midnight_bj = now.astimezone(SHANGHAI).replace(hour=0, minute=0, second=0, microsecond=0)
+    def _pub(it: dict):
+        try:
+            return datetime.fromisoformat((it.get("published") or "").replace("Z", "+00:00"))
+        except Exception:
+            return None
+    today_count = today_primaries = headline_eligible = 0
+    for it in items:
+        t = _pub(it)
+        if t is None:
+            continue
+        is_today = t >= midnight_bj
+        primary = it.get("is_primary", True)
+        if is_today:
+            today_count += 1
+            today_primaries += int(primary)
+        if primary and (now - t).total_seconds() / 3600 <= args.headline_hours:
+            headline_eligible += 1
+    fresh = health.setdefault("freshness", {})
+    fresh.update({
+        "headline_window_hours": args.headline_hours,
+        "headline_eligible": headline_eligible,
+        "today_count": today_count,
+        "today_primaries": today_primaries,
+        # 头版预计回补位（估算）：2 条 lead + 9 版 × 4 条，减去当日簇代表
+        "backfilled": max(0, 2 + 9 * 4 - today_primaries),
+    })
 
     # 文章页路径写回条目；轻量归档剥离 paragraphs（正文只发到 dist，不进 Git）
     for it in items:

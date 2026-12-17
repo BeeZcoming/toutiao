@@ -71,10 +71,17 @@ def classify(title: str, summary: str = "") -> str:
     return best
 
 
-def score_item(title: str, src: dict, ts: datetime, now: datetime) -> int:
+def score_item(title: str, src: dict, ts: datetime, now: datetime,
+               estimated: bool = False) -> int:
     hits = sum(1 for kw in IMPORTANCE_KEYWORDS if kw.strip().lower() in title.lower())
     age_h = max(0.0, (now - ts).total_seconds() / 3600)
-    recency = max(0.0, 6.0 - age_h / 12.0)  # 3 天内线性衰减
+    # 24 小时内线性归零（每 24h 掉 6 分），旧稿不再靠 weight 稳压今天的新稿。
+    # 这是排序校准，不是时间过滤：旧稿仍参与归档、分类页与检索。
+    recency = max(0.0, 6.0 - age_h / 4.0)
+    if estimated:
+        # feed 没给发布时间时 ts=now，原本会拿满 6 分，等于给旧稿人为加分。
+        # 温和降权而非排除：这类条目里有相当比例是正常稿，不是坏数据。
+        recency = min(2.0, recency)
     return round(src["weight"] * 2 + hits * 2 + recency, 1)
 
 
@@ -158,7 +165,7 @@ def parse_feed(body: bytes, src: dict, now: datetime, summary_limit: int, max_pe
             "published": ts.astimezone(timezone.utc).isoformat().replace("+00:00", "Z"),
             "time_estimated": estimated,
             "category": classify(title, summary),
-            "score": score_item(title, src, ts, now),
+            "score": score_item(title, src, ts, now, estimated),
             "content_allowed": src.get("content", True),
             "feed_origin": src.get("feed_origin", "unknown"),
             "license": src.get("license", ""),
@@ -406,14 +413,16 @@ async def collect(now: datetime, *, concurrency: int = 8, timeout: int = 15,
                   min_score: float = 6.0, fetch_content: bool = True,
                   content_limit: int = 300, content_concurrency: int = 6,
                   content_timeout: int = 12, content_max_chars: int = 12000,
-                  with_images: bool = True) -> tuple[list[dict], dict, dict]:
+                  with_images: bool = True,
+                  max_age_hours: float = 0) -> tuple[list[dict], dict, dict]:
     enabled = [s for s in SOURCES if s.get("enabled", True)]
     sem = asyncio.Semaphore(concurrency)
     headers = {"User-Agent": UA, "Accept": "application/rss+xml, application/xml, text/xml, */*"}
-    def dedupe(results) -> list[dict]:
+    def dedupe(results) -> tuple[list[dict], int]:
         seen_titles: set[str] = set()
         seen_urls: set[str] = set()
         out: list[dict] = []
+        aged_out = 0
         for batch, _ in results:
             for it in batch:
                 if it["_title_key"] and (it["_title_key"] in seen_titles or it["_url_key"] in seen_urls):
@@ -422,17 +431,24 @@ async def collect(now: datetime, *, concurrency: int = 8, timeout: int = 15,
                 seen_urls.add(it["_url_key"])
                 if it["score"] < min_score:
                     continue
+                # 可选硬窗口：默认 0（关闭）。分层新鲜度靠排序与版面分派实现，
+                # 硬砍会整源淘汰低频源、抽空冷门版，只在明确要「严格当日刊」时开启。
+                if max_age_hours > 0:
+                    ts = datetime.fromisoformat(it["published"].replace("Z", "+00:00"))
+                    if (now - ts).total_seconds() / 3600 > max_age_hours:
+                        aged_out += 1
+                        continue
                 it.pop("_title_key")
                 it.pop("_url_key")
                 out.append(it)
         out.sort(key=lambda x: (x["score"], x["published"]), reverse=True)
-        return out
+        return out, aged_out
 
     async with aiohttp.ClientSession(headers=headers) as session:
         results = await asyncio.gather(*[
             _fetch_one(session, s, sem, now, timeout, summary_limit, max_per_source) for s in enabled
         ])
-        items = dedupe(results)
+        items, aged_out = dedupe(results)
         content_stats = (await enrich_content(
             session, items, limit=content_limit, concurrency=content_concurrency,
             timeout=content_timeout, max_chars=content_max_chars, with_images=with_images,
@@ -452,5 +468,10 @@ async def collect(now: datetime, *, concurrency: int = 8, timeout: int = 15,
         "failed": sum(1 for h in health_list if h["status"] == "failed"),
         "origins": dict(Counter(s.get("feed_origin", "unknown") for s in enabled)),
         "sources": sorted(health_list, key=lambda h: (h["status"] != "failed", h["name"])),
+        "freshness": {
+            "max_age_hours": max_age_hours,
+            "aged_out": aged_out,
+            "estimated_items": sum(1 for it in items if it.get("time_estimated")),
+        },
     }
     return items, health, content_stats

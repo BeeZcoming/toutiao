@@ -1,13 +1,22 @@
 {
   "total_sources": 16,
-  "ok": 14,
+  "ok": 13,
   "empty": 0,
-  "failed": 2,
+  "failed": 3,
   "origins": {
     "thirdparty": 10,
     "official": 6
   },
   "sources": [
+    {
+      "name": "全球之声中文",
+      "group": "中文国际",
+      "url": "https://zh.globalvoices.org/feed/",
+      "status": "failed",
+      "count": 0,
+      "error": "TimeoutError: ",
+      "ms": 15462
+    },
     {
       "name": "美国之音中文",
       "group": "中文国际",
@@ -15,7 +24,7 @@
       "status": "failed",
       "count": 0,
       "error": "ClientResponseError: 403, message='Forbidden', url='https://www.voachinese.com/api/zmgqpe'",
-      "ms": 870
+      "ms": 997
     },
     {
       "name": "联合国新闻中文",
@@ -24,7 +33,7 @@
       "status": "failed",
       "count": 0,
       "error": "ClientResponseError: 404, message='Not Found', url='https://news.un.org/feed/subscribe/zh/news/all/rss.xml'",
-      "ms": 5903
+      "ms": 6958
     },
     {
       "name": "BBC News 中文",
@@ -33,7 +42,7 @@
       "status": "ok",
       "count": 20,
       "error": "",
-      "ms": 815
+      "ms": 919
     },
     {
       "name": "IT之家",
@@ -42,7 +51,7 @@
       "status": "ok",
       "count": 30,
       "error": "",
-      "ms": 1194
+      "ms": 1503
     },
     {
       "name": "中央社",
@@ -51,25 +60,16 @@
       "status": "ok",
       "count": 30,
       "error": "",
-      "ms": 571
+      "ms": 644
     },
     {
       "name": "俄罗斯卫星通讯社",
       "group": "中文国际",
       "url": "https://feedx.net/rss/sputnik.xml",
       "status": "ok",
-      "count": 6,
+      "count": 7,
       "error": "",
-      "ms": 264
-    },
-    {
-      "name": "全球之声中文",
-      "group": "中文国际",
-      "url": "https://zh.globalvoices.org/feed/",
-      "status": "ok",
-      "count": 10,
-      "error": "",
-      "ms": 2080
+      "ms": 336
     },
     {
       "name": "共同网",
@@ -78,7 +78,7 @@
       "status": "ok",
       "count": 30,
       "error": "",
-      "ms": 371
+      "ms": 267
     },
     {
       "name": "少数派",
@@ -87,7 +87,7 @@
       "status": "ok",
       "count": 10,
       "error": "",
-      "ms": 1763
+      "ms": 1957
     },
     {
       "name": "德国之声",
@@ -96,7 +96,7 @@
       "status": "ok",
       "count": 20,
       "error": "",
-      "ms": 438
+      "ms": 454
     },
     {
       "name": "日经中文网",
@@ -105,7 +105,7 @@
       "status": "ok",
       "count": 20,
       "error": "",
-      "ms": 317
+      "ms": 959
     },
     {
       "name": "朝鲜日报网",
@@ -114,7 +114,7 @@
       "status": "ok",
       "count": 20,
       "error": "",
-      "ms": 524
+      "ms": 553
     },
     {
       "name": "法国国际广播电台",
@@ -123,7 +123,7 @@
       "status": "ok",
       "count": 20,
       "error": "",
-      "ms": 350
+      "ms": 588
     },
     {
       "name": "澎湃新闻",
@@ -132,7 +132,7 @@
       "status": "ok",
       "count": 20,
       "error": "",
-      "ms": 838
+      "ms": 674
     },
     {
       "name": "爱范儿",
@@ -141,7 +141,7 @@
       "status": "ok",
       "count": 20,
       "error": "",
-      "ms": 2217
+      "ms": 1934
     },
     {
       "name": "纽约时报中文网",
@@ -150,7 +150,7 @@
       "status": "ok",
       "count": 10,
       "error": "",
-      "ms": 489
+      "ms": 517
     }
   ],
   "freshness": {
@@ -158,28 +158,28 @@
     "aged_out": 0,
     "estimated_items": 0,
     "headline_window_hours": 36,
-    "headline_eligible": 107,
-    "today_count": 5,
-    "today_primaries": 5,
-    "backfilled": 33
+    "headline_eligible": 102,
+    "today_count": 67,
+    "today_primaries": 65,
+    "backfilled": 0
   },
-  "generated_at": "2026-12-24T17:17:34Z",
+  "generated_at": "2026-12-25T06:08:42Z",
   "content": {
     "requested": 200,
-    "ok": 178,
-    "failed": 22,
+    "ok": 180,
+    "failed": 20,
     "skipped": 0,
-    "images": 191,
+    "images": 194,
     "image_mode": "hotlink"
   },
   "fallback": false,
   "stories": {
-    "items": 251,
-    "stories": 236,
-    "dup_ratio": 0.06,
-    "largest": 3,
-    "clustered_items": 29,
-    "clusters": 14,
+    "items": 240,
+    "stories": 228,
+    "dup_ratio": 0.05,
+    "largest": 2,
+    "clustered_items": 24,
+    "clusters": 12,
     "window_hours": 12
   },
   "archive": {
@@ -187,7 +187,7 @@
     "fulltext_days": 180,
     "content_cache_days": 7,
     "fulltext_items": 10,
-    "cache_items": 1207,
-    "archived_articles": 1217
+    "cache_items": 1272,
+    "archived_articles": 1282
   }
 }
